@@ -1,3 +1,8 @@
 .DS_Store
 .claude/worktrees/
 Case/WinGrow/.claude/worktrees/
+
+# --- exclude large binaries for GitHub push ---
+wojp_mine/
+owjp2/
+Case/WinGrow/wingrow_ec_design.psd
