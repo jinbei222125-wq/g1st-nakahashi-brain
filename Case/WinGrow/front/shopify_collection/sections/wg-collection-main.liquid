@@ -1,0 +1,236 @@
+{% comment %}
+  WinGrow コレクションメインセクション
+  - フィルター（価格帯・タグ）
+  - ソート（並び替え）
+  - 商品グリッド
+  - ページネーション
+{% endcomment %}
+
+<div class="wg-site">
+  <section class="wg-collection-main">
+    <div class="wg-container">
+
+      {%- comment %} フィルター・ソートバー {%- endcomment %}
+      {%- if section.settings.show_filter or section.settings.show_sort -%}
+        <div class="wg-collection-toolbar">
+
+          {%- if section.settings.show_filter -%}
+            <div class="wg-collection-filter">
+              <span class="wg-collection-filter__label">絞り込み：</span>
+
+              {%- comment %} タグフィルター {%- endcomment %}
+              {%- if collection.all_tags.size > 0 -%}
+                <div class="wg-collection-filter__tags">
+                  <a href="{{ collection.url }}"
+                     class="wg-filter-tag {% unless current_tags %}wg-filter-tag--active{% endunless %}">
+                    すべて
+                  </a>
+                  {%- for tag in collection.all_tags -%}
+                    {%- if current_tags contains tag -%}
+                      <a href="{{ collection.url }}" class="wg-filter-tag wg-filter-tag--active">
+                        {{ tag }}
+                      </a>
+                    {%- else -%}
+                      {{ tag | link_to_tag: tag | replace: '<a ', '<a class="wg-filter-tag" ' }}
+                    {%- endif -%}
+                  {%- endfor -%}
+                </div>
+              {%- endif -%}
+            </div>
+          {%- endif -%}
+
+          {%- if section.settings.show_sort -%}
+            <div class="wg-collection-sort">
+              <label for="wg-sort-select" class="wg-collection-sort__label">並び替え：</label>
+              <div class="wg-collection-sort__select-wrap">
+                <select id="wg-sort-select" class="wg-collection-sort__select"
+                        onchange="window.location.href=this.value">
+                  {%- for option in collection.sort_options -%}
+                    <option value="{{ collection.url }}?sort_by={{ option.value }}"
+                            {% if collection.sort_by == option.value %}selected{% endif %}>
+                      {{ option.name }}
+                    </option>
+                  {%- endfor -%}
+                </select>
+                <svg class="wg-collection-sort__icon" viewBox="0 0 24 24" fill="none"
+                     stroke="currentColor" stroke-width="2">
+                  <polyline points="6 9 12 15 18 9"/>
+                </svg>
+              </div>
+            </div>
+          {%- endif -%}
+
+        </div>
+      {%- endif -%}
+
+      {%- comment %} 商品グリッド {%- endcomment %}
+      {%- paginate collection.products by section.settings.products_per_page -%}
+        {%- if collection.products.size > 0 -%}
+          <div class="wg-product-grid wg-collection-grid">
+            {%- for product in collection.products -%}
+              <div class="wg-product-card wg-fade-in">
+                <a href="{{ product.url }}" class="wg-product-card__image">
+                  {%- if product.featured_image -%}
+                    <img
+                      src="{{ product.featured_image | image_url: width: 600 }}"
+                      alt="{{ product.featured_image.alt | escape | default: product.title }}"
+                      width="600"
+                      height="600"
+                      loading="lazy">
+                  {%- else -%}
+                    {{ 'product-1' | placeholder_svg_tag: 'wg-placeholder-img' }}
+                  {%- endif -%}
+
+                  {%- comment %} セールバッジ {%- endcomment %}
+                  {%- if product.compare_at_price > product.price -%}
+                    {%- assign off_pct = product.compare_at_price | minus: product.price | times: 100 | divided_by: product.compare_at_price -%}
+                    <div class="wg-off-badge">
+                      <span class="wg-off-badge__percent">{{ off_pct }}</span>
+                      <span class="wg-off-badge__unit">%</span>
+                      <span class="wg-off-badge__text">OFF</span>
+                    </div>
+                  {%- endif -%}
+                </a>
+
+                <div class="wg-product-card__body">
+                  {%- comment %} タグ（最大2つ） {%- endcomment %}
+                  {%- if product.tags.size > 0 -%}
+                    <div class="wg-product-tags">
+                      {%- for tag in product.tags limit: 2 -%}
+                        <span class="wg-product-tag">{{ tag }}</span>
+                      {%- endfor -%}
+                    </div>
+                  {%- endif -%}
+
+                  <a href="{{ product.url }}" class="wg-product-name">{{ product.title }}</a>
+
+                  <div class="wg-product-rating">
+                    <div class="wg-stars" aria-label="評価">
+                      {% for i in (1..5) %}<span class="wg-star">★</span>{% endfor %}
+                    </div>
+                    <span class="wg-product-price">
+                      <span class="wg-product-price__num">
+                        {{ product.price | money_without_currency }}
+                      </span>
+                      <span class="wg-product-price__tax">円（税込）</span>
+                    </span>
+                  </div>
+
+                  <form action="{{ routes.cart_add_url }}" method="post" enctype="multipart/form-data">
+                    <input type="hidden" name="id" value="{{ product.selected_or_first_available_variant.id }}">
+                    <input type="hidden" name="quantity" value="1">
+                    <button type="submit" class="wg-btn-cart"
+                            {% unless product.available %}disabled{% endunless %}>
+                      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+                        <circle cx="9" cy="21" r="1"/><circle cx="20" cy="21" r="1"/>
+                        <path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"/>
+                      </svg>
+                      {%- if product.available -%}カートに入れる{%- else -%}売り切れ{%- endif -%}
+                    </button>
+                  </form>
+                </div>
+              </div>
+            {%- endfor -%}
+          </div>
+
+          {%- comment %} ページネーション {%- endcomment %}
+          {%- if paginate.pages > 1 -%}
+            <nav class="wg-pagination" aria-label="ページネーション">
+              <ul class="wg-pagination__list">
+                {%- if paginate.previous -%}
+                  <li class="wg-pagination__item">
+                    <a href="{{ paginate.previous.url }}" class="wg-pagination__link wg-pagination__link--prev"
+                       aria-label="前のページ">
+                      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <polyline points="15 18 9 12 15 6"/>
+                      </svg>
+                    </a>
+                  </li>
+                {%- endif -%}
+
+                {%- for part in paginate.parts -%}
+                  {%- if part.is_link -%}
+                    <li class="wg-pagination__item">
+                      <a href="{{ part.url }}" class="wg-pagination__link">{{ part.title }}</a>
+                    </li>
+                  {%- else -%}
+                    {%- if part.title == paginate.current_page -%}
+                      <li class="wg-pagination__item">
+                        <span class="wg-pagination__link wg-pagination__link--current">{{ part.title }}</span>
+                      </li>
+                    {%- else -%}
+                      <li class="wg-pagination__item">
+                        <span class="wg-pagination__link wg-pagination__link--ellipsis">{{ part.title }}</span>
+                      </li>
+                    {%- endif -%}
+                  {%- endif -%}
+                {%- endfor -%}
+
+                {%- if paginate.next -%}
+                  <li class="wg-pagination__item">
+                    <a href="{{ paginate.next.url }}" class="wg-pagination__link wg-pagination__link--next"
+                       aria-label="次のページ">
+                      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <polyline points="9 18 15 12 9 6"/>
+                      </svg>
+                    </a>
+                  </li>
+                {%- endif -%}
+              </ul>
+            </nav>
+          {%- endif -%}
+
+        {%- else -%}
+          {%- comment %} 商品なし {%- endcomment %}
+          <div class="wg-collection-empty">
+            <p class="wg-collection-empty__text">この条件に該当する商品はありません。</p>
+            <a href="{{ routes.all_products_collection_url }}" class="wg-btn-navy">
+              全ての商品を見る
+              <span class="wg-btn-arrow">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                  <line x1="5" y1="12" x2="19" y2="12"/>
+                  <polyline points="12 5 19 12 12 19"/>
+                </svg>
+              </span>
+            </a>
+          </div>
+        {%- endif -%}
+
+      {%- endpaginate -%}
+    </div>
+  </section>
+</div>
+
+{% schema %}
+{
+  "name": "WinGrow コレクションメイン",
+  "settings": [
+    {
+      "type": "range",
+      "id": "products_per_page",
+      "label": "1ページの表示件数",
+      "min": 4,
+      "max": 24,
+      "step": 4,
+      "default": 12
+    },
+    {
+      "type": "checkbox",
+      "id": "show_filter",
+      "label": "フィルターを表示",
+      "default": true
+    },
+    {
+      "type": "checkbox",
+      "id": "show_sort",
+      "label": "並び替えを表示",
+      "default": true
+    }
+  ],
+  "presets": [
+    {
+      "name": "WinGrow コレクションメイン"
+    }
+  ]
+}
+{% endschema %}

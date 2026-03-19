@@ -1,0 +1,266 @@
+{% comment %}
+  WinGrow 商品詳細メインセクション
+  - 画像ギャラリー（サムネイル付き）
+  - 商品情報（タイトル・価格・説明）
+  - バリアント選択
+  - 数量選択
+  - カートに入れる / 今すぐ購入ボタン
+{% endcomment %}
+
+<div class="wg-site">
+  <section class="wg-product">
+    <div class="wg-container">
+
+      {%- comment %} パンくずリスト {%- endcomment %}
+      <nav class="wg-breadcrumb" aria-label="パンくずリスト">
+        <ol class="wg-breadcrumb__list">
+          <li class="wg-breadcrumb__item">
+            <a href="{{ routes.root_url }}" class="wg-breadcrumb__link">トップページ</a>
+          </li>
+          {%- if collection -%}
+            <li class="wg-breadcrumb__item">
+              <a href="{{ collection.url }}" class="wg-breadcrumb__link">{{ collection.title }}</a>
+            </li>
+          {%- endif -%}
+          <li class="wg-breadcrumb__item wg-breadcrumb__item--current">
+            {{ product.title }}
+          </li>
+        </ol>
+      </nav>
+
+      {%- comment %} 商品メインコンテンツ {%- endcomment %}
+      <div class="wg-product__inner">
+
+        {%- comment %} 左：画像ギャラリー {%- endcomment %}
+        <div class="wg-product__gallery">
+          {%- comment %} メイン画像 {%- endcomment %}
+          <div class="wg-product__main-image" id="wg-product-main-image">
+            {%- if product.featured_image -%}
+              <img
+                id="wg-main-img"
+                src="{{ product.featured_image | image_url: width: 800 }}"
+                alt="{{ product.featured_image.alt | escape | default: product.title }}"
+                width="800"
+                height="800"
+                loading="eager">
+            {%- else -%}
+              {{ 'product-1' | placeholder_svg_tag: 'wg-placeholder-img' }}
+            {%- endif -%}
+
+            {%- comment %} セールバッジ {%- endcomment %}
+            {%- if product.compare_at_price > product.price -%}
+              {%- assign off_pct = product.compare_at_price | minus: product.price | times: 100 | divided_by: product.compare_at_price -%}
+              <div class="wg-off-badge wg-product__sale-badge">
+                <span class="wg-off-badge__percent">{{ off_pct }}</span>
+                <span class="wg-off-badge__unit">%</span>
+                <span class="wg-off-badge__text">OFF</span>
+              </div>
+            {%- endif -%}
+          </div>
+
+          {%- comment %} サムネイル一覧 {%- endcomment %}
+          {%- if product.images.size > 1 -%}
+            <div class="wg-product__thumbnails">
+              {%- for image in product.images -%}
+                <button class="wg-product__thumb {% if forloop.first %}wg-product__thumb--active{% endif %}"
+                        onclick="wgChangeImage('{{ image | image_url: width: 800 }}', this)"
+                        aria-label="{{ image.alt | escape | default: product.title }}">
+                  <img
+                    src="{{ image | image_url: width: 150 }}"
+                    alt="{{ image.alt | escape | default: product.title }}"
+                    width="150"
+                    height="150"
+                    loading="lazy">
+                </button>
+              {%- endfor -%}
+            </div>
+          {%- endif -%}
+        </div>
+
+        {%- comment %} 右：商品情報 {%- endcomment %}
+        <div class="wg-product__info">
+
+          {%- comment %} タグ {%- endcomment %}
+          {%- if product.tags.size > 0 -%}
+            <div class="wg-product-tags">
+              {%- for tag in product.tags limit: 3 -%}
+                <span class="wg-product-tag">{{ tag }}</span>
+              {%- endfor -%}
+            </div>
+          {%- endif -%}
+
+          {%- comment %} 商品名 {%- endcomment %}
+          <h1 class="wg-product__title">{{ product.title }}</h1>
+
+          {%- comment %} 評価（ダミー） {%- endcomment %}
+          <div class="wg-product__rating">
+            <div class="wg-stars" aria-label="評価 5点中5点">
+              {% for i in (1..5) %}<span class="wg-star">★</span>{% endfor %}
+            </div>
+            <span class="wg-product__rating-count">（レビュー件数）</span>
+          </div>
+
+          {%- comment %} 価格 {%- endcomment %}
+          <div class="wg-product__price-wrap">
+            {%- if product.compare_at_price > product.price -%}
+              <span class="wg-product__price-original">
+                {{ product.compare_at_price | money_without_currency }}円
+              </span>
+            {%- endif -%}
+            <div class="wg-product__price">
+              <span class="wg-product__price-num">
+                {{ product.price | money_without_currency }}
+              </span>
+              <span class="wg-product__price-unit">円（税込）</span>
+            </div>
+          </div>
+
+          {%- comment %} 在庫状況 {%- endcomment %}
+          <div class="wg-product__stock">
+            {%- if product.available -%}
+              <span class="wg-product__stock--in">● 在庫あり</span>
+            {%- else -%}
+              <span class="wg-product__stock--out">✕ 売り切れ</span>
+            {%- endif -%}
+          </div>
+
+          {%- comment %} 商品フォーム {%- endcomment %}
+          <form action="{{ routes.cart_add_url }}" method="post" enctype="multipart/form-data"
+                class="wg-product__form" id="wg-product-form">
+
+            {%- comment %} バリアント選択 {%- endcomment %}
+            {%- unless product.has_only_default_variant -%}
+              {%- for option in product.options_with_values -%}
+                <div class="wg-product__option">
+                  <label class="wg-product__option-label" for="Option{{ forloop.index }}">
+                    {{ option.name }}
+                  </label>
+                  <div class="wg-product__option-select-wrap">
+                    <select id="Option{{ forloop.index }}"
+                            class="wg-product__option-select"
+                            name="options[{{ option.name | escape }}]">
+                      {%- for value in option.values -%}
+                        <option value="{{ value | escape }}"
+                                {% if option.selected_value == value %}selected{% endif %}>
+                          {{ value }}
+                        </option>
+                      {%- endfor -%}
+                    </select>
+                    <svg class="wg-select-icon" viewBox="0 0 24 24" fill="none"
+                         stroke="currentColor" stroke-width="2">
+                      <polyline points="6 9 12 15 18 9"/>
+                    </svg>
+                  </div>
+                </div>
+              {%- endfor -%}
+            {%- endunless -%}
+
+            {%- comment %} バリアントID（hidden） {%- endcomment %}
+            <input type="hidden" name="id" id="wg-variant-id"
+                   value="{{ product.selected_or_first_available_variant.id }}">
+
+            {%- comment %} 数量 {%- endcomment %}
+            <div class="wg-product__qty">
+              <label class="wg-product__option-label" for="wg-qty">数量</label>
+              <div class="wg-qty-wrap">
+                <button type="button" class="wg-qty-btn" onclick="wgQtyChange(-1)" aria-label="数量を減らす">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <line x1="5" y1="12" x2="19" y2="12"/>
+                  </svg>
+                </button>
+                <input type="number" id="wg-qty" name="quantity" value="1" min="1" max="99"
+                       class="wg-qty-input" aria-label="数量">
+                <button type="button" class="wg-qty-btn" onclick="wgQtyChange(1)" aria-label="数量を増やす">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <line x1="12" y1="5" x2="12" y2="19"/>
+                    <line x1="5" y1="12" x2="19" y2="12"/>
+                  </svg>
+                </button>
+              </div>
+            </div>
+
+            {%- comment %} ボタン {%- endcomment %}
+            <div class="wg-product__actions">
+              <button type="submit" name="add" class="wg-btn-cart wg-btn-cart--lg"
+                      {% unless product.available %}disabled{% endunless %}>
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+                  <circle cx="9" cy="21" r="1"/><circle cx="20" cy="21" r="1"/>
+                  <path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"/>
+                </svg>
+                {%- if product.available -%}カートに入れる{%- else -%}売り切れ{%- endif -%}
+              </button>
+
+              {%- if product.available -%}
+                {{- form | payment_button -}}
+              {%- endif -%}
+            </div>
+
+          </form>
+
+          {%- comment %} 配送・保証情報 {%- endcomment %}
+          <div class="wg-product__badges">
+            <div class="wg-product__badge-item">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+                <rect x="1" y="3" width="15" height="13"/>
+                <polygon points="16 8 20 8 23 11 23 16 16 16 16 8"/>
+                <circle cx="5.5" cy="18.5" r="2.5"/>
+                <circle cx="18.5" cy="18.5" r="2.5"/>
+              </svg>
+              <span>送料無料対象商品あり</span>
+            </div>
+            <div class="wg-product__badge-item">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+                <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/>
+              </svg>
+              <span>安心・安全の品質保証</span>
+            </div>
+            <div class="wg-product__badge-item">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+                <path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/>
+              </svg>
+              <span>北海道直送の新鮮素材</span>
+            </div>
+          </div>
+
+          {%- comment %} 商品説明 {%- endcomment %}
+          {%- if product.description != blank -%}
+            <div class="wg-product__desc">
+              {{ product.description }}
+            </div>
+          {%- endif -%}
+
+        </div>
+      </div>
+    </div>
+  </section>
+</div>
+
+<script>
+  /* 画像切り替え */
+  function wgChangeImage(src, btn) {
+    document.getElementById('wg-main-img').src = src;
+    document.querySelectorAll('.wg-product__thumb').forEach(function(el) {
+      el.classList.remove('wg-product__thumb--active');
+    });
+    btn.classList.add('wg-product__thumb--active');
+  }
+
+  /* 数量変更 */
+  function wgQtyChange(delta) {
+    var input = document.getElementById('wg-qty');
+    var val = parseInt(input.value) + delta;
+    if (val >= 1 && val <= 99) input.value = val;
+  }
+</script>
+
+{% schema %}
+{
+  "name": "WinGrow 商品詳細",
+  "settings": [],
+  "presets": [
+    {
+      "name": "WinGrow 商品詳細"
+    }
+  ]
+}
+{% endschema %}

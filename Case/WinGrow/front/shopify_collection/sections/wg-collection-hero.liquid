@@ -1,0 +1,58 @@
+{% comment %}
+  WinGrow コレクションヒーロー
+  - コレクション名・説明・パンくずリスト表示
+{% endcomment %}
+
+<div class="wg-site">
+  <div class="wg-collection-hero">
+    <div class="wg-container">
+      {%- comment %} パンくずリスト {%- endcomment %}
+      <nav class="wg-breadcrumb" aria-label="パンくずリスト">
+        <ol class="wg-breadcrumb__list">
+          <li class="wg-breadcrumb__item">
+            <a href="{{ routes.root_url }}" class="wg-breadcrumb__link">トップページ</a>
+          </li>
+          <li class="wg-breadcrumb__item wg-breadcrumb__item--current">
+            {{ collection.title }}
+          </li>
+        </ol>
+      </nav>
+
+      {%- comment %} コレクションタイトル {%- endcomment %}
+      <div class="wg-collection-hero__inner">
+        {%- if collection.image -%}
+          <div class="wg-collection-hero__image">
+            <img
+              src="{{ collection.image | image_url: width: 1200 }}"
+              alt="{{ collection.title | escape }}"
+              width="1200"
+              height="400"
+              loading="lazy">
+          </div>
+        {%- endif -%}
+
+        <div class="wg-collection-hero__content">
+          <h1 class="wg-collection-hero__title">{{ collection.title }}</h1>
+          {%- if collection.description != blank -%}
+            <div class="wg-collection-hero__desc">{{ collection.description }}</div>
+          {%- endif -%}
+          <p class="wg-collection-hero__count">
+            {{ collection.products_count }}件の商品
+          </p>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+{% schema %}
+{
+  "name": "WinGrow コレクションヒーロー",
+  "settings": [],
+  "presets": [
+    {
+      "name": "WinGrow コレクションヒーロー"
+    }
+  ]
+}
+{% endschema %}

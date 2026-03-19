@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="お問い合わせ - 株式会社W.O.JPへのご質問・ご相談はこちらから。全国6拠点で対応いたします。">
+    <title>お問い合わせ | 株式会社W.O.JP</title>
+    <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+    <!-- ヘッダー -->
+    <header class="header">
+        <div class="header-container">
+            <div class="logo">W.O.JP</div>
+            <button class="mobile-menu-toggle">☰</button>
+            <nav>
+                <ul class="nav">
+                    <li><a href="index.html">トップ</a></li>
+                    <li><a href="creative.html">Creative</a></li>
+                    <li><a href="engineering.html">Engineering</a></li>
+                    <li><a href="recruitment.html">Recruitment</a></li>
+                    <li><a href="company.html">会社情報</a></li>
+                    <li><a href="recruit.html">採用情報</a></li>
+                    <li><a href="message.html">代表メッセージ</a></li>
+                    <li><a href="contact.html">お問い合わせ</a></li>
+                </ul>
+            </nav>
+            <a href="recruit.html" class="header-cta">エントリー</a>
+        </div>
+    </header>
+
+    <!-- ページコンテンツ -->
+    <div class="page-content">
+        <div class="content-container">
+            <!-- ヒーロー -->
+            <div class="page-hero fade-in">
+                <h1 class="page-hero-title">お問い合わせ</h1>
+                <p class="page-hero-description">
+                    ご質問・ご相談はお気軽にどうぞ
+                </p>
+            </div>
+
+            <!-- お問い合わせフォーム -->
+            <div class="content-block fade-in">
+                <div class="form-section">
+                    <form>
+                        <div class="form-group">
+                            <label class="form-label" for="contact-name">お名前 <span style="color: #ef4444;">*</span></label>
+                            <input type="text" id="contact-name" name="name" class="form-input" required>
+                        </div>
+                        <div class="form-group">
+                            <label class="form-label" for="contact-email">メールアドレス <span style="color: #ef4444;">*</span></label>
+                            <input type="email" id="contact-email" name="email" class="form-input" required>
+                        </div>
+                        <div class="form-group">
+                            <label class="form-label" for="contact-type">お問い合わせ種別</label>
+                            <select id="contact-type" name="type" class="form-select">
+                                <option value="">選択してください</option>
+                                <option value="recruit">採用に関するお問い合わせ</option>
+                                <option value="business">事業に関するお問い合わせ</option>
+                                <option value="other">その他</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label class="form-label" for="contact-message">メッセージ <span style="color: #ef4444;">*</span></label>
+                            <textarea id="contact-message" name="message" class="form-textarea" required placeholder="お問い合わせ内容をご記入ください"></textarea>
+                        </div>
+                        <button type="submit" class="form-submit">送信する</button>
+                    </form>
+                </div>
+            </div>
+
+            <!-- 拠点マップ -->
+            <div class="content-block fade-in">
+                <h2>全国6拠点</h2>
+                <div class="office-list" style="margin-top: 1rem;">
+                    <div class="office-item">
+                        <div class="office-item-name">本社 新宿</div>
+                        <div class="office-item-address">東京都新宿区</div>
+                    </div>
+                    <div class="office-item">
+                        <div class="office-item-name">TOKYO 渋谷</div>
+                        <div class="office-item-address">東京都渋谷区</div>
+                    </div>
+                    <div class="office-item">
+                        <div class="office-item-name">OSAKA LINKS UMEDA</div>
+                        <div class="office-item-address">大阪府大阪市</div>
+                    </div>
+                    <div class="office-item">
+                        <div class="office-item-name">NAGOYA セントラルタワーズ</div>
+                        <div class="office-item-address">愛知県名古屋市</div>
+                    </div>
+                    <div class="office-item">
+                        <div class="office-item-name">FUKUOKA WeWork大名</div>
+                        <div class="office-item-address">福岡県福岡市</div>
+                    </div>
+                    <div class="office-item">
+                        <div class="office-item-name">SENDAI イーストゲート</div>
+                        <div class="office-item-address">宮城県仙台市</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- フッター -->
+    <footer class="footer">
+        <div class="footer-container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <h3>株式会社W.O.JP</h3>
+                    <p>未経験を最強の武器へ</p>
+                    <p>挑戦者の投資家</p>
+                </div>
+                <div class="footer-section">
+                    <h3>事業領域</h3>
+                    <a href="creative.html">Creative</a>
+                    <a href="engineering.html">IT Engineering</a>
+                    <a href="recruitment.html">Recruitment</a>
+                </div>
+                <div class="footer-section">
+                    <h3>会社情報</h3>
+                    <a href="company.html">会社概要</a>
+                    <a href="message.html">代表メッセージ</a>
+                    <a href="recruit.html">採用情報</a>
+                    <a href="contact.html">お問い合わせ</a>
+                </div>
+                <div class="footer-section">
+                    <h3>SNS</h3>
+                    <div class="footer-social">
+                        <a href="#" aria-label="Twitter">🐦</a>
+                        <a href="#" aria-label="Facebook">📘</a>
+                        <a href="#" aria-label="Instagram">📷</a>
+                        <a href="#" aria-label="LinkedIn">💼</a>
+                    </div>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2024 株式会社W.O.JP. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="js/script.js"></script>
+</body>
+</html>
+

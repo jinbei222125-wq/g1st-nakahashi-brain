@@ -1,0 +1,162 @@
+{% comment %}
+  WinGrow 注文詳細ページ
+{% endcomment %}
+
+<div class="wg-site">
+  <section class="wg-account">
+    <div class="wg-container">
+
+      <nav class="wg-breadcrumb" aria-label="パンくずリスト">
+        <ol class="wg-breadcrumb__list">
+          <li class="wg-breadcrumb__item">
+            <a href="{{ routes.root_url }}" class="wg-breadcrumb__link">トップページ</a>
+          </li>
+          <li class="wg-breadcrumb__item">
+            <a href="{{ routes.account_url }}" class="wg-breadcrumb__link">マイページ</a>
+          </li>
+          <li class="wg-breadcrumb__item wg-breadcrumb__item--current">注文詳細</li>
+        </ol>
+      </nav>
+
+      <div class="wg-account__header">
+        <h1 class="wg-account__title">注文詳細 <span class="wg-account__order-num">{{ order.name }}</span></h1>
+        <a href="{{ routes.account_url }}" class="wg-btn-outline-navy wg-btn-sm">← マイページに戻る</a>
+      </div>
+
+      <div class="wg-order-detail">
+
+        {%- comment %} 注文情報ヘッダー {%- endcomment %}
+        <div class="wg-order-detail__meta">
+          <div class="wg-order-detail__meta-item">
+            <span class="wg-order-detail__meta-label">注文日</span>
+            <span>{{ order.created_at | date: '%Y年%m月%d日 %H:%M' }}</span>
+          </div>
+          <div class="wg-order-detail__meta-item">
+            <span class="wg-order-detail__meta-label">支払い状況</span>
+            <span class="wg-order-badge wg-order-badge--{{ order.financial_status }}">
+              {{ order.financial_status_label }}
+            </span>
+          </div>
+          <div class="wg-order-detail__meta-item">
+            <span class="wg-order-detail__meta-label">配送状況</span>
+            <span class="wg-order-badge wg-order-badge--{{ order.fulfillment_status }}">
+              {{ order.fulfillment_status_label }}
+            </span>
+          </div>
+        </div>
+
+        <div class="wg-order-detail__inner">
+
+          {%- comment %} 商品一覧 {%- endcomment %}
+          <div class="wg-order-detail__items">
+            <h2 class="wg-order-detail__section-title">ご注文商品</h2>
+            <table class="wg-order-table">
+              <thead>
+                <tr>
+                  <th class="wg-order-table__th" scope="col">商品</th>
+                  <th class="wg-order-table__th" scope="col">単価</th>
+                  <th class="wg-order-table__th" scope="col">数量</th>
+                  <th class="wg-order-table__th" scope="col">小計</th>
+                </tr>
+              </thead>
+              <tbody>
+                {%- for line_item in order.line_items -%}
+                  <tr>
+                    <td class="wg-order-table__td wg-order-table__td--product">
+                      <div class="wg-order-table__product">
+                        {%- if line_item.image -%}
+                          <img
+                            src="{{ line_item.image | image_url: width: 80 }}"
+                            alt="{{ line_item.title | escape }}"
+                            width="80"
+                            height="80"
+                            loading="lazy">
+                        {%- endif -%}
+                        <div class="wg-order-table__product-info">
+                          <a href="{{ line_item.product.url }}" class="wg-order-table__product-name">
+                            {{ line_item.title }}
+                          </a>
+                          {%- unless line_item.product.has_only_default_variant -%}
+                            <span class="wg-order-table__variant">{{ line_item.variant.title }}</span>
+                          {%- endunless -%}
+                        </div>
+                      </div>
+                    </td>
+                    <td class="wg-order-table__td" data-label="単価">
+                      {{ line_item.price | money_without_currency }}円
+                    </td>
+                    <td class="wg-order-table__td" data-label="数量">
+                      {{ line_item.quantity }}
+                    </td>
+                    <td class="wg-order-table__td" data-label="小計">
+                      {{ line_item.final_line_price | money_without_currency }}円
+                    </td>
+                  </tr>
+                {%- endfor -%}
+              </tbody>
+            </table>
+
+            {%- comment %} 価格サマリー {%- endcomment %}
+            <div class="wg-order-detail__summary">
+              <dl class="wg-order-detail__summary-list">
+                <div class="wg-order-detail__summary-row">
+                  <dt>小計</dt>
+                  <dd>{{ order.subtotal_price | money_without_currency }}円</dd>
+                </div>
+                {%- for shipping_method in order.shipping_methods -%}
+                  <div class="wg-order-detail__summary-row">
+                    <dt>送料（{{ shipping_method.title }}）</dt>
+                    <dd>{{ shipping_method.price | money_without_currency }}円</dd>
+                  </div>
+                {%- endfor -%}
+                {%- for discount in order.cart_level_discount_applications -%}
+                  <div class="wg-order-detail__summary-row wg-order-detail__summary-row--discount">
+                    <dt>割引（{{ discount.title }}）</dt>
+                    <dd>-{{ discount.total_allocated_amount | money_without_currency }}円</dd>
+                  </div>
+                {%- endfor -%}
+                <div class="wg-order-detail__summary-row wg-order-detail__summary-row--total">
+                  <dt>合計（税込）</dt>
+                  <dd class="wg-order-detail__total-price">{{ order.total_price | money_without_currency }}円</dd>
+                </div>
+              </dl>
+            </div>
+          </div>
+
+          {%- comment %} 配送先・請求先 {%- endcomment %}
+          <div class="wg-order-detail__addresses">
+            <div class="wg-order-detail__address-card">
+              <h2 class="wg-order-detail__section-title">お届け先</h2>
+              {%- if order.shipping_address -%}
+                <address class="wg-order-detail__address">
+                  {{ order.shipping_address.last_name }} {{ order.shipping_address.first_name }} 様<br>
+                  〒{{ order.shipping_address.zip }}<br>
+                  {{ order.shipping_address.province }}{{ order.shipping_address.city }}<br>
+                  {{ order.shipping_address.address1 }}
+                  {%- if order.shipping_address.address2 != blank -%}
+                    {{ order.shipping_address.address2 }}
+                  {%- endif -%}<br>
+                  {{ order.shipping_address.phone }}
+                </address>
+              {%- endif -%}
+            </div>
+          </div>
+
+        </div>
+      </div>
+
+    </div>
+  </section>
+</div>
+
+{% schema %}
+{
+  "name": "WinGrow 注文詳細",
+  "settings": [],
+  "presets": [
+    {
+      "name": "WinGrow 注文詳細"
+    }
+  ]
+}
+{% endschema %}

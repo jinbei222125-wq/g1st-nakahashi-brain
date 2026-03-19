@@ -1,0 +1,313 @@
+{
+  "sections": {
+    "wg-hero-slider": {
+      "type": "wg-hero-slider",
+      "blocks": {
+        "slide-1": {
+          "type": "slide",
+          "settings": {
+            "main_text": "極上の味を\nご自宅で。",
+            "sub_text": "北海道直送"
+          }
+        },
+        "slide-2": {
+          "type": "slide",
+          "settings": {
+            "main_text": "旬の美味しさを\nお届け",
+            "sub_text": "新鮮直送"
+          }
+        },
+        "slide-3": {
+          "type": "slide",
+          "settings": {
+            "main_text": "大切な方への\n贈り物に",
+            "sub_text": "ギフト対応"
+          }
+        }
+      },
+      "block_order": ["slide-1", "slide-2", "slide-3"]
+    },
+    "wg-product-ranking": {
+      "type": "wg-product-ranking",
+      "settings": {
+        "subtitle": "当店で売れ筋商品をご紹介！",
+        "title": "人気ランキング",
+        "products_count": 4
+      }
+    },
+    "wg-category": {
+      "type": "wg-category",
+      "blocks": {
+        "cat-1": {
+          "type": "category",
+          "settings": {
+            "title": "か に",
+            "description": "テキストテキストテキストテキスト\nテキストテキストテキストテキスト"
+          }
+        },
+        "cat-2": {
+          "type": "category",
+          "settings": {
+            "title": "魚介類",
+            "description": "テキストテキストテキストテキスト\nテキストテキストテキストテキスト"
+          }
+        },
+        "cat-3": {
+          "type": "category",
+          "settings": {
+            "title": "海鮮加工品",
+            "description": "テキストテキストテキストテキスト\nテキストテキストテキストテキスト"
+          }
+        }
+      },
+      "block_order": ["cat-1", "cat-2", "cat-3"],
+      "settings": {
+        "title": "カテゴリーから選ぶ",
+        "btn_text": "商品一覧を見る"
+      }
+    },
+    "wg-purpose": {
+      "type": "wg-purpose",
+      "blocks": {
+        "scene-1": {
+          "type": "scene_tag",
+          "settings": { "label": "誕生日プレゼント" }
+        },
+        "scene-2": {
+          "type": "scene_tag",
+          "settings": { "label": "内祝い" }
+        },
+        "scene-3": {
+          "type": "scene_tag",
+          "settings": { "label": "お中元・お歳暮" }
+        },
+        "scene-4": {
+          "type": "scene_tag",
+          "settings": { "label": "お正月・年末年始" }
+        },
+        "price-1": {
+          "type": "price_tag",
+          "settings": { "label": "送料無料" }
+        },
+        "price-2": {
+          "type": "price_tag",
+          "settings": { "label": "〜5,000円" }
+        },
+        "price-3": {
+          "type": "price_tag",
+          "settings": { "label": "〜10,000円" }
+        },
+        "price-4": {
+          "type": "price_tag",
+          "settings": { "label": "〜15,000円" }
+        },
+        "price-5": {
+          "type": "price_tag",
+          "settings": { "label": "〜20,000円" }
+        },
+        "img-1": {
+          "type": "image_card",
+          "settings": { "label": "初めての方におすすめ" }
+        },
+        "img-2": {
+          "type": "image_card",
+          "settings": { "label": "新商品" }
+        }
+      },
+      "block_order": [
+        "scene-1", "scene-2", "scene-3", "scene-4",
+        "price-1", "price-2", "price-3", "price-4", "price-5",
+        "img-1", "img-2"
+      ],
+      "settings": {
+        "subtitle": "記念日やギフトにぴったり",
+        "title": "目的で選ぶ",
+        "scene_label": "シーンで探す",
+        "price_label": "価格で探す"
+      }
+    },
+    "wg-sale-products": {
+      "type": "wg-sale-products",
+      "settings": {
+        "subtitle": "早い者勝ちの大特価！",
+        "title": "お買い得品",
+        "products_count": 4
+      }
+    },
+    "wg-seasonal": {
+      "type": "wg-seasonal",
+      "settings": {
+        "subtitle": "旬ならではの美味しさ！",
+        "title": "季節のおすすめ",
+        "products_count": 4
+      }
+    },
+    "wg-featured": {
+      "type": "wg-featured",
+      "settings": {
+        "label": "当店イチオシ",
+        "title": "幻の魚「○○」入荷しました！",
+        "text": "テキストテキストテキストテキストテキストテキストテキストテキスト\nテキストテキストテキストテキストテキストテキストテキストテキスト\nテキストテキストテキストテキストテキストテキストテキストテキスト",
+        "btn_text": "商品を見る"
+      }
+    },
+    "wg-news-sns": {
+      "type": "wg-news-sns",
+      "blocks": {
+        "news-1": {
+          "type": "news_item",
+          "settings": {
+            "date": "2025.08.01",
+            "text": "テキストテキストテキストテキストテキストテキストテキストテキスト"
+          }
+        },
+        "news-2": {
+          "type": "news_item",
+          "settings": {
+            "date": "2025.08.01",
+            "text": "テキストテキストテキストテキストテキストテキストテキストテキスト"
+          }
+        },
+        "news-3": {
+          "type": "news_item",
+          "settings": {
+            "date": "2025.08.01",
+            "text": "テキストテキストテキストテキストテキストテキストテキストテキスト"
+          }
+        }
+      },
+      "block_order": ["news-1", "news-2", "news-3"],
+      "settings": {
+        "news_title": "お知らせ",
+        "news_btn_text": "一覧を見る",
+        "sns_title": "公式SNS",
+        "sns_subtitle": "最新情報、旬の商品の情報など随時更新しています。"
+      }
+    },
+    "wg-company": {
+      "type": "wg-company",
+      "settings": {
+        "title": "運営会社",
+        "info": "〒060-0002\n北海道札幌市中央区北2条西2丁目34　フージャース札幌ビル 10F\n011-596-0967"
+      }
+    },
+    "wg-footer": {
+      "type": "wg-footer",
+      "blocks": {
+        "nav-1": {
+          "type": "nav_item",
+          "settings": {
+            "icon": "home",
+            "title": "はじめての方へ",
+            "description": "当オンラインショップの\nご利用ガイド"
+          }
+        },
+        "nav-2": {
+          "type": "nav_item",
+          "settings": {
+            "icon": "user",
+            "title": "会員登録",
+            "description": "当オンラインショップの\n会員登録はこちら"
+          }
+        },
+        "nav-3": {
+          "type": "nav_item",
+          "settings": {
+            "icon": "building",
+            "title": "運営会社",
+            "description": "当オンラインショップの\n運営会社",
+            "external": true
+          }
+        },
+        "nav-4": {
+          "type": "nav_item",
+          "settings": {
+            "icon": "mail",
+            "title": "お問い合わせ",
+            "description": "お問い合わせフォームは\nこちらから"
+          }
+        },
+        "links-1": {
+          "type": "link_group",
+          "settings": {
+            "heading": "商品一覧",
+            "links_text": "かに,魚介類,海鮮加工品",
+            "links_url": "#,#,#"
+          }
+        },
+        "links-2": {
+          "type": "link_group",
+          "settings": {
+            "heading": "ご利用ガイド",
+            "links_text": "注文方法,お支払い方法,送料について,不良品について",
+            "links_url": "#,#,#,#"
+          }
+        },
+        "links-3": {
+          "type": "link_group",
+          "settings": {
+            "heading": "会員登録・ログイン",
+            "links_text": "新規会員登録,ログイン,購入履歴",
+            "links_url": "#,#,#"
+          }
+        },
+        "links-4": {
+          "type": "link_group",
+          "settings": {
+            "heading": "個人情報保護方針",
+            "links_text": "",
+            "links_url": ""
+          }
+        },
+        "links-5": {
+          "type": "link_group",
+          "settings": {
+            "heading": "会社概要",
+            "links_text": "",
+            "links_url": ""
+          }
+        },
+        "links-6": {
+          "type": "link_group",
+          "settings": {
+            "heading": "お問い合わせ",
+            "links_text": "",
+            "links_url": ""
+          }
+        },
+        "legal-1": {
+          "type": "legal_link",
+          "settings": { "text": "特定商取引法に基づく表記" }
+        },
+        "legal-2": {
+          "type": "legal_link",
+          "settings": { "text": "プライバシーポリシー" }
+        },
+        "legal-3": {
+          "type": "legal_link",
+          "settings": { "text": "利用規約" }
+        }
+      },
+      "block_order": [
+        "nav-1", "nav-2", "nav-3", "nav-4",
+        "links-1", "links-2", "links-3", "links-4", "links-5", "links-6",
+        "legal-1", "legal-2", "legal-3"
+      ],
+      "settings": {
+        "copyright": "Copyright©WinGrow Allrights reserved."
+      }
+    }
+  },
+  "order": [
+    "wg-hero-slider",
+    "wg-product-ranking",
+    "wg-category",
+    "wg-purpose",
+    "wg-sale-products",
+    "wg-seasonal",
+    "wg-featured",
+    "wg-news-sns",
+    "wg-company",
+    "wg-footer"
+  ]
+}

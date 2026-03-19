@@ -1,0 +1,187 @@
+{% comment %}
+  WinGrow 検索ページ
+  - 検索フォーム
+  - 検索結果（商品・記事を分類表示）
+  - 結果ゼロ時の誘導
+{% endcomment %}
+
+<div class="wg-site">
+  <section class="wg-search">
+    <div class="wg-container">
+
+      {%- comment %} パンくずリスト {%- endcomment %}
+      <nav class="wg-breadcrumb" aria-label="パンくずリスト">
+        <ol class="wg-breadcrumb__list">
+          <li class="wg-breadcrumb__item">
+            <a href="{{ routes.root_url }}" class="wg-breadcrumb__link">トップページ</a>
+          </li>
+          <li class="wg-breadcrumb__item wg-breadcrumb__item--current">商品を探す</li>
+        </ol>
+      </nav>
+
+      {%- comment %} 検索フォーム {%- endcomment %}
+      <div class="wg-search__hero">
+        <h1 class="wg-search__title">商品を探す</h1>
+        <form action="{{ routes.search_url }}" method="get" role="search" class="wg-search__form">
+          <div class="wg-search__input-wrap">
+            <input
+              type="search"
+              name="q"
+              value="{{ search.terms | escape }}"
+              placeholder="キーワードを入力（例：ズワイガニ、海鮮丼）"
+              class="wg-search__input"
+              aria-label="検索キーワード"
+              autofocus>
+            <input type="hidden" name="type" value="product,article">
+            <button type="submit" class="wg-search__submit" aria-label="検索">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <circle cx="11" cy="11" r="8"/>
+                <line x1="21" y1="21" x2="16.65" y2="16.65"/>
+              </svg>
+              検索
+            </button>
+          </div>
+        </form>
+
+        {%- comment %} よく検索されるキーワード {%- endcomment %}
+        <div class="wg-search__popular">
+          <span class="wg-search__popular-label">よく検索されるキーワード：</span>
+          <a href="{{ routes.search_url }}?q=ズワイガニ&type=product" class="wg-search__popular-tag">ズワイガニ</a>
+          <a href="{{ routes.search_url }}?q=毛ガニ&type=product" class="wg-search__popular-tag">毛ガニ</a>
+          <a href="{{ routes.search_url }}?q=いくら&type=product" class="wg-search__popular-tag">いくら</a>
+          <a href="{{ routes.search_url }}?q=海鮮丼&type=product" class="wg-search__popular-tag">海鮮丼</a>
+          <a href="{{ routes.search_url }}?q=ギフト&type=product" class="wg-search__popular-tag">ギフト</a>
+        </div>
+      </div>
+
+      {%- comment %} 検索結果 {%- endcomment %}
+      {%- if search.performed -%}
+        <div class="wg-search__results">
+
+          {%- if search.results_count > 0 -%}
+            <p class="wg-search__results-count">
+              「{{ search.terms }}」の検索結果：{{ search.results_count }}件
+            </p>
+
+            {%- comment %} 商品結果 {%- endcomment %}
+            {%- assign product_results = search.results | where: 'object_type', 'product' -%}
+            {%- if product_results.size > 0 -%}
+              <div class="wg-search__section">
+                <h2 class="wg-search__section-title">商品</h2>
+                <div class="wg-product-grid">
+                  {%- for item in product_results limit: section.settings.results_per_page -%}
+                    <div class="wg-product-card wg-fade-in">
+                      <a href="{{ item.url }}" class="wg-product-card__image">
+                        {%- if item.featured_image -%}
+                          <img
+                            src="{{ item.featured_image | image_url: width: 600 }}"
+                            alt="{{ item.featured_image.alt | escape | default: item.title }}"
+                            width="600"
+                            height="600"
+                            loading="lazy">
+                        {%- else -%}
+                          {{ 'product-1' | placeholder_svg_tag: 'wg-placeholder-img' }}
+                        {%- endif -%}
+                      </a>
+                      <div class="wg-product-card__body">
+                        <a href="{{ item.url }}" class="wg-product-name">{{ item.title }}</a>
+                        <div class="wg-product-rating">
+                          <div class="wg-stars">
+                            {% for i in (1..5) %}<span class="wg-star">★</span>{% endfor %}
+                          </div>
+                          <span class="wg-product-price">
+                            <span class="wg-product-price__num">
+                              {{ item.price | money_without_currency }}
+                            </span>
+                            <span class="wg-product-price__tax">円（税込）</span>
+                          </span>
+                        </div>
+                        <form action="{{ routes.cart_add_url }}" method="post" enctype="multipart/form-data">
+                          <input type="hidden" name="id"
+                                 value="{{ item.selected_or_first_available_variant.id }}">
+                          <input type="hidden" name="quantity" value="1">
+                          <button type="submit" class="wg-btn-cart"
+                                  {% unless item.available %}disabled{% endunless %}>
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+                              <circle cx="9" cy="21" r="1"/><circle cx="20" cy="21" r="1"/>
+                              <path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"/>
+                            </svg>
+                            {%- if item.available -%}カートに入れる{%- else -%}売り切れ{%- endif -%}
+                          </button>
+                        </form>
+                      </div>
+                    </div>
+                  {%- endfor -%}
+                </div>
+              </div>
+            {%- endif -%}
+
+            {%- comment %} 記事結果 {%- endcomment %}
+            {%- assign article_results = search.results | where: 'object_type', 'article' -%}
+            {%- if article_results.size > 0 -%}
+              <div class="wg-search__section">
+                <h2 class="wg-search__section-title">お知らせ</h2>
+                <ul class="wg-search__article-list">
+                  {%- for item in article_results -%}
+                    <li class="wg-search__article-item">
+                      <a href="{{ item.url }}" class="wg-search__article-link">
+                        <span class="wg-search__article-date">
+                          {{ item.published_at | date: '%Y.%m.%d' }}
+                        </span>
+                        <span class="wg-search__article-title">{{ item.title }}</span>
+                      </a>
+                    </li>
+                  {%- endfor -%}
+                </ul>
+              </div>
+            {%- endif -%}
+
+          {%- else -%}
+            {%- comment %} 結果ゼロ {%- endcomment %}
+            <div class="wg-search__empty">
+              <p class="wg-search__empty-text">
+                「{{ search.terms }}」に一致する商品・記事が見つかりませんでした。
+              </p>
+              <p class="wg-search__empty-hint">
+                別のキーワードで検索するか、商品一覧をご覧ください。
+              </p>
+              <a href="{{ routes.all_products_collection_url }}" class="wg-btn-navy">
+                全商品を見る
+                <span class="wg-btn-arrow">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <line x1="5" y1="12" x2="19" y2="12"/>
+                    <polyline points="12 5 19 12 12 19"/>
+                  </svg>
+                </span>
+              </a>
+            </div>
+          {%- endif -%}
+
+        </div>
+      {%- endif -%}
+
+    </div>
+  </section>
+</div>
+
+{% schema %}
+{
+  "name": "WinGrow 検索ページ",
+  "settings": [
+    {
+      "type": "range",
+      "id": "results_per_page",
+      "label": "1ページの表示件数",
+      "min": 4,
+      "max": 24,
+      "step": 4,
+      "default": 12
+    }
+  ],
+  "presets": [
+    {
+      "name": "WinGrow 検索ページ"
+    }
+  ]
+}
+{% endschema %}

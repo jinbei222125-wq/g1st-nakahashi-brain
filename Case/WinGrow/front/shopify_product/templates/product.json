@@ -1,0 +1,16 @@
+{
+  "sections": {
+    "wg-product-main": {
+      "type": "wg-product-main",
+      "settings": {}
+    },
+    "wg-product-related": {
+      "type": "wg-product-related",
+      "settings": {
+        "products_count": 4,
+        "title": "この商品に合わせて買われています"
+      }
+    }
+  },
+  "order": ["wg-product-main", "wg-product-related"]
+}

@@ -1,0 +1,9 @@
+{
+  "sections": {
+    "wg-cart-main": {
+      "type": "wg-cart-main",
+      "settings": {}
+    }
+  },
+  "order": ["wg-cart-main"]
+}

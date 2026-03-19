@@ -1,0 +1,903 @@
+{% comment %}
+  KAMUY - TOPページ カスタムセクション v2
+  ファイル: sections/index-top.liquid
+  説明: Shopify テーマエディタから画像・商品・テキストを設定可能
+       人気ランキング・カテゴリー・目的・お買い得品・季節のおすすめ・当店イチオシ
+{% endcomment %}
+
+<!-- ========== HERO BANNER ========== -->
+<section class="hero-section" aria-label="メインビジュアル">
+  {% if section.settings.hero_image != blank %}
+    <img
+      src="{{ section.settings.hero_image | img_url: '1920x' }}"
+      srcset="{{ section.settings.hero_image | img_url: '800x' }} 800w,
+              {{ section.settings.hero_image | img_url: '1400x' }} 1400w,
+              {{ section.settings.hero_image | img_url: '1920x' }} 1920w"
+      sizes="100vw"
+      alt="{{ section.settings.hero_image.alt | default: '北海道直送 海鮮' }}"
+      class="hero-bg"
+      aria-hidden="true"
+    >
+  {% else %}
+    <img
+      src="{{ 'hero-apparel-1' | placeholder_svg_tag }}"
+      alt="ヒーロー画像"
+      class="hero-bg"
+      aria-hidden="true"
+    >
+  {% endif %}
+
+  <div class="hero-overlay" aria-hidden="true"></div>
+
+  <div class="hero-inner">
+    {% if section.settings.hero_badge_text != blank %}
+    <div class="hero-badge" aria-hidden="true">
+      <p class="hero-badge-sub">{{ section.settings.hero_badge_text }}</p>
+      <p class="hero-badge-weight">{{ section.settings.hero_badge_weight }}</p>
+    </div>
+    {% endif %}
+
+    <div class="hero-spacer"></div>
+
+    <div class="hero-catch">
+      {% if section.settings.hero_origin != blank %}
+        <p class="hero-origin">{{ section.settings.hero_origin }}</p>
+      {% endif %}
+      <h1 class="hero-title">{{ section.settings.hero_title | newline_to_br }}</h1>
+      {% if section.settings.hero_free_amount != blank %}
+      <div class="hero-free-badge">
+        <span class="hero-free-amount">{{ section.settings.hero_free_amount }}</span>
+        <span class="hero-free-label">{{ section.settings.hero_free_label }}</span>
+      </div>
+      {% endif %}
+    </div>
+  </div>
+</section>
+
+
+<!-- ========== RANKING ========== -->
+<section class="section-ranking" aria-labelledby="ranking-title-{{ section.id }}">
+  <div class="container">
+    <div class="section-head">
+      <div class="section-wave" aria-hidden="true"><span></span><span></span><span></span></div>
+      <p class="section-sub">{{ section.settings.ranking_sub }}</p>
+      <h2 class="section-title" id="ranking-title-{{ section.id }}">{{ section.settings.ranking_title }}</h2>
+    </div>
+
+    <div class="ranking-grid">
+      {%- assign rank_i = 0 -%}
+      {%- for block in section.blocks -%}
+        {%- if block.type == 'ranking_product' -%}
+          {%- assign rank_i = rank_i | plus: 1 -%}
+          {%- assign product = block.settings.product -%}
+          <div class="product-card ranking-card rank-{{ rank_i }}" {{ block.shopify_attributes }}>
+            {%- if rank_i == 1 -%}
+              <span class="rank-badge rank-gold">1位</span>
+            {%- elsif rank_i == 2 -%}
+              <span class="rank-badge rank-silver">2位</span>
+            {%- elsif rank_i == 3 -%}
+              <span class="rank-badge rank-bronze">3位</span>
+            {%- else -%}
+              <span class="rank-badge rank-4th">{{ rank_i }}位</span>
+            {%- endif -%}
+
+            <div class="product-img-wrap">
+              {%- if product != blank -%}
+                <a href="{{ product.url }}">
+                  <img
+                    src="{{ product.featured_image | img_url: '400x400', crop: 'center' }}"
+                    alt="{{ product.title }}"
+                    loading="lazy"
+                    width="400" height="400"
+                  >
+                </a>
+              {%- else -%}
+                {{ 'product-1' | placeholder_svg_tag: 'placeholder-svg' }}
+              {%- endif -%}
+            </div>
+
+            <div class="product-info">
+              {%- if product != blank -%}
+                <span class="product-label">{{ block.settings.label | default: '冷凍' }}</span>
+                <h3 class="product-name">{{ product.title }}</h3>
+                <div class="product-stars" aria-label="評価: 5つ星">★★★★★</div>
+                <p class="product-price">
+                  {{ product.price | money }}<span class="tax">（税込）</span>
+                </p>
+                <a href="{{ product.url }}?variant={{ product.first_available_variant.id }}" class="btn-cart">
+                  カートに入れる
+                </a>
+              {%- endif -%}
+            </div>
+          </div>
+        {%- endif -%}
+      {%- endfor -%}
+    </div>
+  </div>
+</section>
+
+
+<!-- ========== CATEGORY ========== -->
+<section class="section-category" aria-labelledby="category-title-{{ section.id }}">
+  <div class="container">
+    <div class="category-head">
+      <h2 class="category-head-title" id="category-title-{{ section.id }}">
+        {{ section.settings.category_title }}
+      </h2>
+      {% if section.settings.category_more_url != blank %}
+        <a href="{{ section.settings.category_more_url }}" class="btn-more-white">
+          商品一覧を見る →
+        </a>
+      {% else %}
+        <a href="{{ routes.collections_url }}/all" class="btn-more-white">商品一覧を見る →</a>
+      {% endif %}
+    </div>
+
+    <div class="category-grid">
+      {%- for block in section.blocks -%}
+        {%- if block.type == 'category_item' -%}
+          <a href="{{ block.settings.url | default: routes.collections_url }}" class="category-card" {{ block.shopify_attributes }}>
+            <div class="category-img-wrap">
+              {%- if block.settings.image != blank -%}
+                <img
+                  src="{{ block.settings.image | img_url: '600x450', crop: 'center' }}"
+                  alt="{{ block.settings.title }}"
+                  loading="lazy"
+                  width="600" height="450"
+                >
+              {%- else -%}
+                {{ 'collection-1' | placeholder_svg_tag: 'placeholder-svg' }}
+              {%- endif -%}
+            </div>
+            <div class="category-info">
+              <h3>{{ block.settings.title }}</h3>
+              <p>{{ block.settings.description }}</p>
+            </div>
+          </a>
+        {%- endif -%}
+      {%- endfor -%}
+    </div>
+  </div>
+</section>
+
+
+<!-- ========== PURPOSE（目的で選ぶ）========== -->
+<section class="section-purpose" aria-labelledby="purpose-title-{{ section.id }}">
+  <div class="container">
+    <div class="section-head">
+      <div class="section-wave" aria-hidden="true"><span></span><span></span><span></span></div>
+      <p class="section-sub">{{ section.settings.purpose_sub }}</p>
+      <h2 class="section-title" id="purpose-title-{{ section.id }}">{{ section.settings.purpose_title }}</h2>
+    </div>
+
+    <div class="purpose-layout">
+      <div class="purpose-tags-col">
+        <!-- シーンで探す -->
+        <div class="purpose-block">
+          <h3 class="purpose-block-title">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><path d="M20.59 13.41l-7.17 7.17a2 2 0 01-2.83 0L2 12V2h10l8.59 8.59a2 2 0 010 2.82z"/><line x1="7" y1="7" x2="7.01" y2="7"/></svg>
+            シーンで探す
+          </h3>
+          <div class="purpose-tags">
+            {%- assign scene_tags = section.settings.scene_tags | split: ',' -%}
+            {%- for tag in scene_tags -%}
+              <a href="{{ routes.collections_url }}/all?filter.p.tag={{ tag | strip | url_encode }}" class="purpose-tag">
+                {{ tag | strip }}
+              </a>
+            {%- endfor -%}
+          </div>
+        </div>
+
+        <!-- 価格で探す -->
+        <div class="purpose-block">
+          <h3 class="purpose-block-title">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><line x1="12" y1="1" x2="12" y2="23"/><path d="M17 5H9.5a3.5 3.5 0 000 7h5a3.5 3.5 0 010 7H6"/></svg>
+            価格で探す
+          </h3>
+          <div class="purpose-tags">
+            <a href="{{ routes.collections_url }}/all?sort_by=price-ascending&filter.v.price.lte=10000" class="purpose-tag">
+              送料無料 〜¥10,000
+            </a>
+            <a href="{{ routes.collections_url }}/all?sort_by=price-ascending&filter.v.price.lte=15000" class="purpose-tag">
+              〜¥15,000
+            </a>
+            <a href="{{ routes.collections_url }}/all?sort_by=price-ascending&filter.v.price.lte=20000" class="purpose-tag">
+              〜¥20,000
+            </a>
+            <a href="{{ routes.collections_url }}/all?sort_by=price-descending" class="purpose-tag">
+              ¥20,000以上
+            </a>
+          </div>
+        </div>
+      </div>
+
+      <!-- 右: 画像 -->
+      <div class="purpose-images">
+        {%- if section.settings.purpose_image_1 != blank -%}
+          <a href="{{ section.settings.purpose_link_1 | default: routes.collections_url }}" class="purpose-img-item">
+            <img
+              src="{{ section.settings.purpose_image_1 | img_url: '400x400', crop: 'center' }}"
+              alt="{{ section.settings.purpose_label_1 }}"
+              loading="lazy"
+              width="400" height="400"
+            >
+            <div class="purpose-img-label">{{ section.settings.purpose_label_1 }}</div>
+          </a>
+        {%- else -%}
+          <div class="purpose-img-item" style="background:#e8dcc8;">
+            <div class="purpose-img-label">{{ section.settings.purpose_label_1 }}</div>
+          </div>
+        {%- endif -%}
+
+        {%- if section.settings.purpose_image_2 != blank -%}
+          <a href="{{ section.settings.purpose_link_2 | default: routes.collections_url }}" class="purpose-img-item">
+            <img
+              src="{{ section.settings.purpose_image_2 | img_url: '400x400', crop: 'center' }}"
+              alt="{{ section.settings.purpose_label_2 }}"
+              loading="lazy"
+              width="400" height="400"
+            >
+            <div class="purpose-img-label">{{ section.settings.purpose_label_2 }}</div>
+          </a>
+        {%- else -%}
+          <div class="purpose-img-item" style="background:#e8dcc8;">
+            <div class="purpose-img-label">{{ section.settings.purpose_label_2 }}</div>
+          </div>
+        {%- endif -%}
+      </div>
+    </div>
+  </div>
+</section>
+
+
+<!-- ========== SALE PRODUCTS（お買い得品）========== -->
+<section class="section-sale" aria-labelledby="sale-title-{{ section.id }}">
+  <div class="container">
+    <div class="section-head">
+      <div class="section-wave" aria-hidden="true"><span></span><span></span><span></span></div>
+      <p class="section-sub">{{ section.settings.sale_sub }}</p>
+      <h2 class="section-title" id="sale-title-{{ section.id }}">{{ section.settings.sale_title }}</h2>
+    </div>
+
+    <div class="products-grid">
+      {%- for block in section.blocks -%}
+        {%- if block.type == 'sale_product' -%}
+          {%- assign product = block.settings.product -%}
+          {%- if product != blank -%}
+            <div class="product-card" {{ block.shopify_attributes }}>
+              {%- if block.settings.sale_label != blank -%}
+                <span class="sale-badge-label">{{ block.settings.sale_label }}</span>
+              {%- endif -%}
+
+              <div class="product-img-wrap">
+                <a href="{{ product.url }}">
+                  <img
+                    src="{{ product.featured_image | img_url: '400x400', crop: 'center' }}"
+                    alt="{{ product.title }}"
+                    loading="lazy"
+                    width="400" height="400"
+                  >
+                </a>
+              </div>
+
+              <div class="product-info">
+                <span class="product-label">{{ block.settings.label | default: '冷凍' }}</span>
+                <h3 class="product-name">{{ product.title }}</h3>
+                <div class="product-stars">★★★★★</div>
+                <p class="product-price">
+                  {%- if product.compare_at_price > product.price -%}
+                    <span class="price-original">{{ product.compare_at_price | money }}</span>
+                  {%- endif -%}
+                  {{ product.price | money }}<span class="tax">（税込）</span>
+                </p>
+                <a href="{{ product.url }}?variant={{ product.first_available_variant.id }}" class="btn-cart">
+                  カートに入れる
+                </a>
+              </div>
+            </div>
+          {%- endif -%}
+        {%- endif -%}
+      {%- endfor -%}
+    </div>
+  </div>
+</section>
+
+
+<!-- ========== SEASONAL（季節のおすすめ）========== -->
+<section class="section-seasonal" aria-labelledby="seasonal-title-{{ section.id }}">
+  <div class="container">
+    <div class="section-head">
+      <div class="section-wave" aria-hidden="true"><span></span><span></span><span></span></div>
+      <p class="section-sub">{{ section.settings.seasonal_sub }}</p>
+      <h2 class="section-title" id="seasonal-title-{{ section.id }}">{{ section.settings.seasonal_title }}</h2>
+    </div>
+
+    <div class="products-grid">
+      {%- for block in section.blocks -%}
+        {%- if block.type == 'seasonal_product' -%}
+          {%- assign product = block.settings.product -%}
+          {%- if product != blank -%}
+            <div class="product-card" {{ block.shopify_attributes }}>
+              <div class="product-img-wrap">
+                <a href="{{ product.url }}">
+                  <img
+                    src="{{ product.featured_image | img_url: '400x400', crop: 'center' }}"
+                    alt="{{ product.title }}"
+                    loading="lazy"
+                    width="400" height="400"
+                  >
+                </a>
+              </div>
+
+              <div class="product-info">
+                <span class="product-label">{{ block.settings.label | default: '冷凍' }}</span>
+                <h3 class="product-name">{{ product.title }}</h3>
+                <div class="product-stars">★★★★★</div>
+                <p class="product-price">
+                  {{ product.price | money }}<span class="tax">（税込）</span>
+                </p>
+                <a href="{{ product.url }}?variant={{ product.first_available_variant.id }}" class="btn-cart">
+                  カートに入れる
+                </a>
+              </div>
+            </div>
+          {%- endif -%}
+        {%- endif -%}
+      {%- endfor -%}
+    </div>
+  </div>
+</section>
+
+
+<!-- ========== FEATURED（当店イチオシ）========== -->
+<section class="section-featured" aria-labelledby="featured-title-{{ section.id }}">
+  <div class="container">
+    <div class="featured-layout">
+      <!-- 画像 -->
+      <div class="featured-img-wrap">
+        {%- if section.settings.featured_image != blank -%}
+          <img
+            src="{{ section.settings.featured_image | img_url: '800x600', crop: 'center' }}"
+            alt="{{ section.settings.featured_title }}"
+            loading="lazy"
+            width="800" height="600"
+          >
+        {%- else -%}
+          {{ 'image' | placeholder_svg_tag: 'placeholder-svg' }}
+        {%- endif -%}
+      </div>
+
+      <!-- テキスト -->
+      <div class="featured-content">
+        <p class="featured-eyebrow">FEATURED PRODUCT</p>
+        <h2 class="featured-title" id="featured-title-{{ section.id }}">{{ section.settings.featured_title }}</h2>
+        <p class="featured-subtitle">{{ section.settings.featured_subtitle }}</p>
+        <p class="featured-text">{{ section.settings.featured_text }}</p>
+        <a href="{{ section.settings.featured_url | default: '#' }}" class="btn-primary">
+          商品を見る
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="width:14px;height:14px;"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
+        </a>
+      </div>
+    </div>
+  </div>
+</section>
+
+
+<!-- ========== NEWS & SNS ========== -->
+<section class="section-news-sns" aria-label="お知らせと公式SNS">
+  <div class="container">
+    <div class="news-sns-layout">
+      <!-- お知らせ（ブログ記事を自動取得） -->
+      <div class="news-block">
+        <h2 class="block-title">お知らせ</h2>
+        <ul class="news-list">
+          {%- assign blog_handle = section.settings.news_blog | default: 'news' -%}
+          {%- assign news_blog = blogs[blog_handle] -%}
+          {%- if news_blog.articles.size > 0 -%}
+            {%- for article in news_blog.articles limit: 4 -%}
+              <li class="news-item">
+                <span class="news-date">{{ article.published_at | date: '%Y.%m.%d' }}</span>
+                <a href="{{ article.url }}" class="news-link">{{ article.title }}</a>
+              </li>
+            {%- endfor -%}
+          {%- else -%}
+            <li class="news-item">
+              <span class="news-date">{{ 'now' | date: '%Y.%m.%d' }}</span>
+              <a href="#" class="news-link">KAMUYショップがオープンしました。北海道直送の新鮮な海産物をお届けします。</a>
+            </li>
+          {%- endif -%}
+        </ul>
+        <a href="{{ blogs[blog_handle].url | default: '/blogs/news' }}" class="btn-outline">
+          一覧を見る →
+        </a>
+      </div>
+
+      <!-- 公式SNS -->
+      <div class="sns-block">
+        <h2 class="block-title">公式SNS</h2>
+        <p class="sns-desc">公式の各SNSの情報を随時更新しています。<br>最新情報をいち早くお届けします。</p>
+        <div class="sns-links">
+          {%- if section.settings.sns_facebook != blank -%}
+          <a href="{{ section.settings.sns_facebook }}" target="_blank" rel="noopener noreferrer" class="sns-btn sns-facebook">
+            <span class="sns-icon-wrap">f</span>
+            Facebook
+          </a>
+          {%- endif -%}
+          {%- if section.settings.sns_twitter != blank -%}
+          <a href="{{ section.settings.sns_twitter }}" target="_blank" rel="noopener noreferrer" class="sns-btn sns-twitter">
+            <span class="sns-icon-wrap">𝕏</span>
+            X（Twitter）
+          </a>
+          {%- endif -%}
+          {%- if section.settings.sns_instagram != blank -%}
+          <a href="{{ section.settings.sns_instagram }}" target="_blank" rel="noopener noreferrer" class="sns-btn sns-instagram">
+            <span class="sns-icon-wrap">📷</span>
+            Instagram
+          </a>
+          {%- endif -%}
+          {%- if section.settings.sns_youtube != blank -%}
+          <a href="{{ section.settings.sns_youtube }}" target="_blank" rel="noopener noreferrer" class="sns-btn sns-youtube">
+            <span class="sns-icon-wrap">▶</span>
+            YouTube
+          </a>
+          {%- endif -%}
+          {%- if section.settings.sns_tiktok != blank -%}
+          <a href="{{ section.settings.sns_tiktok }}" target="_blank" rel="noopener noreferrer" class="sns-btn sns-tiktok">
+            <span class="sns-icon-wrap">♪</span>
+            TikTok
+          </a>
+          {%- endif -%}
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+
+<!-- ========== COMPANY（運営会社）========== -->
+<section class="section-company" aria-labelledby="company-title-{{ section.id }}">
+  <div class="container">
+    <h2 class="block-title" id="company-title-{{ section.id }}">運営会社</h2>
+    <div class="company-layout">
+      <div class="company-info">
+        <table class="company-info-table">
+          <tbody>
+            <tr>
+              <th scope="row">会社名</th>
+              <td>{{ section.settings.company_name | default: '株式会社WinGrow' }}</td>
+            </tr>
+            <tr>
+              <th scope="row">住所</th>
+              <td>{{ section.settings.company_address | default: '〒060-0002 北海道札幌市中央区北2条西2丁目34' | newline_to_br }}</td>
+            </tr>
+            <tr>
+              <th scope="row">受付時間</th>
+              <td>{{ section.settings.company_hours | default: '毎日 12:00〜21:00' }}</td>
+            </tr>
+            <tr>
+              <th scope="row">お問い合わせ</th>
+              <td>
+                <a href="mailto:{{ section.settings.company_email | default: 'info@kamuy-shop.jp' }}" style="color:var(--color-primary);">
+                  {{ section.settings.company_email | default: 'info@kamuy-shop.jp' }}
+                </a>
+              </td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="company-map-wrap">
+        {%- if section.settings.company_map_image != blank -%}
+          <img
+            src="{{ section.settings.company_map_image | img_url: '640x360', crop: 'center' }}"
+            alt="会社所在地マップ"
+            loading="lazy"
+            width="640" height="360"
+          >
+        {%- elsif section.settings.company_map_embed != blank -%}
+          {{ section.settings.company_map_embed }}
+        {%- else -%}
+          <img
+            src="https://placehold.co/640x360/ddd/666?text=MAP"
+            alt="会社所在地マップ"
+            loading="lazy"
+          >
+        {%- endif -%}
+      </div>
+    </div>
+  </div>
+</section>
+
+
+{% schema %}
+{
+  "name": "TOPページ (KAMUY)",
+  "class": "kamuy-top-section",
+  "settings": [
+
+    {
+      "type": "header",
+      "content": "━━ ヒーローバナー ━━"
+    },
+    {
+      "type": "image_picker",
+      "id": "hero_image",
+      "label": "ヒーロー背景画像",
+      "info": "推奨サイズ: 1920×440px"
+    },
+    {
+      "type": "text",
+      "id": "hero_badge_text",
+      "label": "バッジ上段テキスト",
+      "default": "厚！むきホタテ"
+    },
+    {
+      "type": "text",
+      "id": "hero_badge_weight",
+      "label": "バッジ下段テキスト",
+      "default": "玉冷 250g"
+    },
+    {
+      "type": "text",
+      "id": "hero_origin",
+      "label": "産地テキスト",
+      "default": "北海道直送"
+    },
+    {
+      "type": "textarea",
+      "id": "hero_title",
+      "label": "メインキャッチコピー（改行可）",
+      "default": "極上の味を\nご自宅で"
+    },
+    {
+      "type": "text",
+      "id": "hero_free_amount",
+      "label": "送料無料条件",
+      "default": "10,000円以上"
+    },
+    {
+      "type": "text",
+      "id": "hero_free_label",
+      "label": "送料無料ラベル",
+      "default": "送料無料"
+    },
+
+    {
+      "type": "header",
+      "content": "━━ 人気ランキング ━━"
+    },
+    {
+      "type": "text",
+      "id": "ranking_sub",
+      "label": "サブテキスト",
+      "default": "海産専門店厳選食品をご紹介！"
+    },
+    {
+      "type": "text",
+      "id": "ranking_title",
+      "label": "セクションタイトル",
+      "default": "人気ランキング"
+    },
+
+    {
+      "type": "header",
+      "content": "━━ カテゴリー ━━"
+    },
+    {
+      "type": "text",
+      "id": "category_title",
+      "label": "カテゴリータイトル",
+      "default": "カテゴリーから選ぶ"
+    },
+    {
+      "type": "url",
+      "id": "category_more_url",
+      "label": "「商品一覧を見る」リンクURL"
+    },
+
+    {
+      "type": "header",
+      "content": "━━ 目的で選ぶ ━━"
+    },
+    {
+      "type": "text",
+      "id": "purpose_sub",
+      "label": "サブテキスト",
+      "default": "記念日や贈り物にぴったり！"
+    },
+    {
+      "type": "text",
+      "id": "purpose_title",
+      "label": "タイトル",
+      "default": "目的で選ぶ"
+    },
+    {
+      "type": "text",
+      "id": "scene_tags",
+      "label": "シーンタグ（カンマ区切り）",
+      "default": "誕生日プレゼント,内祝い,お中元・お歳暮,記念日・特別な日",
+      "info": "Shopify商品タグと一致させてください"
+    },
+    {
+      "type": "image_picker",
+      "id": "purpose_image_1",
+      "label": "目的画像1"
+    },
+    {
+      "type": "text",
+      "id": "purpose_label_1",
+      "label": "目的ラベル1",
+      "default": "贈り物におすすめ"
+    },
+    {
+      "type": "url",
+      "id": "purpose_link_1",
+      "label": "目的リンク1"
+    },
+    {
+      "type": "image_picker",
+      "id": "purpose_image_2",
+      "label": "目的画像2"
+    },
+    {
+      "type": "text",
+      "id": "purpose_label_2",
+      "label": "目的ラベル2",
+      "default": "新商品"
+    },
+    {
+      "type": "url",
+      "id": "purpose_link_2",
+      "label": "目的リンク2"
+    },
+
+    {
+      "type": "header",
+      "content": "━━ お買い得品 ━━"
+    },
+    {
+      "type": "text",
+      "id": "sale_sub",
+      "label": "サブテキスト",
+      "default": "買い逃し厳禁のお得品！"
+    },
+    {
+      "type": "text",
+      "id": "sale_title",
+      "label": "タイトル",
+      "default": "お買い得品"
+    },
+
+    {
+      "type": "header",
+      "content": "━━ 季節のおすすめ ━━"
+    },
+    {
+      "type": "text",
+      "id": "seasonal_sub",
+      "label": "サブテキスト",
+      "default": "旬なうちにお買い求め！"
+    },
+    {
+      "type": "text",
+      "id": "seasonal_title",
+      "label": "タイトル",
+      "default": "季節のおすすめ"
+    },
+
+    {
+      "type": "header",
+      "content": "━━ 当店イチオシ ━━"
+    },
+    {
+      "type": "image_picker",
+      "id": "featured_image",
+      "label": "イチオシ商品画像",
+      "info": "推奨サイズ: 800×600px"
+    },
+    {
+      "type": "text",
+      "id": "featured_title",
+      "label": "タイトル",
+      "default": "当店イチオシ"
+    },
+    {
+      "type": "text",
+      "id": "featured_subtitle",
+      "label": "商品名",
+      "default": "タラバガニ ビートロ 800g"
+    },
+    {
+      "type": "textarea",
+      "id": "featured_text",
+      "label": "説明文",
+      "default": "殻がカットされていて食べやすい、太脚で肉厚なタラバガニ。カニパーティーに最適で贅沢感たっぷり。北海道加工・急速冷凍で鮮度保持、無添加処理。初めての方にも食べやすく、贈答用にもおすすめです。"
+    },
+    {
+      "type": "url",
+      "id": "featured_url",
+      "label": "「商品を見る」リンクURL"
+    },
+
+    {
+      "type": "header",
+      "content": "━━ お知らせ ━━"
+    },
+    {
+      "type": "blog",
+      "id": "news_blog",
+      "label": "お知らせブログ",
+      "info": "表示するブログを選択（デフォルト: news）"
+    },
+
+    {
+      "type": "header",
+      "content": "━━ 公式SNS ━━"
+    },
+    {
+      "type": "url",
+      "id": "sns_facebook",
+      "label": "Facebook URL"
+    },
+    {
+      "type": "url",
+      "id": "sns_twitter",
+      "label": "X（Twitter）URL"
+    },
+    {
+      "type": "url",
+      "id": "sns_instagram",
+      "label": "Instagram URL"
+    },
+    {
+      "type": "url",
+      "id": "sns_youtube",
+      "label": "YouTube URL"
+    },
+    {
+      "type": "url",
+      "id": "sns_tiktok",
+      "label": "TikTok URL"
+    },
+
+    {
+      "type": "header",
+      "content": "━━ 運営会社 ━━"
+    },
+    {
+      "type": "text",
+      "id": "company_name",
+      "label": "会社名",
+      "default": "株式会社WinGrow"
+    },
+    {
+      "type": "textarea",
+      "id": "company_address",
+      "label": "住所",
+      "default": "〒060-0002\n北海道札幌市中央区北2条西2丁目34\nフージャース札幌ビル10F"
+    },
+    {
+      "type": "text",
+      "id": "company_hours",
+      "label": "受付時間",
+      "default": "毎日 12:00〜21:00"
+    },
+    {
+      "type": "text",
+      "id": "company_email",
+      "label": "メールアドレス",
+      "default": "info@kamuy-shop.jp"
+    },
+    {
+      "type": "image_picker",
+      "id": "company_map_image",
+      "label": "地図画像",
+      "info": "Google マップのスクリーンショットなど"
+    },
+    {
+      "type": "html",
+      "id": "company_map_embed",
+      "label": "地図埋め込みコード（iframeタグ）",
+      "info": "Googleマップの「共有」→「地図を埋め込む」で取得"
+    }
+  ],
+
+  "blocks": [
+    {
+      "type": "ranking_product",
+      "name": "ランキング商品",
+      "limit": 4,
+      "settings": [
+        {
+          "type": "product",
+          "id": "product",
+          "label": "商品を選択"
+        },
+        {
+          "type": "text",
+          "id": "label",
+          "label": "商品ラベル（冷凍/常温/冷蔵）",
+          "default": "冷凍"
+        }
+      ]
+    },
+    {
+      "type": "category_item",
+      "name": "カテゴリー",
+      "limit": 3,
+      "settings": [
+        {
+          "type": "image_picker",
+          "id": "image",
+          "label": "カテゴリー画像",
+          "info": "推奨サイズ: 600×450px"
+        },
+        {
+          "type": "text",
+          "id": "title",
+          "label": "カテゴリー名"
+        },
+        {
+          "type": "textarea",
+          "id": "description",
+          "label": "説明文"
+        },
+        {
+          "type": "url",
+          "id": "url",
+          "label": "リンクURL"
+        }
+      ]
+    },
+    {
+      "type": "sale_product",
+      "name": "お買い得商品",
+      "limit": 4,
+      "settings": [
+        {
+          "type": "product",
+          "id": "product",
+          "label": "商品を選択"
+        },
+        {
+          "type": "text",
+          "id": "sale_label",
+          "label": "セールラベル（例: 25% OFF）",
+          "default": "SALE"
+        },
+        {
+          "type": "text",
+          "id": "label",
+          "label": "商品ラベル",
+          "default": "冷凍"
+        }
+      ]
+    },
+    {
+      "type": "seasonal_product",
+      "name": "季節のおすすめ商品",
+      "limit": 4,
+      "settings": [
+        {
+          "type": "product",
+          "id": "product",
+          "label": "商品を選択"
+        },
+        {
+          "type": "text",
+          "id": "label",
+          "label": "商品ラベル",
+          "default": "冷凍"
+        }
+      ]
+    }
+  ],
+
+  "presets": [
+    {
+      "name": "TOPページ (KAMUY)",
+      "category": "Custom"
+    }
+  ]
+}
+{% endschema %}

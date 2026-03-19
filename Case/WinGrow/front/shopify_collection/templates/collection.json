@@ -1,0 +1,17 @@
+{
+  "sections": {
+    "wg-collection-hero": {
+      "type": "wg-collection-hero",
+      "settings": {}
+    },
+    "wg-collection-main": {
+      "type": "wg-collection-main",
+      "settings": {
+        "products_per_page": 12,
+        "show_filter": true,
+        "show_sort": true
+      }
+    }
+  },
+  "order": ["wg-collection-hero", "wg-collection-main"]
+}

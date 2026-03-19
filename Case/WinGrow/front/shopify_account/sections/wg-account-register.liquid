@@ -1,0 +1,111 @@
+{% comment %}
+  WinGrow 新規登録ページ
+{% endcomment %}
+
+<div class="wg-site">
+  <section class="wg-account-auth">
+    <div class="wg-container">
+
+      <nav class="wg-breadcrumb" aria-label="パンくずリスト">
+        <ol class="wg-breadcrumb__list">
+          <li class="wg-breadcrumb__item">
+            <a href="{{ routes.root_url }}" class="wg-breadcrumb__link">トップページ</a>
+          </li>
+          <li class="wg-breadcrumb__item">
+            <a href="{{ routes.account_login_url }}" class="wg-breadcrumb__link">ログイン</a>
+          </li>
+          <li class="wg-breadcrumb__item wg-breadcrumb__item--current">新規登録</li>
+        </ol>
+      </nav>
+
+      <div class="wg-account-auth__inner wg-account-auth__inner--single">
+        <div class="wg-account-auth__box">
+          <h1 class="wg-account-auth__title">新規アカウント作成</h1>
+          <p class="wg-account-auth__subtitle">必要事項を入力してアカウントを作成してください。</p>
+
+          {%- form 'create_customer' -%}
+            {%- if form.errors -%}
+              <div class="wg-form-error" role="alert">
+                <ul>
+                  {%- for error in form.errors -%}
+                    <li>{{ error | capitalize }}: {{ form.errors.messages[error] }}</li>
+                  {%- endfor -%}
+                </ul>
+              </div>
+            {%- endif -%}
+
+            <div class="wg-form-row">
+              <div class="wg-form-group">
+                <label class="wg-form-label" for="FirstName">姓</label>
+                <input
+                  type="text"
+                  name="customer[first_name]"
+                  id="FirstName"
+                  class="wg-form-input"
+                  placeholder="山田"
+                  autocomplete="given-name">
+              </div>
+              <div class="wg-form-group">
+                <label class="wg-form-label" for="LastName">名</label>
+                <input
+                  type="text"
+                  name="customer[last_name]"
+                  id="LastName"
+                  class="wg-form-input"
+                  placeholder="太郎"
+                  autocomplete="family-name">
+              </div>
+            </div>
+
+            <div class="wg-form-group">
+              <label class="wg-form-label" for="Email">メールアドレス <span class="wg-form-required">必須</span></label>
+              <input
+                type="email"
+                name="customer[email]"
+                id="Email"
+                class="wg-form-input"
+                placeholder="example@email.com"
+                autocomplete="email"
+                required>
+            </div>
+
+            <div class="wg-form-group">
+              <label class="wg-form-label" for="CreatePassword">パスワード <span class="wg-form-required">必須</span></label>
+              <input
+                type="password"
+                name="customer[password]"
+                id="CreatePassword"
+                class="wg-form-input"
+                placeholder="8文字以上"
+                autocomplete="new-password"
+                minlength="5"
+                required>
+            </div>
+
+            <button type="submit" class="wg-btn-cart wg-btn-auth">
+              アカウントを作成する
+            </button>
+
+            <p class="wg-account-auth__login-link">
+              すでにアカウントをお持ちの方は
+              <a href="{{ routes.account_login_url }}" class="wg-form-link">こちらからログイン</a>
+            </p>
+          {%- endform -%}
+        </div>
+      </div>
+
+    </div>
+  </section>
+</div>
+
+{% schema %}
+{
+  "name": "WinGrow 新規登録",
+  "settings": [],
+  "presets": [
+    {
+      "name": "WinGrow 新規登録"
+    }
+  ]
+}
+{% endschema %}

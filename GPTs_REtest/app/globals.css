@@ -1,0 +1,67 @@
+@import "tailwindcss";
+
+@theme {
+  --color-background: #0F0F12;
+  --color-foreground: #F0F0F0;
+
+  --color-primary: #00E5FF;
+  /* Cyan (Creative) */
+  --color-secondary: #7B61FF;
+  /* Purple (Engineer) */
+  --color-accent: #FF007A;
+  /* Pink (Agency) */
+  --color-surface: #1A1A1E;
+  /* Card background */
+
+  --font-sans: var(--font-noto-sans-jp), sans-serif;
+  --font-heading: var(--font-oswald), sans-serif;
+}
+
+/* Base styles */
+body {
+  background-color: var(--color-background);
+  color: var(--color-foreground);
+  font-family: var(--font-sans);
+  overflow-x: hidden;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+/* Custom Utilities */
+@utility glass {
+  background: rgba(255, 255, 255, 0.03);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  border: 1px solid rgba(255, 255, 255, 0.05);
+}
+
+@utility text-gradient {
+  background-clip: text;
+  -webkit-background-clip: text;
+  color: transparent;
+  background-image: linear-gradient(to right, var(--color-primary), var(--color-secondary), var(--color-accent));
+}
+
+/* Custom Scrollbar */
+::-webkit-scrollbar {
+  width: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: #0F0F12;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #333;
+  border-radius: 4px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #555;
+}
+
+@keyframes shimmer {
+  to {
+    transform: translateX(100%);
+  }
+}

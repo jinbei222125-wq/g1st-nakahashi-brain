@@ -1,0 +1,2520 @@
+<!DOCTYPE html>
+<html lang="ja">
+  <head>
+    <meta charset="UTF-8" />
+    <meta
+      name="viewport"
+      content="width=device-width, initial-scale=1.0"
+    />
+    <title>株式会社W.O.JP | 未経験から挑戦するための採用・育成プラットフォーム</title>
+    <meta
+      name="description"
+      content="株式会社W.O.JP公式サイト。未経験からの挑戦を応援し、クリエイティブ・ITエンジニア・人材エージェント事業を通じて、20代のキャリア投資と育成にコミットします。"
+    />
+    <style>
+      :root {
+        --color-bg: #050816;
+        --color-bg-soft: #0b1020;
+        --color-card: #111827;
+        --color-accent-orange: #ff6b35;
+        --color-accent-orange-soft: rgba(255, 107, 53, 0.12);
+        --color-accent-blue: #2563eb;
+        --color-accent-blue-soft: rgba(37, 99, 235, 0.15);
+        --color-text-main: #f9fafb;
+        --color-text-muted: #9ca3af;
+        --color-border-subtle: rgba(156, 163, 175, 0.25);
+        --radius-lg: 20px;
+        --radius-xl: 28px;
+        --shadow-soft: 0 20px 40px rgba(15, 23, 42, 0.7);
+        --shadow-pill: 0 18px 30px rgba(37, 99, 235, 0.45);
+        --header-height: 68px;
+      }
+
+      * {
+        box-sizing: border-box;
+      }
+
+      html,
+      body {
+        margin: 0;
+        padding: 0;
+        font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI",
+          sans-serif;
+        background: radial-gradient(circle at top, #0b1120 0, #020617 55%);
+        color: var(--color-text-main);
+        scroll-behavior: smooth;
+      }
+
+      body {
+        padding-bottom: 64px; /* fixed CTA 分 */
+      }
+
+      a {
+        color: inherit;
+        text-decoration: none;
+      }
+
+      img {
+        max-width: 100%;
+        display: block;
+      }
+
+      main {
+        max-width: 1120px;
+        margin: 0 auto;
+        padding: 0 18px 80px;
+      }
+
+      /* Header */
+      header {
+        position: sticky;
+        top: 0;
+        z-index: 50;
+        backdrop-filter: blur(18px);
+        background: linear-gradient(
+          to right,
+          rgba(15, 23, 42, 0.96),
+          rgba(6, 11, 25, 0.96)
+        );
+        border-bottom: 1px solid rgba(148, 163, 184, 0.25);
+      }
+
+      .header-inner {
+        max-width: 1120px;
+        margin: 0 auto;
+        padding: 10px 18px;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 16px;
+      }
+
+      .brand {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+      }
+
+      .brand-mark {
+        width: 34px;
+        height: 34px;
+        border-radius: 999px;
+        background: conic-gradient(
+          from 140deg,
+          #ff6b35,
+          #fbbf24,
+          #22c55e,
+          #2563eb,
+          #a855f7,
+          #ff6b35
+        );
+        padding: 2px;
+      }
+
+      .brand-mark-inner {
+        width: 100%;
+        height: 100%;
+        border-radius: inherit;
+        background: radial-gradient(circle at 20% 0, #1d283a 0, #020617 60%);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        color: #f9fafb;
+        font-weight: 800;
+        font-size: 15px;
+        letter-spacing: 0.08em;
+      }
+
+      .brand-text {
+        display: flex;
+        flex-direction: column;
+        gap: 2px;
+      }
+
+      .brand-name {
+        font-size: 14px;
+        font-weight: 700;
+        letter-spacing: 0.12em;
+        text-transform: uppercase;
+      }
+
+      .brand-tagline {
+        font-size: 10px;
+        color: var(--color-text-muted);
+      }
+
+      nav {
+        display: none;
+      }
+
+      .nav-list {
+        display: flex;
+        list-style: none;
+        padding: 0;
+        margin: 0;
+        gap: 18px;
+        font-size: 13px;
+      }
+
+      .nav-link {
+        position: relative;
+        padding: 4px 0;
+        color: var(--color-text-muted);
+        font-weight: 500;
+      }
+
+      .nav-link:hover,
+      .nav-link.active {
+        color: #e5e7eb;
+      }
+
+      .nav-link::after {
+        content: "";
+        position: absolute;
+        left: 0;
+        bottom: -4px;
+        width: 0;
+        height: 2px;
+        background: linear-gradient(
+          to right,
+          var(--color-accent-orange),
+          var(--color-accent-blue)
+        );
+        border-radius: 999px;
+        transition: width 0.2s ease-out;
+      }
+
+      .nav-link:hover::after,
+      .nav-link.active::after {
+        width: 100%;
+      }
+
+      .header-cta {
+        display: none;
+      }
+
+      .btn-pill {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        gap: 8px;
+        padding: 9px 18px;
+        border-radius: 999px;
+        border: none;
+        cursor: pointer;
+        font-size: 13px;
+        font-weight: 600;
+        letter-spacing: 0.04em;
+        text-transform: uppercase;
+        background: linear-gradient(
+          135deg,
+          var(--color-accent-orange),
+          var(--color-accent-blue)
+        );
+        color: #f9fafb;
+        box-shadow: var(--shadow-pill);
+        transition: transform 0.12s ease-out, box-shadow 0.12s ease-out,
+          filter 0.1s ease-out;
+      }
+
+      .btn-pill span.icon {
+        font-size: 15px;
+      }
+
+      .btn-pill:hover {
+        transform: translateY(-1px) scale(1.01);
+        filter: brightness(1.05);
+        box-shadow: 0 20px 40px rgba(37, 99, 235, 0.55);
+      }
+
+      .btn-pill:active {
+        transform: translateY(0);
+        box-shadow: 0 6px 18px rgba(15, 23, 42, 0.8);
+      }
+
+      .menu-toggle {
+        width: 34px;
+        height: 34px;
+        border-radius: 999px;
+        border: 1px solid rgba(148, 163, 184, 0.5);
+        background: radial-gradient(circle at top, #0f172a 0, #020617 70%);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        cursor: pointer;
+      }
+
+      .menu-toggle span {
+        width: 15px;
+        height: 2px;
+        border-radius: 999px;
+        background: #e5e7eb;
+        position: relative;
+      }
+
+      .menu-toggle span::before,
+      .menu-toggle span::after {
+        content: "";
+        position: absolute;
+        left: 0;
+        width: 15px;
+        height: 2px;
+        border-radius: 999px;
+        background: #e5e7eb;
+        transition: transform 0.18s ease-out, opacity 0.18s ease-out;
+      }
+
+      .menu-toggle span::before {
+        top: -5px;
+      }
+
+      .menu-toggle span::after {
+        top: 5px;
+      }
+
+      .menu-toggle.open span {
+        background: transparent;
+      }
+
+      .menu-toggle.open span::before {
+        transform: translateY(5px) rotate(45deg);
+      }
+
+      .menu-toggle.open span::after {
+        transform: translateY(-5px) rotate(-45deg);
+      }
+
+      .mobile-nav {
+        display: none;
+        border-top: 1px solid rgba(148, 163, 184, 0.35);
+        background: radial-gradient(circle at top, #020617 0, #020617 100%);
+      }
+
+      .mobile-nav.open {
+        display: block;
+      }
+
+      .mobile-nav-list {
+        list-style: none;
+        margin: 0;
+        padding: 10px 18px 16px;
+        display: flex;
+        flex-direction: column;
+        gap: 4px;
+        font-size: 14px;
+      }
+
+      .mobile-nav-link {
+        padding: 8px 4px;
+        color: var(--color-text-muted);
+      }
+
+      .mobile-nav-link span {
+        font-size: 12px;
+        color: var(--color-accent-blue);
+        margin-right: 6px;
+      }
+
+      .mobile-header-cta {
+        margin-top: 6px;
+        display: flex;
+      }
+
+      /* Hero */
+      .hero {
+        padding-top: 26px;
+        display: grid;
+        grid-template-columns: 1fr;
+        gap: 26px;
+      }
+
+      .hero-badge-row {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 8px;
+        align-items: center;
+      }
+
+      .pill-badge {
+        display: inline-flex;
+        align-items: center;
+        gap: 8px;
+        padding: 5px 11px;
+        border-radius: 999px;
+        border: 1px solid rgba(148, 163, 184, 0.45);
+        background: radial-gradient(
+          circle at top left,
+          rgba(37, 99, 235, 0.35),
+          rgba(15, 23, 42, 0.85)
+        );
+        font-size: 11px;
+        color: var(--color-text-muted);
+      }
+
+      .pill-dot {
+        width: 10px;
+        height: 10px;
+        border-radius: 999px;
+        background: radial-gradient(circle at 25% 15%, #f97316, #1e293b);
+        box-shadow: 0 0 0 4px rgba(248, 250, 252, 0.04),
+          0 0 0 8px rgba(249, 115, 22, 0.28);
+      }
+
+      .pill-badge strong {
+        color: #e5e7eb;
+        font-weight: 600;
+      }
+
+      .hero-meta {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 6px;
+        margin-top: 6px;
+        font-size: 10px;
+        color: var(--color-text-muted);
+      }
+
+      .hero-meta span {
+        padding: 3px 8px;
+        border-radius: 999px;
+        border: 1px solid rgba(148, 163, 184, 0.3);
+        background: rgba(15, 23, 42, 0.9);
+      }
+
+      .hero-title {
+        margin-top: 18px;
+      }
+
+      .hero-title h1 {
+        font-size: 26px;
+        line-height: 1.25;
+        margin: 0 0 4px;
+        letter-spacing: 0.03em;
+      }
+
+      .hero-title h1 span.sound {
+        display: inline-block;
+        padding: 2px 10px 4px;
+        border-radius: 999px;
+        background: linear-gradient(
+          120deg,
+          rgba(255, 107, 53, 0.2),
+          rgba(37, 99, 235, 0.3)
+        );
+        border: 1px solid rgba(248, 250, 252, 0.18);
+        box-shadow: 0 14px 30px rgba(15, 23, 42, 0.9);
+      }
+
+      .hero-sub {
+        font-size: 13px;
+        color: var(--color-text-muted);
+        line-height: 1.8;
+        margin-top: 10px;
+      }
+
+      .hero-sub strong {
+        color: #e5e7eb;
+      }
+
+      .hero-quote {
+        margin-top: 14px;
+        padding: 10px 12px;
+        border-radius: 14px;
+        border: 1px solid rgba(59, 130, 246, 0.5);
+        background: linear-gradient(
+          135deg,
+          rgba(15, 23, 42, 0.88),
+          rgba(30, 64, 175, 0.94)
+        );
+        font-size: 11px;
+        color: #e5e7eb;
+        position: relative;
+        overflow: hidden;
+      }
+
+      .hero-quote::before {
+        content: "代表メッセージより";
+        position: absolute;
+        top: 6px;
+        right: 10px;
+        font-size: 9px;
+        color: rgba(191, 219, 254, 0.7);
+      }
+
+      .hero-quote p {
+        margin: 0;
+      }
+
+      .hero-quote p span {
+        opacity: 0.8;
+      }
+
+      .hero-actions {
+        display: flex;
+        flex-direction: column;
+        gap: 10px;
+        margin-top: 18px;
+      }
+
+      .btn-primary {
+        width: 100%;
+        padding: 12px 16px;
+        border-radius: 999px;
+        border: none;
+        cursor: pointer;
+        background: linear-gradient(
+          130deg,
+          var(--color-accent-orange),
+          var(--color-accent-blue)
+        );
+        box-shadow: var(--shadow-pill);
+        color: #f9fafb;
+        font-size: 14px;
+        font-weight: 700;
+        letter-spacing: 0.08em;
+        text-transform: uppercase;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        gap: 8px;
+      }
+
+      .btn-primary span.icon {
+        font-size: 16px;
+      }
+
+      .btn-secondary {
+        width: 100%;
+        padding: 11px 16px;
+        border-radius: 999px;
+        border: 1px solid rgba(148, 163, 184, 0.6);
+        background: radial-gradient(
+          circle at top left,
+          rgba(37, 99, 235, 0.24),
+          rgba(15, 23, 42, 0.96)
+        );
+        color: #e5e7eb;
+        font-size: 13px;
+        font-weight: 600;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        gap: 8px;
+      }
+
+      .hero-note {
+        margin-top: 6px;
+        font-size: 11px;
+        color: var(--color-text-muted);
+      }
+
+      .hero-note strong {
+        color: #fbbf24;
+        font-weight: 600;
+      }
+
+      .hero-visual {
+        position: relative;
+        min-height: 200px;
+        border-radius: var(--radius-xl);
+        border: 1px solid rgba(148, 163, 184, 0.28);
+        background: radial-gradient(
+            circle at 10% -10%,
+            rgba(248, 250, 252, 0.32),
+            transparent 55%
+          ),
+          radial-gradient(
+            circle at 85% 110%,
+            rgba(37, 99, 235, 0.7),
+            transparent 55%
+          ),
+          radial-gradient(
+            circle at 0 110%,
+            rgba(251, 146, 60, 0.7),
+            transparent 55%
+          ),
+          #020617;
+        padding: 16px 16px 14px;
+        box-shadow: var(--shadow-soft);
+        overflow: hidden;
+      }
+
+      .hero-visual-header {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        font-size: 11px;
+        color: rgba(15, 23, 42, 0.9);
+      }
+
+      .hero-visual-tabs {
+        display: inline-flex;
+        padding: 3px;
+        border-radius: 999px;
+        background: rgba(15, 23, 42, 0.06);
+      }
+
+      .hero-visual-tab {
+        padding: 3px 10px;
+        font-size: 10px;
+        border-radius: 999px;
+        color: rgba(15, 23, 42, 0.8);
+        font-weight: 600;
+      }
+
+      .hero-visual-tab.active {
+        background: rgba(15, 23, 42, 0.94);
+        color: #e5e7eb;
+      }
+
+      .hero-visual-chip {
+        padding: 3px 8px;
+        border-radius: 999px;
+        background: rgba(15, 23, 42, 0.94);
+        color: #e5e7eb;
+      }
+
+      .hero-visual-body {
+        margin-top: 16px;
+        display: grid;
+        grid-template-columns: 1.1fr 1fr;
+        gap: 10px;
+        font-size: 11px;
+      }
+
+      .hero-visual-board {
+        background: rgba(15, 23, 42, 0.96);
+        border-radius: 16px;
+        padding: 10px 10px 8px;
+        border: 1px solid rgba(148, 163, 184, 0.5);
+      }
+
+      .board-header {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        margin-bottom: 8px;
+      }
+
+      .board-title {
+        font-size: 11px;
+        color: #e5e7eb;
+        font-weight: 600;
+      }
+
+      .board-kpi {
+        font-size: 10px;
+        color: #9ca3af;
+      }
+
+      .board-tags {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 6px;
+        margin-bottom: 8px;
+      }
+
+      .board-tag {
+        padding: 4px 8px;
+        border-radius: 999px;
+        background: rgba(31, 41, 55, 0.9);
+        border: 1px solid rgba(55, 65, 81, 0.9);
+        font-size: 10px;
+        color: #e5e7eb;
+      }
+
+      .board-timeline {
+        display: grid;
+        grid-template-columns: repeat(4, minmax(0, 1fr));
+        gap: 4px;
+      }
+
+      .board-step {
+        border-radius: 10px;
+        padding: 6px 6px 6px;
+        background: radial-gradient(
+          circle at top,
+          rgba(59, 130, 246, 0.35),
+          rgba(17, 24, 39, 0.98)
+        );
+        border: 1px solid rgba(59, 130, 246, 0.8);
+        display: flex;
+        flex-direction: column;
+        gap: 4px;
+      }
+
+      .board-step span.label {
+        font-size: 9px;
+        color: rgba(226, 232, 240, 0.9);
+      }
+
+      .board-step span.main {
+        font-size: 11px;
+        font-weight: 600;
+      }
+
+      .board-step span.sub {
+        font-size: 9px;
+        color: #9ca3af;
+      }
+
+      .hero-visual-side {
+        display: flex;
+        flex-direction: column;
+        gap: 8px;
+      }
+
+      .side-card {
+        border-radius: 14px;
+        padding: 8px 9px;
+        background: rgba(15, 23, 42, 0.96);
+        border: 1px solid rgba(148, 163, 184, 0.5);
+      }
+
+      .side-card h3 {
+        font-size: 11px;
+        margin: 0 0 4px;
+        color: #e5e7eb;
+      }
+
+      .side-metrics {
+        display: flex;
+        gap: 8px;
+        font-size: 10px;
+      }
+
+      .metric {
+        flex: 1;
+        padding: 6px 6px 5px;
+        border-radius: 10px;
+        background: rgba(15, 23, 42, 0.98);
+        border: 1px solid rgba(55, 65, 81, 0.9);
+      }
+
+      .metric-label {
+        font-size: 9px;
+        color: #9ca3af;
+      }
+
+      .metric-value {
+        font-size: 13px;
+        font-weight: 700;
+        color: #f97316;
+      }
+
+      .metric-footnote {
+        font-size: 9px;
+        color: #9ca3af;
+      }
+
+      /* Sections */
+      section {
+        margin-top: 60px;
+      }
+
+      .section-header {
+        margin-bottom: 18px;
+      }
+
+      .section-kicker {
+        font-size: 11px;
+        color: var(--color-accent-blue);
+        letter-spacing: 0.16em;
+        text-transform: uppercase;
+        margin-bottom: 6px;
+      }
+
+      .section-title {
+        font-size: 20px;
+        margin: 0 0 4px;
+      }
+
+      .section-lead {
+        font-size: 13px;
+        color: var(--color-text-muted);
+        margin: 0;
+      }
+
+      /* Service snippet (Recruitment Agency) */
+      .service-highlight-grid {
+        display: grid;
+        grid-template-columns: 1fr;
+        gap: 12px;
+      }
+
+      .card {
+        border-radius: var(--radius-lg);
+        border: 1px solid var(--color-border-subtle);
+        background: radial-gradient(
+          circle at top left,
+          rgba(248, 250, 252, 0.05),
+          rgba(15, 23, 42, 0.98)
+        );
+        padding: 16px 16px 14px;
+      }
+
+      .card-header {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        gap: 10px;
+      }
+
+      .card-label {
+        font-size: 11px;
+        color: var(--color-text-muted);
+        text-transform: uppercase;
+        letter-spacing: 0.14em;
+      }
+
+      .chip {
+        font-size: 10px;
+        padding: 3px 9px;
+        border-radius: 999px;
+        border: 1px solid rgba(59, 130, 246, 0.8);
+        color: #bfdbfe;
+        background: rgba(15, 23, 42, 0.9);
+      }
+
+      .card-title {
+        margin-top: 8px;
+        font-size: 16px;
+        font-weight: 700;
+      }
+
+      .card-copy {
+        margin-top: 8px;
+        font-size: 13px;
+        color: var(--color-text-muted);
+        line-height: 1.7;
+      }
+
+      .card-list {
+        margin-top: 10px;
+        font-size: 12px;
+        color: var(--color-text-muted);
+        display: flex;
+        flex-wrap: wrap;
+        gap: 6px;
+      }
+
+      .card-list span {
+        padding: 4px 8px;
+        border-radius: 999px;
+        background: rgba(15, 23, 42, 0.96);
+        border: 1px solid rgba(75, 85, 99, 0.9);
+      }
+
+      .card-footer {
+        margin-top: 12px;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        font-size: 11px;
+        color: var(--color-text-muted);
+      }
+
+      .card-link {
+        font-size: 11px;
+        color: #bfdbfe;
+        display: inline-flex;
+        align-items: center;
+        gap: 4px;
+      }
+
+      .card-link span.icon {
+        font-size: 13px;
+      }
+
+      /* MVV */
+      .mvv-grid {
+        display: grid;
+        grid-template-columns: 1fr;
+        gap: 12px;
+      }
+
+      .mvv-item {
+        border-radius: var(--radius-lg);
+        border: 1px solid var(--color-border-subtle);
+        padding: 14px 14px 12px;
+        background: radial-gradient(
+          circle at top left,
+          rgba(248, 250, 252, 0.04),
+          rgba(15, 23, 42, 0.98)
+        );
+      }
+
+      .mvv-item h3 {
+        margin: 0 0 6px;
+        font-size: 14px;
+      }
+
+      .mvv-item p {
+        margin: 0;
+        font-size: 12px;
+        color: var(--color-text-muted);
+        line-height: 1.7;
+      }
+
+      .values-list {
+        margin: 8px 0 0;
+        padding-left: 18px;
+        font-size: 12px;
+        color: var(--color-text-muted);
+      }
+
+      /* Offices */
+      .offices-grid {
+        display: grid;
+        grid-template-columns: 1fr;
+        gap: 10px;
+      }
+
+      .office-card {
+        border-radius: 14px;
+        border: 1px solid rgba(55, 65, 81, 0.9);
+        background: linear-gradient(
+          145deg,
+          rgba(15, 23, 42, 0.99),
+          rgba(17, 24, 39, 0.95)
+        );
+        padding: 10px 12px 9px;
+        font-size: 12px;
+      }
+
+      .office-name {
+        font-weight: 600;
+        margin-bottom: 2px;
+      }
+
+      .office-address {
+        color: var(--color-text-muted);
+        font-size: 11px;
+      }
+
+      .office-tags {
+        margin-top: 5px;
+        font-size: 10px;
+        color: #60a5fa;
+      }
+
+      /* Cases */
+      .cases-grid {
+        display: grid;
+        grid-template-columns: 1fr;
+        gap: 12px;
+      }
+
+      .case-card {
+        border-radius: var(--radius-lg);
+        border: 1px solid rgba(55, 65, 81, 0.9);
+        padding: 12px 12px 11px;
+        background: radial-gradient(
+          circle at top left,
+          rgba(59, 130, 246, 0.22),
+          rgba(15, 23, 42, 0.96)
+        );
+        font-size: 12px;
+      }
+
+      .case-label {
+        font-size: 10px;
+        color: #bfdbfe;
+        text-transform: uppercase;
+        letter-spacing: 0.15em;
+        margin-bottom: 4px;
+      }
+
+      .case-title {
+        font-size: 13px;
+        font-weight: 600;
+        margin-bottom: 4px;
+      }
+
+      .case-meta {
+        font-size: 11px;
+        color: var(--color-text-muted);
+        margin-bottom: 6px;
+      }
+
+      .case-tags {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 4px;
+        font-size: 10px;
+        color: #bfdbfe;
+      }
+
+      .case-tags span {
+        padding: 3px 7px;
+        border-radius: 999px;
+        border: 1px solid rgba(129, 140, 248, 0.7);
+        background: rgba(15, 23, 42, 0.96);
+      }
+
+      /* CTA footer */
+      .cta-footer {
+        margin-top: 56px;
+        border-radius: var(--radius-xl);
+        border: 1px solid rgba(59, 130, 246, 0.7);
+        padding: 18px 16px 16px;
+        background: radial-gradient(
+            circle at top left,
+            rgba(56, 189, 248, 0.24),
+            transparent 60%
+          ),
+          radial-gradient(
+            circle at bottom right,
+            rgba(249, 115, 22, 0.4),
+            rgba(15, 23, 42, 0.96)
+          );
+        box-shadow: var(--shadow-soft);
+      }
+
+      .cta-footer h2 {
+        font-size: 18px;
+        margin: 0 0 4px;
+      }
+
+      .cta-footer p {
+        font-size: 13px;
+        color: var(--color-text-muted);
+        margin: 0 0 12px;
+      }
+
+      .cta-footer-actions {
+        display: flex;
+        flex-direction: column;
+        gap: 8px;
+      }
+
+      /* Business detail sections */
+      .business-detail {
+        margin-top: 40px;
+        border-radius: var(--radius-lg);
+        border: 1px solid rgba(55, 65, 81, 0.9);
+        padding: 16px 14px 14px;
+        background: radial-gradient(
+          circle at top left,
+          rgba(59, 130, 246, 0.22),
+          rgba(15, 23, 42, 0.98)
+        );
+      }
+
+      .business-detail header {
+        position: static;
+        backdrop-filter: none;
+        background: transparent;
+        border-bottom: none;
+        padding: 0;
+      }
+
+      .business-detail .badge-row {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 6px;
+        font-size: 10px;
+        color: #bfdbfe;
+        text-transform: uppercase;
+        letter-spacing: 0.14em;
+      }
+
+      .business-detail h2 {
+        margin: 6px 0 4px;
+        font-size: 17px;
+      }
+
+      .business-catch {
+        font-size: 13px;
+        color: #fbbf24;
+        margin-bottom: 8px;
+      }
+
+      .business-body {
+        font-size: 12px;
+        color: var(--color-text-muted);
+        line-height: 1.8;
+      }
+
+      .business-examples {
+        margin-top: 8px;
+        font-size: 12px;
+      }
+
+      .business-examples-title {
+        font-weight: 600;
+        margin-bottom: 4px;
+      }
+
+      .business-examples-list {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 6px;
+      }
+
+      .business-examples-list span {
+        padding: 4px 8px;
+        border-radius: 999px;
+        background: rgba(15, 23, 42, 0.98);
+        border: 1px solid rgba(75, 85, 99, 0.95);
+      }
+
+      .business-cta {
+        margin-top: 10px;
+        display: flex;
+        flex-direction: column;
+        gap: 6px;
+        font-size: 11px;
+      }
+
+      /* Company */
+      .company-grid {
+        display: grid;
+        grid-template-columns: 1fr;
+        gap: 14px;
+      }
+
+      .company-message {
+        border-radius: var(--radius-lg);
+        border: 1px solid rgba(59, 130, 246, 0.7);
+        padding: 14px 14px 12px;
+        background: radial-gradient(
+          circle at top left,
+          rgba(59, 130, 246, 0.25),
+          rgba(15, 23, 42, 0.98)
+        );
+        font-size: 12px;
+        line-height: 1.9;
+      }
+
+      .company-message h3 {
+        margin: 0 0 4px;
+        font-size: 14px;
+      }
+
+      .company-meta {
+        font-size: 11px;
+        color: var(--color-text-muted);
+        margin-bottom: 6px;
+      }
+
+      .company-overview {
+        border-radius: var(--radius-lg);
+        border: 1px solid rgba(55, 65, 81, 0.9);
+        padding: 14px 14px 10px;
+        background: rgba(15, 23, 42, 0.96);
+        font-size: 12px;
+      }
+
+      .overview-row {
+        display: flex;
+        justify-content: space-between;
+        gap: 10px;
+        padding: 6px 0;
+        border-bottom: 1px solid rgba(55, 65, 81, 0.7);
+      }
+
+      .overview-row:last-child {
+        border-bottom: none;
+      }
+
+      .overview-label {
+        font-size: 11px;
+        color: var(--color-text-muted);
+      }
+
+      .overview-value {
+        text-align: right;
+      }
+
+      /* Recruit */
+      .recruit-grid {
+        display: grid;
+        grid-template-columns: 1fr;
+        gap: 16px;
+      }
+
+      .recruit-positions,
+      .recruit-form,
+      .recruit-faq {
+        border-radius: var(--radius-lg);
+        border: 1px solid rgba(55, 65, 81, 0.9);
+        padding: 14px 14px 12px;
+        background: rgba(15, 23, 42, 0.96);
+      }
+
+      .recruit-positions h3,
+      .recruit-form h3,
+      .recruit-faq h3 {
+        margin: 0 0 6px;
+        font-size: 14px;
+      }
+
+      .job-list {
+        display: flex;
+        flex-direction: column;
+        gap: 8px;
+        font-size: 12px;
+      }
+
+      .job-item {
+        padding: 8px 8px 6px;
+        border-radius: 10px;
+        border: 1px solid rgba(75, 85, 99, 0.9);
+        background: rgba(15, 23, 42, 0.98);
+      }
+
+      .job-title {
+        font-weight: 600;
+        margin-bottom: 2px;
+      }
+
+      .job-meta {
+        font-size: 11px;
+        color: var(--color-text-muted);
+      }
+
+      .job-placeholder {
+        margin-top: 4px;
+        font-size: 11px;
+        color: rgba(148, 163, 184, 0.8);
+      }
+
+      .recruit-form p {
+        font-size: 12px;
+        color: var(--color-text-muted);
+        margin: 0 0 8px;
+      }
+
+      .form-grid {
+        display: grid;
+        grid-template-columns: 1fr;
+        gap: 8px;
+      }
+
+      .form-field {
+        display: flex;
+        flex-direction: column;
+        gap: 3px;
+        font-size: 12px;
+      }
+
+      .form-field label {
+        color: #e5e7eb;
+      }
+
+      .form-field small {
+        font-size: 10px;
+        color: var(--color-text-muted);
+      }
+
+      .form-field input,
+      .form-field select,
+      .form-field textarea {
+        border-radius: 10px;
+        border: 1px solid rgba(75, 85, 99, 0.9);
+        background: rgba(15, 23, 42, 0.98);
+        padding: 8px 9px;
+        color: #e5e7eb;
+        font-size: 12px;
+        outline: none;
+      }
+
+      .form-field input:focus,
+      .form-field select:focus,
+      .form-field textarea:focus {
+        border-color: rgba(59, 130, 246, 0.9);
+        box-shadow: 0 0 0 1px rgba(59, 130, 246, 0.4);
+      }
+
+      .form-note {
+        font-size: 10px;
+        color: var(--color-text-muted);
+        margin-top: 4px;
+      }
+
+      .faq-list {
+        display: flex;
+        flex-direction: column;
+        gap: 6px;
+        font-size: 12px;
+      }
+
+      .faq-item {
+        border-radius: 10px;
+        border: 1px solid rgba(75, 85, 99, 0.9);
+        background: rgba(15, 23, 42, 0.98);
+        overflow: hidden;
+      }
+
+      .faq-question {
+        padding: 8px 9px;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        cursor: pointer;
+      }
+
+      .faq-question span.q {
+        font-weight: 600;
+      }
+
+      .faq-toggle {
+        font-size: 14px;
+        color: var(--color-text-muted);
+      }
+
+      .faq-answer {
+        max-height: 0;
+        overflow: hidden;
+        transition: max-height 0.2s ease-out;
+        padding: 0 9px;
+        color: var(--color-text-muted);
+      }
+
+      .faq-item.open .faq-answer {
+        max-height: 160px;
+        padding-bottom: 8px;
+      }
+
+      /* Blog */
+      .blog-grid {
+        display: grid;
+        grid-template-columns: 1fr;
+        gap: 12px;
+      }
+
+      .blog-card {
+        border-radius: var(--radius-lg);
+        border: 1px solid rgba(55, 65, 81, 0.9);
+        background: rgba(15, 23, 42, 0.96);
+        padding: 12px 12px 10px;
+        font-size: 12px;
+      }
+
+      .blog-label {
+        font-size: 10px;
+        color: #f97316;
+        text-transform: uppercase;
+        letter-spacing: 0.18em;
+        margin-bottom: 4px;
+      }
+
+      .blog-title {
+        font-size: 14px;
+        font-weight: 600;
+        margin-bottom: 4px;
+      }
+
+      .blog-meta {
+        font-size: 10px;
+        color: var(--color-text-muted);
+        margin-bottom: 6px;
+      }
+
+      .blog-excerpt {
+        font-size: 12px;
+        color: var(--color-text-muted);
+        line-height: 1.8;
+      }
+
+      /* Fixed CTA */
+      .fixed-cta {
+        position: fixed;
+        left: 0;
+        right: 0;
+        bottom: 0;
+        z-index: 40;
+        padding: 8px 16px 12px;
+        background: linear-gradient(
+          to top,
+          rgba(15, 23, 42, 0.98),
+          rgba(15, 23, 42, 0.85),
+          transparent
+        );
+        backdrop-filter: blur(16px);
+      }
+
+      .fixed-cta-inner {
+        max-width: 540px;
+        margin: 0 auto;
+        display: flex;
+        gap: 8px;
+        align-items: center;
+      }
+
+      .fixed-cta-copy {
+        display: none;
+      }
+
+      .fixed-cta-button {
+        flex: 1;
+      }
+
+      /* Footer */
+      footer {
+        margin-top: 32px;
+        padding: 16px 18px 70px;
+        border-top: 1px solid rgba(55, 65, 81, 0.9);
+        background: radial-gradient(
+          circle at top,
+          rgba(15, 23, 42, 0.98),
+          #020617 70%
+        );
+        font-size: 11px;
+      }
+
+      .footer-inner {
+        max-width: 1120px;
+        margin: 0 auto;
+        display: flex;
+        flex-direction: column;
+        gap: 10px;
+      }
+
+      .footer-nav {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 10px;
+      }
+
+      .footer-nav a {
+        color: var(--color-text-muted);
+      }
+
+      .footer-meta {
+        color: var(--color-text-muted);
+      }
+
+      /* Desktop / larger screens */
+      @media (min-width: 768px) {
+        main {
+          padding: 10px 24px 90px;
+        }
+
+        .header-inner {
+          padding: 10px 24px;
+        }
+
+        nav {
+          display: block;
+        }
+
+        .header-cta {
+          display: block;
+        }
+
+        .menu-toggle {
+          display: none;
+        }
+
+        .mobile-nav {
+          display: none !important;
+        }
+
+        .hero {
+          padding-top: 34px;
+          grid-template-columns: minmax(0, 1.05fr) minmax(0, 1.1fr);
+          gap: 28px;
+          align-items: center;
+        }
+
+        .hero-title h1 {
+          font-size: 34px;
+        }
+
+        .hero-sub {
+          font-size: 14px;
+        }
+
+        .hero-actions {
+          flex-direction: row;
+          align-items: center;
+          justify-content: flex-start;
+        }
+
+        .btn-primary,
+        .btn-secondary {
+          width: auto;
+        }
+
+        .hero-note {
+          margin-top: 4px;
+        }
+
+        section {
+          margin-top: 70px;
+        }
+
+        .service-highlight-grid {
+          grid-template-columns: 2fr 1.4fr;
+        }
+
+        .mvv-grid {
+          grid-template-columns: 1.1fr 1.2fr;
+        }
+
+        .offices-grid {
+          grid-template-columns: repeat(3, minmax(0, 1fr));
+        }
+
+        .cases-grid {
+          grid-template-columns: repeat(3, minmax(0, 1fr));
+        }
+
+        .company-grid {
+          grid-template-columns: 1.1fr 1.1fr;
+        }
+
+        .recruit-grid {
+          grid-template-columns: 1.4fr 1.2fr;
+        }
+
+        .blog-grid {
+          grid-template-columns: repeat(3, minmax(0, 1fr));
+        }
+
+        .cta-footer {
+          padding: 20px 20px 18px;
+          display: grid;
+          grid-template-columns: 1.6fr 1.2fr;
+          gap: 16px;
+          align-items: center;
+        }
+
+        .cta-footer-actions {
+          flex-direction: row;
+        }
+
+        .fixed-cta {
+          padding-bottom: 18px;
+        }
+
+        .fixed-cta-inner {
+          max-width: 1120px;
+        }
+
+        .fixed-cta-copy {
+          display: flex;
+          flex-direction: column;
+          gap: 2px;
+        }
+
+        .fixed-cta-copy strong {
+          font-size: 12px;
+        }
+
+        .fixed-cta-copy span {
+          font-size: 10px;
+          color: var(--color-text-muted);
+        }
+      }
+
+      @media (min-width: 1024px) {
+        .hero-title h1 {
+          font-size: 38px;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <header>
+      <div class="header-inner">
+        <a href="#top" class="brand">
+          <div class="brand-mark">
+            <div class="brand-mark-inner">WO</div>
+          </div>
+          <div class="brand-text">
+            <div class="brand-name">W.O.JP</div>
+            <div class="brand-tagline">未経験から、挑戦を当たり前に。</div>
+          </div>
+        </a>
+        <nav aria-label="メインナビゲーション">
+          <ul class="nav-list">
+            <li><a href="#top" class="nav-link active">トップ</a></li>
+            <li><a href="#services" class="nav-link">事業紹介</a></li>
+            <li><a href="#company" class="nav-link">会社情報</a></li>
+            <li><a href="#recruit" class="nav-link">採用情報</a></li>
+            <li><a href="#blog" class="nav-link">ブログ</a></li>
+          </ul>
+        </nav>
+        <button class="btn-pill header-cta" data-scroll-to="#recruit">
+          <span class="icon">🔥</span>
+          エントリーする
+        </button>
+        <button
+          class="menu-toggle"
+          type="button"
+          aria-label="メニューを開閉"
+          aria-expanded="false"
+        >
+          <span></span>
+        </button>
+      </div>
+      <div class="mobile-nav" id="mobileNav">
+        <ul class="mobile-nav-list">
+          <li>
+            <a href="#top" class="mobile-nav-link" data-mobile-link>
+              <span>TOP</span>トップ
+            </a>
+          </li>
+          <li>
+            <a href="#services" class="mobile-nav-link" data-mobile-link>
+              <span>SERVICE</span>事業紹介
+            </a>
+          </li>
+          <li>
+            <a href="#company" class="mobile-nav-link" data-mobile-link>
+              <span>COMPANY</span>会社情報
+            </a>
+          </li>
+          <li>
+            <a href="#recruit" class="mobile-nav-link" data-mobile-link>
+              <span>RECRUIT</span>採用情報
+            </a>
+          </li>
+          <li>
+            <a href="#blog" class="mobile-nav-link" data-mobile-link>
+              <span>BLOG</span>ブログ
+            </a>
+          </li>
+          <li class="mobile-header-cta">
+            <button class="btn-primary" data-scroll-to="#recruit">
+              <span class="icon">🔥</span>
+              未経験から挑戦する
+            </button>
+          </li>
+        </ul>
+      </div>
+    </header>
+
+    <main>
+      <!-- Top / Hero -->
+      <section id="top" aria-labelledby="hero-heading" class="hero-section">
+        <div class="hero">
+          <div class="hero-copy">
+            <div class="hero-badge-row">
+              <div class="pill-badge">
+                <span class="pill-dot"></span>
+                <span>20代・未経験の挑戦に、本気で投資する会社</span>
+              </div>
+            </div>
+            <div class="hero-meta">
+              <span>ターゲット: 20代未経験求職者</span>
+              <span>キーワード: 未経験からの挑戦 / ワクワク感 / 投資・育成</span>
+            </div>
+            <div class="hero-title">
+              <h1 id="hero-heading">
+                夢を語れる自信を、
+                <span class="sound">その手に。</span>
+              </h1>
+              <p class="hero-sub">
+                <strong>Mission「『未経験』を、最強の武器へ。」</strong><br />
+                経験がないことを、言い訳にしない。<br />
+                私たちは、
+                「<strong>未経験だからこそ、伸びしろしかない</strong>」という視点で、
+                あなたのキャリアに<span>時間とお金を投資し、育成</span>していきます。
+              </p>
+            </div>
+            <div class="hero-quote" aria-label="代表メッセージからの引用">
+              <p>
+                「<span>[代表メッセージ引用をここに掲載]</span>」
+              </p>
+            </div>
+            <div class="hero-actions">
+              <button class="btn-primary" data-scroll-to="#recruit">
+                <span class="icon">🚀</span>
+                未経験から挑戦したい
+              </button>
+              <button class="btn-secondary" data-scroll-to="#services">
+                <span class="icon">🎮</span>
+                どんな事業があるか知りたい
+              </button>
+            </div>
+            <p class="hero-note">
+              ※経歴ではなく、
+              <strong>「これから何を叶したいか」</strong>を最優先で見ます。
+            </p>
+          </div>
+          <div class="hero-visual" aria-hidden="true">
+            <div class="hero-visual-header">
+              <div class="hero-visual-tabs">
+                <div class="hero-visual-tab active">Creative</div>
+                <div class="hero-visual-tab">IT Engineer</div>
+                <div class="hero-visual-tab">Agency</div>
+              </div>
+              <div class="hero-visual-chip">未経験→プロジェクト参画UI</div>
+            </div>
+            <div class="hero-visual-body">
+              <div class="hero-visual-board">
+                <div class="board-header">
+                  <div class="board-title">未経験スタート・成長ボード</div>
+                  <div class="board-kpi">1〜3年でキャリアをデザイン</div>
+                </div>
+                <div class="board-tags">
+                  <div class="board-tag">新作ゲームQA</div>
+                  <div class="board-tag">YouTube編集</div>
+                  <div class="board-tag">Webデザイン</div>
+                  <div class="board-tag">2D / 3D制作</div>
+                </div>
+                <div class="board-timeline">
+                  <div class="board-step">
+                    <span class="label">STEP 0</span>
+                    <span class="main">相談</span>
+                    <span class="sub">現状のモヤモヤを一緒に言語化</span>
+                  </div>
+                  <div class="board-step">
+                    <span class="label">STEP 1</span>
+                    <span class="main">投資</span>
+                    <span class="sub">学習・環境に会社が先に投資</span>
+                  </div>
+                  <div class="board-step">
+                    <span class="label">STEP 2</span>
+                    <span class="main">実戦</span>
+                    <span class="sub">簡単な案件からチームで挑戦</span>
+                  </div>
+                  <div class="board-step">
+                    <span class="label">STEP 3</span>
+                    <span class="main">キャリア</span>
+                    <span class="sub">次のステージへ送り出す</span>
+                  </div>
+                </div>
+              </div>
+              <div class="hero-visual-side">
+                <div class="side-card">
+                  <h3>Vision</h3>
+                  <div class="metric">
+                    <div class="metric-label">
+                      「資金力で仲間の夢を加速させる、『挑戦者のための投資家』になる」
+                    </div>
+                    <div class="metric-footnote">
+                      未経験の「やってみたい」を、投資と育成で本気で後押しします。
+                    </div>
+                  </div>
+                </div>
+                <div class="side-card">
+                  <h3>現在のエントリー状況</h3>
+                  <div class="side-metrics">
+                    <div class="metric">
+                      <div class="metric-label">今月の未経験エントリー</div>
+                      <div class="metric-value">XX名</div>
+                      <div class="metric-footnote">※数字はダミーです</div>
+                    </div>
+                    <div class="metric">
+                      <div class="metric-label">平均年齢</div>
+                      <div class="metric-value">20代</div>
+                      <div class="metric-footnote">フラットに相談できます</div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Services snippet (Recruitment Agency highlight) -->
+      <section
+        id="services"
+        aria-labelledby="services-heading"
+        class="services-section"
+      >
+        <div class="section-header">
+          <div class="section-kicker">SERVICE</div>
+          <h2 id="services-heading" class="section-title">
+            3つの事業で、未経験の挑戦をフルサポート。
+          </h2>
+          <p class="section-lead">
+            Creative / IT Engineering / Recruitment Agency。<br />
+            「<strong>好き</strong>」も「<strong>安定</strong>」も「<strong>新しい環境</strong>」も、まとめて一緒に考えます。
+          </p>
+        </div>
+
+        <div class="service-highlight-grid">
+          <article class="card" aria-labelledby="agency-card-title">
+            <div class="card-header">
+              <div>
+                <div class="card-label">SERVICE 03 / Recruitment Agency</div>
+                <h3 id="agency-card-title" class="card-title">
+                  「場所も、職種も、制限はない...」
+                </h3>
+              </div>
+              <div class="chip">未経験特化エージェント</div>
+            </div>
+            <p class="card-copy">
+              事業3 Recruitment Agency: キャッチ「場所も、職種も、制限はない...」。<br />
+              詳細: [ヒアリング全文]。<br />
+              特徴: 全エリア/職種、未経験特化。
+            </p>
+            <div class="card-list" aria-label="こんな希望も相談OK">
+              <span>地方から都市部にチャレンジしたい</span>
+              <span>東京以外で働きたい</span>
+              <span>リモートワークに興味がある</span>
+              <span>まずは相談だけしたい</span>
+            </div>
+            <div class="card-footer">
+              <span>あなたの「わがまま条件」も、一度すべて出してください。</span>
+              <a href="#business-recruitment" class="card-link">
+                事業詳細を見る <span class="icon">↗</span>
+              </a>
+            </div>
+          </article>
+
+          <div class="card">
+            <div class="card-header">
+              <div>
+                <div class="card-label">SERVICE 01 &amp; 02</div>
+                <h3 class="card-title">Creative × IT Engineering</h3>
+              </div>
+              <div class="chip">育成&実戦のハイブリッド</div>
+            </div>
+            <p class="card-copy">
+              事業1 Creative Solution / 事業2 IT Engineering を軸に、<br />
+              「<strong>手を動かしながら成長する</strong>」環境を用意。<br />
+              新作ゲームQA・YouTube編集・Webデザイン・2D/3D、<br />
+              Web/インフラ/アプリエンジニアなど、チームで挑戦していきます。
+            </p>
+            <div class="card-footer">
+              <a href="#business-creative" class="card-link">
+                Creativeの詳細 <span class="icon">→</span>
+              </a>
+              <a href="#business-it" class="card-link">
+                IT Engineeringの詳細 <span class="icon">→</span>
+              </a>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- MVV -->
+      <section id="mvv" aria-labelledby="mvv-heading">
+        <div class="section-header">
+          <div class="section-kicker">PHILOSOPHY</div>
+          <h2 id="mvv-heading" class="section-title">
+            私たちが大事にしている、3つの約束。
+          </h2>
+          <p class="section-lead">
+            経営理念: 「夢を語れる自信を、その手に。」<br />
+            Mission / Vision / Values
+            を軸に、<strong>未経験というスタートライン</strong>から、一緒に走ります。
+          </p>
+        </div>
+        <div class="mvv-grid">
+          <article class="mvv-item">
+            <h3>Mission</h3>
+            <p>「『未経験』を、最強の武器へ。」（解説省略せず）</p>
+          </article>
+          <article class="mvv-item">
+            <h3>Vision</h3>
+            <p>
+              「資金力で仲間の夢を加速させる、『挑戦者のための投資家』になる」（解説省略せず）
+            </p>
+          </article>
+          <article class="mvv-item">
+            <h3>Values</h3>
+            <p>Values:</p>
+            <ul class="values-list">
+              <li>1.夢を語れる自信をつける</li>
+              <li>2.過去の経歴で判断をしない『未来に投資』</li>
+              <li>3.スピード感とリスペクト</li>
+            </ul>
+          </article>
+        </div>
+      </section>
+
+      <!-- Offices -->
+      <section id="offices" aria-labelledby="offices-heading">
+        <div class="section-header">
+          <div class="section-kicker">BASE</div>
+          <h2 id="offices-heading" class="section-title">
+            日本各地から、あなたの挑戦を支える拠点。
+          </h2>
+          <p class="section-lead">
+            本社新宿 / TOKYO渋谷 / OSAKA / NAGOYA / FUKUOKA / SENDAI。<br />
+            オンライン面談もOK。住んでいる場所に縛られずに、まずは話しましょう。
+          </p>
+        </div>
+        <div class="offices-grid">
+          <div class="office-card">
+            <div class="office-name">本社 新宿</div>
+            <div class="office-address">本社新宿（住所そのまま）</div>
+            <div class="office-tags">東京・首都圏の案件を中心にサポート</div>
+          </div>
+          <div class="office-card">
+            <div class="office-name">TOKYO 渋谷</div>
+            <div class="office-address">TOKYO渋谷（住所そのまま）</div>
+            <div class="office-tags">クリエイティブ / IT の拠点</div>
+          </div>
+          <div class="office-card">
+            <div class="office-name">OSAKA</div>
+            <div class="office-address">OSAKA（住所そのまま）</div>
+            <div class="office-tags">関西エリアの挑戦をサポート</div>
+          </div>
+          <div class="office-card">
+            <div class="office-name">NAGOYA</div>
+            <div class="office-address">NAGOYA（住所そのまま）</div>
+            <div class="office-tags">東海エリアのキャリア相談</div>
+          </div>
+          <div class="office-card">
+            <div class="office-name">FUKUOKA</div>
+            <div class="office-address">FUKUOKA（住所そのまま）</div>
+            <div class="office-tags">九州・西日本の案件もカバー</div>
+          </div>
+          <div class="office-card">
+            <div class="office-name">SENDAI</div>
+            <div class="office-address">SENDAI（住所そのまま）</div>
+            <div class="office-tags">東北からのリモート / 転職も応援</div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Cases -->
+      <section id="cases" aria-labelledby="cases-heading">
+        <div class="section-header">
+          <div class="section-kicker">STORIES</div>
+          <h2 id="cases-heading" class="section-title">
+            未経験からの「できた！」を、増やしていく。
+          </h2>
+          <p class="section-lead">
+            ここに載せているのは、
+            <strong>イメージしやすくするためのダミー事例</strong>です。<br />
+            実際のプロジェクトは、あなたのタイミング・希望に合わせてご案内します。
+          </p>
+        </div>
+        <div class="cases-grid" aria-label="ダミー事例3つ">
+          <article class="case-card">
+            <div class="case-label">CASE 01</div>
+            <div class="case-title">飲食アルバイト → 新作ゲームQAに挑戦</div>
+            <div class="case-meta">20代前半 / 社会人経験1年未満 / ダミー事例</div>
+            <div class="case-tags">
+              <span>ゲームが好き</span>
+              <span>PCスキルはタイピングから</span>
+            </div>
+          </article>
+          <article class="case-card">
+            <div class="case-label">CASE 02</div>
+            <div class="case-title">
+              販売職 → YouTube編集 / サムネ制作にチャレンジ
+            </div>
+            <div class="case-meta">20代後半 / クリエイティブ未経験 / ダミー事例</div>
+            <div class="case-tags">
+              <span>動画を見るのが好き</span>
+              <span>まずは簡単なカット編集から</span>
+            </div>
+          </article>
+          <article class="case-card">
+            <div class="case-label">CASE 03</div>
+            <div class="case-title">
+              事務 → Webエンジニアとして開発チームへ
+            </div>
+            <div class="case-meta">
+              20代 / IT未経験からの学習スタート / ダミー事例
+            </div>
+            <div class="case-tags">
+              <span>JavaなどWeb系言語</span>
+              <span>運用・保守からステップアップ</span>
+            </div>
+          </article>
+        </div>
+      </section>
+
+      <!-- Business pages (detail) -->
+      <section
+        id="business-creative"
+        aria-labelledby="business-creative-heading"
+        class="business-section"
+      >
+        <article class="business-detail">
+          <div class="badge-row">
+            <span>SERVICE 01</span>
+            <span>Creative Solution</span>
+          </div>
+          <h2 id="business-creative-heading">
+            「好き」を仕事にする、最初の扉。
+          </h2>
+          <p class="business-catch">
+            ゲーム・動画・デザイン。ワクワクする「好き」からキャリアをつくる。
+          </p>
+          <div class="business-body">
+            <p>
+              事業1 Creative Solution: キャッチ「好き」を仕事にする、最初の扉。<br />
+              詳細: [ヒアリング全文]。
+            </p>
+          </div>
+          <div class="business-examples">
+            <div class="business-examples-title">プロジェクト例:</div>
+            <div class="business-examples-list">
+              <span>新作ゲームQA</span>
+              <span>YouTube編集</span>
+              <span>Webデザイン</span>
+              <span>2D/3D</span>
+            </div>
+          </div>
+          <div class="business-cta">
+            <button class="btn-secondary" data-scroll-to="#recruit">
+              クリエイティブ系で話を聞いてみる
+            </button>
+          </div>
+        </article>
+      </section>
+
+      <section
+        id="business-it"
+        aria-labelledby="business-it-heading"
+        class="business-section"
+      >
+        <article class="business-detail">
+          <div class="badge-row">
+            <span>SERVICE 02</span>
+            <span>IT Engineering</span>
+          </div>
+          <h2 id="business-it-heading">
+            未経験から、日本の技術力を支えるエンジニアへ。
+          </h2>
+          <p class="business-catch">
+            「一生モノのスキルを身につけたい」。そんな想いに、ITで応えます。
+          </p>
+          <div class="business-body">
+            <p>
+              事業2 IT Engineering: キャッチ「未経験から、日本の技術力を支えるエンジニアへ」。<br />
+              詳細: [ヒアリング全文]。
+            </p>
+            <p>技術: Web（Java等）、インフラ（AWS等）、アプリ（Swift等）、運用。</p>
+          </div>
+          <div class="business-examples">
+            <div class="business-examples-title">学べる・関われる領域:</div>
+            <div class="business-examples-list">
+              <span>Web開発（Java など）</span>
+              <span>インフラ（AWS など）</span>
+              <span>アプリ開発（Swift など）</span>
+              <span>運用・保守</span>
+            </div>
+          </div>
+          <div class="business-cta">
+            <button class="btn-secondary" data-scroll-to="#recruit">
+              ITエンジニアで挑戦したい
+            </button>
+          </div>
+        </article>
+      </section>
+
+      <section
+        id="business-recruitment"
+        aria-labelledby="business-recruitment-heading"
+        class="business-section"
+      >
+        <article class="business-detail">
+          <div class="badge-row">
+            <span>SERVICE 03</span>
+            <span>Recruitment Agency</span>
+          </div>
+          <h2 id="business-recruitment-heading">
+            場所も、職種も、制限はない。
+          </h2>
+          <p class="business-catch">
+            「どこで、どんなふうに働きたいか」を、ゼロから一緒に整理します。
+          </p>
+          <div class="business-body">
+            <p>
+              事業3 Recruitment Agency: キャッチ「場所も、職種も、制限はない...」。<br />
+              詳細: [ヒアリング全文]。
+            </p>
+            <p>特徴: 全エリア/職種、未経験特化。</p>
+          </div>
+          <div class="business-examples">
+            <div class="business-examples-title">相談できるテーマ例:</div>
+            <div class="business-examples-list">
+              <span>地域を変えてチャレンジしたい</span>
+              <span>今の職種から別の業界に行きたい</span>
+              <span>未経験OKの求人をまとめて知りたい</span>
+              <span>選考の不安を一緒に解消したい</span>
+            </div>
+          </div>
+          <div class="business-cta">
+            <button class="btn-secondary" data-scroll-to="#recruit">
+              条件だけでも相談してみる
+            </button>
+          </div>
+        </article>
+      </section>
+
+      <!-- Company -->
+      <section
+        id="company"
+        aria-labelledby="company-heading"
+        class="company-section"
+      >
+        <div class="section-header">
+          <div class="section-kicker">COMPANY</div>
+          <h2 id="company-heading" class="section-title">
+            会社情報・代表メッセージ。
+          </h2>
+          <p class="section-lead">
+            私たちは、
+            <strong>「未経験」という言葉で自分を小さくしない仲間</strong>と、<br />
+            一緒に熱く、面白い人生をつくっていきたいと考えています。
+          </p>
+        </div>
+        <div class="company-grid">
+          <article class="company-message">
+            <h3>代表メッセージ</h3>
+            <div class="company-meta">[ヒアリング全文貼り付け]</div>
+          </article>
+          <div>
+            <article class="mvv-item">
+              <h3>経営理念</h3>
+              <p>「夢を語れる自信を、その手に。」</p>
+            </article>
+            <article class="company-overview" aria-label="会社概要">
+              <div class="overview-row">
+                <div class="overview-label">社名</div>
+                <div class="overview-value">株式会社W.O.JP</div>
+              </div>
+              <div class="overview-row">
+                <div class="overview-label">事業内容</div>
+                <div class="overview-value">
+                  Creative Solution / IT Engineering / Recruitment Agency
+                </div>
+              </div>
+              <div class="overview-row">
+                <div class="overview-label">拠点</div>
+                <div class="overview-value">
+                  本社新宿 / TOKYO渋谷 / OSAKA / NAGOYA / FUKUOKA / SENDAI
+                </div>
+              </div>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <!-- Recruit -->
+      <section
+        id="recruit"
+        aria-labelledby="recruit-heading"
+        class="recruit-section"
+      >
+        <div class="section-header">
+          <div class="section-kicker">RECRUIT</div>
+          <h2 id="recruit-heading" class="section-title">
+            一緒に熱く、面白い人生をつくる仲間へ。
+          </h2>
+          <p class="section-lead">
+            「経歴に自信がない」「なにから始めればいいかわからない」。<br />
+            そんなあなたにこそ、私たちは投資したい。<strong>未経験OK</strong>
+            で、お待ちしています。
+          </p>
+        </div>
+        <div class="recruit-grid">
+          <div>
+            <article class="recruit-positions">
+              <h3>募集職種（例）</h3>
+              <p class="section-lead">
+                ※ここに実際の募集職種名・条件を記載してください（ダミー枠）。<br />
+                以下のテキストは構成イメージ用です。内容は採用要件に合わせて編集してください。
+              </p>
+              <div class="job-list">
+                <div class="job-item">
+                  <div class="job-title">【ダミー】クリエイティブ職（ゲーム / 動画 / デザイン）</div>
+                  <div class="job-meta">雇用形態: 正社員 / 契約社員（例）・未経験OK</div>
+                  <div class="job-placeholder">
+                    ここに実際の仕事内容・歓迎条件などを記載してください。
+                  </div>
+                </div>
+                <div class="job-item">
+                  <div class="job-title">【ダミー】ITエンジニア職（開発 / インフラ など）</div>
+                  <div class="job-meta">
+                    雇用形態: 正社員（例）・未経験OK / ポテンシャル採用
+                  </div>
+                  <div class="job-placeholder">
+                    ここに実際の使用技術・環境などを記載してください。
+                  </div>
+                </div>
+                <div class="job-item">
+                  <div class="job-title">
+                    【ダミー】キャリアアドバイザー / リクルーティング職
+                  </div>
+                  <div class="job-meta">
+                    雇用形態: 正社員（例）・職種未経験OK
+                  </div>
+                  <div class="job-placeholder">
+                    ここに実際のミッション・求める人物像などを記載してください。
+                  </div>
+                </div>
+              </div>
+            </article>
+          </div>
+          <div>
+            <article class="recruit-form">
+              <h3>かんたん応募フォーム</h3>
+              <p>
+                まずは、<strong>今の気持ち</strong>を教えてください。<br />
+                細かいことは、オンラインで一緒に整理していきましょう。
+              </p>
+              <form id="entryForm" novalidate>
+                <div class="form-grid">
+                  <div class="form-field">
+                    <label for="name">お名前</label>
+                    <input
+                      id="name"
+                      name="name"
+                      type="text"
+                      autocomplete="name"
+                      required
+                      placeholder="例）山田 太郎"
+                    />
+                  </div>
+                  <div class="form-field">
+                    <label for="age">ご年齢</label>
+                    <input
+                      id="age"
+                      name="age"
+                      type="number"
+                      inputmode="numeric"
+                      min="18"
+                      max="39"
+                      placeholder="例）24"
+                    />
+                    <small>主なターゲットは20代ですが、それ以外の方もお気軽に。</small>
+                  </div>
+                  <div class="form-field">
+                    <label for="email">メールアドレス</label>
+                    <input
+                      id="email"
+                      name="email"
+                      type="email"
+                      autocomplete="email"
+                      required
+                      placeholder="example@mail.com"
+                    />
+                  </div>
+                  <div class="form-field">
+                    <label for="pref">お住まいのエリア</label>
+                    <select id="pref" name="pref">
+                      <option value="">選択してください</option>
+                      <option>北海道・東北</option>
+                      <option>関東</option>
+                      <option>中部</option>
+                      <option>近畿</option>
+                      <option>中国・四国</option>
+                      <option>九州・沖縄</option>
+                    </select>
+                  </div>
+                  <div class="form-field">
+                    <label for="interest">興味のある領域</label>
+                    <select id="interest" name="interest">
+                      <option value="">選択してください</option>
+                      <option>ゲーム / エンタメ / クリエイティブ</option>
+                      <option>動画編集 / YouTube など</option>
+                      <option>Webデザイン / UI</option>
+                      <option>ITエンジニア（開発）</option>
+                      <option>ITエンジニア（インフラ・運用）</option>
+                      <option>まだ決まっていない / 相談したい</option>
+                    </select>
+                  </div>
+                  <div class="form-field">
+                    <label for="message">いま感じていること・質問など</label>
+                    <textarea
+                      id="message"
+                      name="message"
+                      rows="4"
+                      placeholder="今の仕事のモヤモヤ、やってみたいこと、不安なことなど、ざっくばらんにどうぞ。"
+                    ></textarea>
+                  </div>
+                </div>
+                <p class="form-note">
+                  ※送信ボタンはデモ用です。実際の運用では、送信先メールアドレスや管理画面と連携してください。
+                </p>
+                <button class="btn-primary" type="submit">
+                  <span class="icon">📨</span>
+                  この内容で送信する（デモ）
+                </button>
+              </form>
+            </article>
+            <article class="recruit-faq">
+              <h3>よくあるご質問（ダミー）</h3>
+              <div class="faq-list">
+                <div class="faq-item">
+                  <div class="faq-question">
+                    <span class="q">【ダミー】本当に完全未経験でも大丈夫ですか？</span>
+                    <span class="faq-toggle">＋</span>
+                  </div>
+                  <div class="faq-answer">
+                    [FAQ回答1をここに記載]（実際の運用時に本文をご入力ください）
+                  </div>
+                </div>
+                <div class="faq-item">
+                  <div class="faq-question">
+                    <span class="q">【ダミー】今の仕事を続けながら相談することはできますか？</span>
+                    <span class="faq-toggle">＋</span>
+                  </div>
+                  <div class="faq-answer">
+                    [FAQ回答2をここに記載]（実際の運用時に本文をご入力ください）
+                  </div>
+                </div>
+                <div class="faq-item">
+                  <div class="faq-question">
+                    <span class="q">【ダミー】どんなサポートが受けられますか？</span>
+                    <span class="faq-toggle">＋</span>
+                  </div>
+                  <div class="faq-answer">
+                    [FAQ回答3をここに記載]（実際の運用時に本文をご入力ください）
+                  </div>
+                </div>
+              </div>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <!-- Blog -->
+      <section id="blog" aria-labelledby="blog-heading" class="blog-section">
+        <div class="section-header">
+          <div class="section-kicker">BLOG</div>
+          <h2 id="blog-heading" class="section-title">
+            育成ストーリー（ダミー記事）。
+          </h2>
+          <p class="section-lead">
+            ここでは、
+            <strong>「どう育てていくのか」</strong>が伝わる記事を更新していく想定です。<br />
+            以下は構成イメージのダミーコンテンツです。
+          </p>
+        </div>
+        <div class="blog-grid">
+          <article class="blog-card">
+            <div class="blog-label">DUMMY STORY 01</div>
+            <div class="blog-title">【ダミー】最初の3ヶ月で大切にしていること</div>
+            <div class="blog-meta">カテゴリ: 育成 / Onboarding</div>
+            <p class="blog-excerpt">
+              [ダミー本文] ここに、入社〜3ヶ月の育成方針・フォロー体制・やってはいけないNG例などを記載してください。
+            </p>
+          </article>
+          <article class="blog-card">
+            <div class="blog-label">DUMMY STORY 02</div>
+            <div class="blog-title">
+              【ダミー】ゲーム好きだった彼が、QAリーダーを任されるまで
+            </div>
+            <div class="blog-meta">カテゴリ: 育成 / キャリアストーリー</div>
+            <p class="blog-excerpt">
+              [ダミー本文] ここに、未経験からのステップアップストーリー（実在人物のエピソード）を記載してください。
+            </p>
+          </article>
+          <article class="blog-card">
+            <div class="blog-label">DUMMY STORY 03</div>
+            <div class="blog-title">
+              【ダミー】ITエンジニア育成カリキュラムの裏側
+            </div>
+            <div class="blog-meta">カテゴリ: 育成 / カリキュラム</div>
+            <p class="blog-excerpt">
+              [ダミー本文] ここに、学習ステップ・メンター体制・レビュー文化などの説明を記載してください。
+            </p>
+          </article>
+        </div>
+      </section>
+
+      <!-- CTA Footer -->
+      <section
+        aria-labelledby="cta-footer-heading"
+        class="cta-footer"
+        id="cta-footer"
+      >
+        <div>
+          <h2 id="cta-footer-heading">
+            「未経験だから不安」なままでも、まずは来てください。
+          </h2>
+          <p>
+            過去ではなく、<strong>これからのあなた</strong>に投資します。<br />
+            経歴に自信がない方こそ、私たちにとっては一番ワクワクする存在です。
+          </p>
+        </div>
+        <div class="cta-footer-actions">
+          <button class="btn-primary" data-scroll-to="#recruit">
+            <span class="icon">🔥</span>
+            未経験から挑戦したい
+          </button>
+          <button class="btn-secondary" data-scroll-to="#company">
+            会社の想いをもっと知る
+          </button>
+        </div>
+      </section>
+    </main>
+
+    <div class="fixed-cta" aria-label="画面下部の固定応募ボタン">
+      <div class="fixed-cta-inner">
+        <div class="fixed-cta-copy">
+          <strong>「ちょっと話を聞いてみたい」だけでも大歓迎です。</strong>
+          <span>未経験からの挑戦を、私たちが一緒に設計します。</span>
+        </div>
+        <div class="fixed-cta-button">
+          <button
+            class="btn-primary"
+            type="button"
+            data-scroll-to="#recruit"
+          >
+            <span class="icon">🚀</span>
+            まずは相談してみる
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <footer>
+      <div class="footer-inner">
+        <div class="footer-nav">
+          <a href="#top">トップ</a>
+          <a href="#services">事業紹介</a>
+          <a href="#company">会社情報</a>
+          <a href="#recruit">採用情報</a>
+          <a href="#blog">ブログ</a>
+        </div>
+        <div class="footer-meta">
+          <div>© 株式会社W.O.JP</div>
+          <div>経歴ではなく、「これから」に本気で投資する会社。</div>
+        </div>
+      </div>
+    </footer>
+
+    <script>
+      // Smooth scroll
+      function setupSmoothScroll() {
+        document.querySelectorAll("[data-scroll-to]").forEach((btn) => {
+          btn.addEventListener("click", (e) => {
+            e.preventDefault();
+            const targetSelector = btn.getAttribute("data-scroll-to");
+            const target = document.querySelector(targetSelector);
+            if (!target) return;
+            const headerOffset = 72;
+            const rect = target.getBoundingClientRect();
+            const offsetTop = rect.top + window.scrollY - headerOffset;
+            window.scrollTo({ top: offsetTop, behavior: "smooth" });
+          });
+        });
+
+        document.querySelectorAll("a[href^='#']").forEach((link) => {
+          link.addEventListener("click", (e) => {
+            const href = link.getAttribute("href");
+            if (!href || href === "#") return;
+            const target = document.querySelector(href);
+            if (!target) return;
+            e.preventDefault();
+            const headerOffset = 72;
+            const rect = target.getBoundingClientRect();
+            const offsetTop = rect.top + window.scrollY - headerOffset;
+            window.scrollTo({ top: offsetTop, behavior: "smooth" });
+          });
+        });
+      }
+
+      // Mobile nav
+      function setupMobileNav() {
+        const toggle = document.querySelector(".menu-toggle");
+        const mobileNav = document.getElementById("mobileNav");
+        if (!toggle || !mobileNav) return;
+
+        toggle.addEventListener("click", () => {
+          const isOpen = mobileNav.classList.toggle("open");
+          toggle.classList.toggle("open", isOpen);
+          toggle.setAttribute("aria-expanded", isOpen ? "true" : "false");
+        });
+
+        mobileNav.querySelectorAll("[data-mobile-link]").forEach((link) => {
+          link.addEventListener("click", () => {
+            mobileNav.classList.remove("open");
+            toggle.classList.remove("open");
+            toggle.setAttribute("aria-expanded", "false");
+          });
+        });
+      }
+
+      // Nav active state on scroll
+      function setupScrollSpy() {
+        const sections = [
+          { id: "#top", nav: "#top" },
+          { id: "#services", nav: "#services" },
+          { id: "#company", nav: "#company" },
+          { id: "#recruit", nav: "#recruit" },
+          { id: "#blog", nav: "#blog" },
+        ];
+        const navLinks = document.querySelectorAll(".nav-link");
+
+        function onScroll() {
+          const scrollPos = window.scrollY;
+          let currentId = "#top";
+          sections.forEach((s) => {
+            const el = document.querySelector(s.id);
+            if (!el) return;
+            const offsetTop = el.offsetTop - 120;
+            if (scrollPos >= offsetTop) {
+              currentId = s.id;
+            }
+          });
+
+          navLinks.forEach((link) => {
+            const href = link.getAttribute("href");
+            link.classList.toggle("active", href === currentId);
+          });
+        }
+
+        window.addEventListener("scroll", onScroll);
+        onScroll();
+      }
+
+      // FAQ accordion
+      function setupFaq() {
+        document.querySelectorAll(".faq-item").forEach((item) => {
+          const question = item.querySelector(".faq-question");
+          const toggle = item.querySelector(".faq-toggle");
+          question.addEventListener("click", () => {
+            const isOpen = item.classList.toggle("open");
+            toggle.textContent = isOpen ? "−" : "＋";
+          });
+        });
+      }
+
+      // Simple form demo validation
+      function setupForm() {
+        const form = document.getElementById("entryForm");
+        if (!form) return;
+
+        form.addEventListener("submit", (e) => {
+          e.preventDefault();
+          const name = form.querySelector("#name");
+          const email = form.querySelector("#email");
+          let hasError = false;
+
+          [name, email].forEach((field) => {
+            field.style.borderColor = "rgba(75,85,99,0.9)";
+          });
+
+          if (!name.value.trim()) {
+            name.style.borderColor = "rgba(248,113,113,0.9)";
+            hasError = true;
+          }
+          if (!email.value.trim()) {
+            email.style.borderColor = "rgba(248,113,113,0.9)";
+            hasError = true;
+          }
+
+          if (hasError) {
+            alert("必須項目を入力してください。");
+            return;
+          }
+
+          alert(
+            "ありがとうございます！\nこのフォームはデモです。実際の応募は、本番環境にて設定をお願いします。"
+          );
+          form.reset();
+        });
+      }
+
+      document.addEventListener("DOMContentLoaded", () => {
+        setupSmoothScroll();
+        setupMobileNav();
+        setupScrollSpy();
+        setupFaq();
+        setupForm();
+      });
+    </script>
+  </body>
+</html>
+
+

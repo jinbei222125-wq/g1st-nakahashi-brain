@@ -1,0 +1,11 @@
+{
+  "sections": {
+    "wg-blog-main": {
+      "type": "wg-blog-main",
+      "settings": {
+        "articles_per_page": 9
+      }
+    }
+  },
+  "order": ["wg-blog-main"]
+}

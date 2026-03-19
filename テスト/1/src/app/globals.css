@@ -1,0 +1,81 @@
+@import "tailwindcss";
+
+@theme {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+
+  --font-sans: var(--font-sans);
+  --font-heading: var(--font-heading);
+}
+
+/*
+  The default border color has changed to `currentColor` in Tailwind CSS v4,
+  so we've added these compatibility styles to sure everything still looks the same
+  as it did with Tailwind CSS v3.
+*/
+@layer base {
+
+  *,
+  ::after,
+  ::before,
+  ::backdrop,
+  ::file-selector-button {
+    border-color: var(--color-gray-200, currentColor);
+  }
+}
+
+:root {
+  /* Dark Navy / Black Base */
+  --background: #050510;
+  --foreground: #ffffff;
+
+  /* Neon Cyan */
+  --primary: #00f0ff;
+  --primary-foreground: #000000;
+
+  /* Neon Orange/Red */
+  --secondary: #ff4d00;
+  --secondary-foreground: #ffffff;
+
+  /* Neon Purple */
+  --accent: #7000ff;
+  --accent-foreground: #ffffff;
+
+  --font-sans: var(--font-sans), var(--font-noto-sans-jp), sans-serif;
+  --font-heading: 'Oswald', var(--font-sans), sans-serif;
+  /* Fallback to sans variable */
+}
+
+body {
+  background: var(--background);
+  color: var(--foreground);
+  font-family: var(--font-sans);
+  overflow-x: hidden;
+}
+
+/* Custom Scrollbar */
+::-webkit-scrollbar {
+  width: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: #050510;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #333;
+  border-radius: 4px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #555;
+}

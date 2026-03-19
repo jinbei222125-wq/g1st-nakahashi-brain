@@ -1,0 +1,155 @@
+{% comment %}
+  WinGrow マイページ
+  - 注文履歴一覧
+  - アカウント情報
+  - ログアウト
+{% endcomment %}
+
+<div class="wg-site">
+  <section class="wg-account">
+    <div class="wg-container">
+
+      <nav class="wg-breadcrumb" aria-label="パンくずリスト">
+        <ol class="wg-breadcrumb__list">
+          <li class="wg-breadcrumb__item">
+            <a href="{{ routes.root_url }}" class="wg-breadcrumb__link">トップページ</a>
+          </li>
+          <li class="wg-breadcrumb__item wg-breadcrumb__item--current">マイページ</li>
+        </ol>
+      </nav>
+
+      <div class="wg-account__header">
+        <h1 class="wg-account__title">
+          マイページ
+          <span class="wg-account__name">{{ customer.first_name }}さん</span>
+        </h1>
+        <a href="{{ routes.account_logout_url }}" class="wg-btn-outline-navy wg-btn-sm">
+          ログアウト
+        </a>
+      </div>
+
+      <div class="wg-account__inner">
+
+        {%- comment %} サイドバー：アカウント情報 {%- endcomment %}
+        <aside class="wg-account__sidebar">
+          <div class="wg-account__info-card">
+            <h2 class="wg-account__info-title">アカウント情報</h2>
+            <dl class="wg-account__info-list">
+              <dt>お名前</dt>
+              <dd>{{ customer.last_name }} {{ customer.first_name }}</dd>
+              <dt>メールアドレス</dt>
+              <dd>{{ customer.email }}</dd>
+              {%- if customer.default_address -%}
+                <dt>デフォルト住所</dt>
+                <dd>
+                  〒{{ customer.default_address.zip }}<br>
+                  {{ customer.default_address.province }}{{ customer.default_address.city }}<br>
+                  {{ customer.default_address.address1 }}
+                  {%- if customer.default_address.address2 != blank -%}
+                    {{ customer.default_address.address2 }}
+                  {%- endif -%}
+                </dd>
+              {%- endif -%}
+            </dl>
+            <a href="{{ routes.account_addresses_url }}" class="wg-form-link">住所を管理する →</a>
+          </div>
+        </aside>
+
+        {%- comment %} メイン：注文履歴 {%- endcomment %}
+        <div class="wg-account__orders">
+          <h2 class="wg-account__orders-title">注文履歴</h2>
+
+          {%- if customer.orders.size > 0 -%}
+            <div class="wg-order-list">
+              {%- for order in customer.orders -%}
+                <div class="wg-order-item">
+                  <div class="wg-order-item__header">
+                    <div class="wg-order-item__number">
+                      <span class="wg-order-item__label">注文番号</span>
+                      <a href="{{ order.customer_url }}" class="wg-order-item__id">
+                        {{ order.name }}
+                      </a>
+                    </div>
+                    <div class="wg-order-item__date">
+                      <span class="wg-order-item__label">注文日</span>
+                      {{ order.created_at | date: '%Y年%m月%d日' }}
+                    </div>
+                    <div class="wg-order-item__status">
+                      <span class="wg-order-item__label">ステータス</span>
+                      <span class="wg-order-badge wg-order-badge--{{ order.financial_status }}">
+                        {{ order.financial_status_label }}
+                      </span>
+                    </div>
+                    <div class="wg-order-item__total">
+                      <span class="wg-order-item__label">合計</span>
+                      {{ order.total_price | money_without_currency }}円
+                    </div>
+                  </div>
+
+                  <div class="wg-order-item__products">
+                    {%- for line_item in order.line_items limit: 3 -%}
+                      <div class="wg-order-item__product">
+                        {%- if line_item.image -%}
+                          <img
+                            src="{{ line_item.image | image_url: width: 80 }}"
+                            alt="{{ line_item.title | escape }}"
+                            width="80"
+                            height="80"
+                            loading="lazy">
+                        {%- endif -%}
+                        <span class="wg-order-item__product-name">{{ line_item.title }}</span>
+                        <span class="wg-order-item__product-qty">× {{ line_item.quantity }}</span>
+                      </div>
+                    {%- endfor -%}
+                    {%- if order.line_items.size > 3 -%}
+                      <p class="wg-order-item__more">他 {{ order.line_items.size | minus: 3 }}点</p>
+                    {%- endif -%}
+                  </div>
+
+                  <div class="wg-order-item__footer">
+                    <a href="{{ order.customer_url }}" class="wg-btn-navy wg-btn-sm">
+                      注文詳細を見る
+                      <span class="wg-btn-arrow">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                          <line x1="5" y1="12" x2="19" y2="12"/>
+                          <polyline points="12 5 19 12 12 19"/>
+                        </svg>
+                      </span>
+                    </a>
+                  </div>
+                </div>
+              {%- endfor -%}
+            </div>
+
+          {%- else -%}
+            <div class="wg-account__empty">
+              <p>まだ注文履歴がありません。</p>
+              <a href="{{ routes.all_products_collection_url }}" class="wg-btn-navy">
+                商品を探す
+                <span class="wg-btn-arrow">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <line x1="5" y1="12" x2="19" y2="12"/>
+                    <polyline points="12 5 19 12 12 19"/>
+                  </svg>
+                </span>
+              </a>
+            </div>
+          {%- endif -%}
+        </div>
+
+      </div>
+    </div>
+  </section>
+</div>
+
+{% schema %}
+{
+  "name": "WinGrow マイページ",
+  "settings": [],
+  "presets": [
+    {
+      "name": "WinGrow マイページ"
+    }
+  ]
+}
+{% endschema %}

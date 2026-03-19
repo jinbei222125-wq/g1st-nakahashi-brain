@@ -1,0 +1,4208 @@
+.frame {
+    width: 1366px;
+    display: flex;
+  }
+  
+  .frame .element {
+    width: 1366px;
+    height: 6351px;
+    position: relative;
+  }
+  
+  .frame .div {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 1px;
+    height: 1px;
+  }
+  
+  .frame .clipping {
+    width: 1366px;
+    height: 5585px;
+    position: absolute;
+    top: 0;
+    left: 0;
+  }
+  
+  .frame .text-wrapper {
+    position: absolute;
+    top: 5362px;
+    left: 80px;
+    font-family: "Noto Serif JP-Bold", Helvetica;
+    font-weight: 700;
+    color: #000000;
+    font-size: 28px;
+    letter-spacing: 0.70px;
+    line-height: 28px;
+    white-space: nowrap;
+  }
+  
+  .frame .element-f {
+    position: absolute;
+    top: 5421px;
+    left: 80px;
+    font-family: "BIZ UDPGothic-Regular", Helvetica;
+    font-weight: 400;
+    color: #000000;
+    font-size: 16px;
+    letter-spacing: 1.60px;
+    line-height: 16px;
+    white-space: nowrap;
+  }
+  
+  .frame .SNS {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 1px;
+    height: 1px;
+    display: flex;
+    gap: 74px;
+  }
+  
+  .frame .div-wrapper {
+    width: 1px;
+    height: 1px;
+    display: flex;
+  }
+  
+  .frame .text-wrapper-2 {
+    margin-top: 4880.2px;
+    width: 1417.2px;
+    height: 748.8px;
+    margin-left: 724px;
+    font-family: "BIZ UDPGothic-Bold", Helvetica;
+    font-weight: 700;
+    color: #000000;
+    font-size: 16px;
+    letter-spacing: 1.60px;
+    line-height: 16px;
+  }
+  
+  .frame .text-wrapper-3 {
+    margin-top: 4838.3px;
+    width: 1417.2px;
+    height: 749.71px;
+    font-family: "Noto Serif JP-Bold", Helvetica;
+    font-weight: 700;
+    color: #080a47;
+    font-size: 28px;
+    text-align: center;
+    letter-spacing: 2.24px;
+    line-height: 28px;
+  }
+  
+  .frame .img {
+    position: absolute;
+    top: 5131px;
+    left: 79px;
+    width: 525px;
+    height: 1px;
+  }
+  
+  .frame .text-wrapper-4 {
+    position: absolute;
+    top: 5097px;
+    left: 79px;
+    width: 1417px;
+    font-family: "BIZ UDPGothic-Bold", Helvetica;
+    font-weight: 700;
+    color: #000000;
+    font-size: 16px;
+    letter-spacing: 1.60px;
+    line-height: 16px;
+  }
+  
+  .frame .text-wrapper-5 {
+    top: 5070px;
+    left: -588px;
+    position: absolute;
+    width: 1417px;
+    font-family: "BIZ UDPGothic-Bold", Helvetica;
+    font-weight: 700;
+    color: #080a47;
+    font-size: 12px;
+    text-align: center;
+    letter-spacing: 0.30px;
+    line-height: 12px;
+  }
+  
+  .frame .element-2 {
+    position: absolute;
+    top: 5050px;
+    left: 80px;
+    width: 525px;
+    height: 1px;
+  }
+  
+  .frame .text-wrapper-6 {
+    position: absolute;
+    top: 5016px;
+    left: 79px;
+    width: 1417px;
+    font-family: "BIZ UDPGothic-Bold", Helvetica;
+    font-weight: 700;
+    color: #000000;
+    font-size: 16px;
+    letter-spacing: 1.60px;
+    line-height: 16px;
+  }
+  
+  .frame .text-wrapper-7 {
+    top: 4989px;
+    left: -587px;
+    position: absolute;
+    width: 1417px;
+    font-family: "BIZ UDPGothic-Bold", Helvetica;
+    font-weight: 700;
+    color: #080a47;
+    font-size: 12px;
+    text-align: center;
+    letter-spacing: 0.30px;
+    line-height: 12px;
+  }
+  
+  .frame .element-3 {
+    position: absolute;
+    top: 4970px;
+    left: 80px;
+    width: 525px;
+    height: 1px;
+  }
+  
+  .frame .text-wrapper-8 {
+    position: absolute;
+    top: 4936px;
+    left: 79px;
+    width: 1417px;
+    font-family: "BIZ UDPGothic-Bold", Helvetica;
+    font-weight: 700;
+    color: #000000;
+    font-size: 16px;
+    letter-spacing: 1.60px;
+    line-height: 16px;
+  }
+  
+  .frame .text-wrapper-9 {
+    top: 4909px;
+    left: -588px;
+    position: absolute;
+    width: 1417px;
+    font-family: "BIZ UDPGothic-Bold", Helvetica;
+    font-weight: 700;
+    color: #080a47;
+    font-size: 12px;
+    text-align: center;
+    letter-spacing: 0.30px;
+    line-height: 12px;
+  }
+  
+  .frame .text-wrapper-10 {
+    position: absolute;
+    top: 4838px;
+    left: -570px;
+    width: 1417px;
+    font-family: "Noto Serif JP-Bold", Helvetica;
+    font-weight: 700;
+    color: #080a47;
+    font-size: 28px;
+    text-align: center;
+    letter-spacing: 2.24px;
+    line-height: 28px;
+  }
+  
+  .frame .element-4 {
+    position: absolute;
+    top: 5164px;
+    left: 79px;
+    width: 194px;
+    height: 45px;
+  }
+  
+  .frame .element-5 {
+    position: absolute;
+    top: 5172px;
+    left: 231px;
+    width: 25px;
+    height: 25px;
+  }
+  
+  .frame .down-arrow {
+    position: absolute;
+    top: 5179px;
+    left: 241px;
+    width: 6px;
+    height: 10px;
+  }
+  
+  .frame .text-wrapper-11 {
+    position: absolute;
+    top: 5178px;
+    left: 128px;
+    font-family: "BIZ UDPGothic-Bold", Helvetica;
+    font-weight: 700;
+    color: #ffffff;
+    font-size: 15px;
+    letter-spacing: 1.50px;
+    line-height: 15px;
+    white-space: nowrap;
+  }
+  
+  .frame .element-6 {
+    position: absolute;
+    top: 4930px;
+    left: 724px;
+    width: 210px;
+    height: 50px;
+  }
+  
+  .frame .text-wrapper-12 {
+    position: absolute;
+    top: 4948px;
+    left: 800px;
+    font-family: "BIZ UDPGothic-Bold", Helvetica;
+    font-weight: 700;
+    color: #ffffff;
+    font-size: 16px;
+    letter-spacing: 1.60px;
+    line-height: 16px;
+    white-space: nowrap;
+  }
+  
+  .frame .facebook-icon-white {
+    position: absolute;
+    top: 4940px;
+    left: 753px;
+    width: 29px;
+    height: 29px;
+  }
+  
+  .frame .element-7 {
+    position: absolute;
+    top: 4930px;
+    left: 954px;
+    width: 210px;
+    height: 50px;
+  }
+  
+  .frame .x-twitter {
+    position: absolute;
+    top: 4948px;
+    left: 1021px;
+    font-family: "BIZ UDPGothic-Bold", Helvetica;
+    font-weight: 700;
+    color: #ffffff;
+    font-size: 16px;
+    line-height: 16px;
+    white-space: nowrap;
+  }
+  
+  .frame .span {
+    letter-spacing: 0.26px;
+  }
+  
+  .frame .text-wrapper-13 {
+    font-size: 14px;
+    letter-spacing: 0.20px;
+    line-height: 14px;
+  }
+  
+  .frame .logo-white {
+    position: absolute;
+    top: 4943px;
+    left: 981px;
+    width: 23px;
+    height: 23px;
+  }
+  
+  .frame .element-8 {
+    position: absolute;
+    top: 5007px;
+    left: 723px;
+    width: 210px;
+    height: 50px;
+  }
+  
+  .frame .text-wrapper-14 {
+    position: absolute;
+    top: 5025px;
+    left: 796px;
+    font-family: "BIZ UDPGothic-Bold", Helvetica;
+    font-weight: 700;
+    color: #ffffff;
+    font-size: 16px;
+    letter-spacing: 1.60px;
+    line-height: 16px;
+    white-space: nowrap;
+  }
+  
+  .frame .instagram {
+    position: absolute;
+    top: 5020px;
+    left: 755px;
+    width: 26px;
+    height: 26px;
+  }
+  
+  .frame .element-9 {
+    position: absolute;
+    top: 5084px;
+    left: 723px;
+    width: 210px;
+    height: 50px;
+  }
+  
+  .frame .text-wrapper-15 {
+    position: absolute;
+    top: 5102px;
+    left: 814px;
+    font-family: "BIZ UDPGothic-Bold", Helvetica;
+    font-weight: 700;
+    color: #ffffff;
+    font-size: 16px;
+    letter-spacing: 1.60px;
+    line-height: 16px;
+    white-space: nowrap;
+  }
+  
+  .frame .tiktok {
+    position: absolute;
+    top: 5094px;
+    left: 754px;
+    width: 30px;
+    height: 30px;
+  }
+  
+  .frame .element-10 {
+    position: absolute;
+    top: 5007px;
+    left: 953px;
+    width: 210px;
+    height: 50px;
+  }
+  
+  .frame .menu {
+    position: absolute;
+    top: 97px;
+    left: 1313px;
+    width: 26px;
+    height: 18px;
+  }
+  
+  .frame .text-wrapper-16 {
+    position: absolute;
+    top: 5025px;
+    left: 1019px;
+    font-family: "BIZ UDPGothic-Bold", Helvetica;
+    font-weight: 700;
+    color: #ffffff;
+    font-size: 16px;
+    letter-spacing: 1.60px;
+    line-height: 16px;
+    white-space: nowrap;
+  }
+  
+  .frame .youtube {
+    position: absolute;
+    top: 5023px;
+    left: 981px;
+    width: 26px;
+    height: 20px;
+  }
+  
+  .frame .element-11 {
+    top: 4221px;
+    width: 1366px;
+    height: 538px;
+    position: absolute;
+    left: 0;
+  }
+  
+  .frame .text-wrapper-17 {
+    position: absolute;
+    top: 4370px;
+    left: 732px;
+    font-family: "Noto Serif JP-Bold", Helvetica;
+    font-weight: 700;
+    color: #ffffff;
+    font-size: 28px;
+    letter-spacing: 0.70px;
+    line-height: 28px;
+    white-space: nowrap;
+  }
+  
+  .frame .text-wrapper-18 {
+    position: absolute;
+    top: 4425px;
+    left: 732px;
+    font-family: "BIZ UDPGothic-Bold", Helvetica;
+    font-weight: 700;
+    color: #ffffff;
+    font-size: 16px;
+    letter-spacing: 1.60px;
+    line-height: 16px;
+    white-space: nowrap;
+  }
+  
+  .frame .text-wrapper-19 {
+    position: absolute;
+    top: 4300px;
+    left: 731px;
+    font-family: "Noto Serif JP-Bold", Helvetica;
+    font-weight: 700;
+    color: #ffffff;
+    font-size: 40px;
+    letter-spacing: 1.00px;
+    line-height: 40px;
+    white-space: nowrap;
+  }
+  
+  .frame .adobestock {
+    position: absolute;
+    top: 4221px;
+    left: 0;
+    width: 683px;
+    height: 538px;
+  }
+  
+  .frame .element-12 {
+    position: absolute;
+    top: 4223px;
+    left: 683px;
+    width: 683px;
+    height: 535px;
+  }
+  
+  .frame .button {
+    top: 4639px;
+    left: 730px;
+    width: 180px;
+    position: absolute;
+    height: 40px;
+  }
+  
+  .frame .text-wrapper-20 {
+    position: absolute;
+    top: 4652px;
+    left: 771px;
+    font-family: "BIZ UDPGothic-Bold", Helvetica;
+    font-weight: 700;
+    color: #b40d00;
+    font-size: 15px;
+    letter-spacing: 1.20px;
+    line-height: 15px;
+    white-space: nowrap;
+  }
+  
+  .frame .element-13 {
+    position: absolute;
+    top: 4646px;
+    left: 870px;
+    width: 25px;
+    height: 25px;
+  }
+  
+  .frame .down-arrow-2 {
+    top: 4653px;
+    left: 880px;
+    position: absolute;
+    width: 6px;
+    height: 10px;
+  }
+  
+  .frame .image {
+    top: 3689px;
+    position: absolute;
+    left: 1007px;
+    width: 279px;
+    height: 279px;
+  }
+  
+  .frame .div-2 {
+    top: 0;
+    width: 1px;
+    height: 1px;
+    display: flex;
+    position: absolute;
+    left: 0;
+  }
+  
+  .frame .div-3 {
+    position: relative;
+    width: 1px;
+    height: 1px;
+  }
+  
+  .frame .p {
+    position: absolute;
+    top: 4054px;
+    left: 1135px;
+    font-family: "BIZ UDPGothic-Regular", Helvetica;
+    font-weight: 400;
+    color: #000000;
+    font-size: 14px;
+    line-height: 14px;
+  }
+  
+  .frame .text-wrapper-21 {
+    letter-spacing: 0.10px;
+  }
+  
+  .frame .text-wrapper-22 {
+    font-size: 17px;
+    letter-spacing: 0.14px;
+    line-height: 17px;
+  }
+  
+  .frame .text-wrapper-23 {
+    font-size: 20px;
+    letter-spacing: 0.20px;
+    line-height: 20px;
+  }
+  
+  .frame .text-wrapper-24 {
+    font-size: 12px;
+    letter-spacing: 0.07px;
+    line-height: 12px;
+  }
+  
+  .frame .text-wrapper-25 {
+    top: 4023px;
+    left: 1005px;
+    position: absolute;
+    font-family: "Noto Serif JP-Black", Helvetica;
+    font-weight: 900;
+    color: #000000;
+    font-size: 20px;
+    letter-spacing: 1.60px;
+    line-height: 20px;
+    white-space: nowrap;
+  }
+  
+  .frame .text-wrapper-26 {
+    position: absolute;
+    top: 4056px;
+    left: 1004px;
+    font-family: "Inter-Regular", Helvetica;
+    font-weight: 400;
+    color: #e2ad42;
+    font-size: 18px;
+    letter-spacing: 1.44px;
+    line-height: 18px;
+    white-space: nowrap;
+  }
+  
+  .frame .text-wrapper-27 {
+    position: absolute;
+    top: 4056px;
+    left: 1022px;
+    font-family: "Inter-Regular", Helvetica;
+    font-weight: 400;
+    color: #e2ad42;
+    font-size: 18px;
+    letter-spacing: 1.44px;
+    line-height: 18px;
+    white-space: nowrap;
+  }
+  
+  .frame .element-14 {
+    position: absolute;
+    top: 4056px;
+    left: 1040px;
+    font-family: "Inter-Regular", Helvetica;
+    font-weight: 400;
+    color: #e2ad42;
+    font-size: 18px;
+    letter-spacing: 1.44px;
+    line-height: 18px;
+    white-space: nowrap;
+  }
+  
+  .frame .element-15 {
+    position: absolute;
+    top: 4056px;
+    left: 1058px;
+    font-family: "Inter-Regular", Helvetica;
+    font-weight: 400;
+    color: #e2ad42;
+    font-size: 18px;
+    letter-spacing: 1.44px;
+    line-height: 18px;
+    white-space: nowrap;
+  }
+  
+  .frame .element-16 {
+    position: absolute;
+    top: 4056px;
+    left: 1076px;
+    font-family: "Inter-Regular", Helvetica;
+    font-weight: 400;
+    color: #e2ad42;
+    font-size: 18px;
+    letter-spacing: 1.44px;
+    line-height: 18px;
+    white-space: nowrap;
+  }
+  
+  .frame .button-2 {
+    top: 4101px;
+    left: 1032px;
+    width: 210px;
+    position: absolute;
+    height: 40px;
+  }
+  
+  .frame .text-wrapper-28 {
+    position: absolute;
+    top: 4114px;
+    left: 1096px;
+    font-family: "BIZ UDPGothic-Bold", Helvetica;
+    font-weight: 700;
+    color: #ffffff;
+    font-size: 16px;
+    letter-spacing: 1.28px;
+    line-height: 16px;
+    white-space: nowrap;
+  }
+  
+  .frame .shopping-cart {
+    position: absolute;
+    top: 4110px;
+    left: 1063px;
+    width: 23px;
+    height: 21px;
+  }
+  
+  .frame .element-17 {
+    position: absolute;
+    top: 3983px;
+    left: 1006px;
+    width: 62px;
+    height: 24px;
+  }
+  
+  .frame .text-wrapper-29 {
+    position: absolute;
+    top: 3989px;
+    left: 1017px;
+    font-family: "BIZ UDPGothic-Regular", Helvetica;
+    font-weight: 400;
+    color: #fff9f9;
+    font-size: 12px;
+    letter-spacing: 1.20px;
+    line-height: 12px;
+    white-space: nowrap;
+  }
+  
+  .frame .element-18 {
+    position: absolute;
+    top: 3982px;
+    left: 1074px;
+    width: 71px;
+    height: 25px;
+  }
+  
+  .frame .text-wrapper-30 {
+    position: absolute;
+    top: 3990px;
+    left: 1085px;
+    font-family: "BIZ UDPGothic-Bold", Helvetica;
+    font-weight: 700;
+    color: #080a47;
+    font-size: 12px;
+    letter-spacing: 1.20px;
+    line-height: 12px;
+    white-space: nowrap;
+  }
+  
+  .frame .element-19 {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 1px;
+    height: 1px;
+    display: flex;
+    gap: 697px;
+  }
+  
+  .frame .element-20 {
+    position: absolute;
+    top: 4054px;
+    left: 827px;
+    font-family: "BIZ UDPGothic-Regular", Helvetica;
+    font-weight: 400;
+    color: #000000;
+    font-size: 14px;
+    line-height: 14px;
+  }
+  
+  .frame .text-wrapper-31 {
+    top: 4023px;
+    left: 697px;
+    position: absolute;
+    font-family: "Noto Serif JP-Black", Helvetica;
+    font-weight: 900;
+    color: #000000;
+    font-size: 20px;
+    letter-spacing: 1.60px;
+    line-height: 20px;
+    white-space: nowrap;
+  }
+  
+  .frame .text-wrapper-32 {
+    position: absolute;
+    top: 4056px;
+    left: 696px;
+    font-family: "Inter-Regular", Helvetica;
+    font-weight: 400;
+    color: #e2ad42;
+    font-size: 18px;
+    letter-spacing: 1.44px;
+    line-height: 18px;
+    white-space: nowrap;
+  }
+  
+  .frame .text-wrapper-33 {
+    position: absolute;
+    top: 4056px;
+    left: 714px;
+    font-family: "Inter-Regular", Helvetica;
+    font-weight: 400;
+    color: #e2ad42;
+    font-size: 18px;
+    letter-spacing: 1.44px;
+    line-height: 18px;
+    white-space: nowrap;
+  }
+  
+  .frame .element-21 {
+    position: absolute;
+    top: 4056px;
+    left: 732px;
+    font-family: "Inter-Regular", Helvetica;
+    font-weight: 400;
+    color: #e2ad42;
+    font-size: 18px;
+    letter-spacing: 1.44px;
+    line-height: 18px;
+    white-space: nowrap;
+  }
+  
+  .frame .element-22 {
+    position: absolute;
+    top: 4056px;
+    left: 750px;
+    font-family: "Inter-Regular", Helvetica;
+    font-weight: 400;
+    color: #e2ad42;
+    font-size: 18px;
+    letter-spacing: 1.44px;
+    line-height: 18px;
+    white-space: nowrap;
+  }
+  
+  .frame .element-23 {
+    position: absolute;
+    top: 4056px;
+    left: 768px;
+    font-family: "Inter-Regular", Helvetica;
+    font-weight: 400;
+    color: #e2ad42;
+    font-size: 18px;
+    letter-spacing: 1.44px;
+    line-height: 18px;
+    white-space: nowrap;
+  }
+  
+  .frame .button-3 {
+    top: 4101px;
+    left: 724px;
+    width: 210px;
+    position: absolute;
+    height: 40px;
+  }
+  
+  .frame .text-wrapper-34 {
+    position: absolute;
+    top: 4114px;
+    left: 788px;
+    font-family: "BIZ UDPGothic-Bold", Helvetica;
+    font-weight: 700;
+    color: #ffffff;
+    font-size: 16px;
+    letter-spacing: 1.28px;
+    line-height: 16px;
+    white-space: nowrap;
+  }
+  
+  .frame .shopping-cart-2 {
+    position: absolute;
+    top: 4110px;
+    left: 755px;
+    width: 23px;
+    height: 21px;
+  }
+  
+  .frame .element-24 {
+    position: absolute;
+    top: 3983px;
+    left: 698px;
+    width: 62px;
+    height: 24px;
+  }
+  
+  .frame .text-wrapper-35 {
+    position: absolute;
+    top: 3989px;
+    left: 709px;
+    font-family: "BIZ UDPGothic-Regular", Helvetica;
+    font-weight: 400;
+    color: #fff9f9;
+    font-size: 12px;
+    letter-spacing: 1.20px;
+    line-height: 12px;
+    white-space: nowrap;
+  }
+  
+  .frame .element-25 {
+    position: absolute;
+    top: 3982px;
+    left: 766px;
+    width: 71px;
+    height: 25px;
+  }
+  
+  .frame .text-wrapper-36 {
+    position: absolute;
+    top: 3990px;
+    left: 777px;
+    font-family: "BIZ UDPGothic-Bold", Helvetica;
+    font-weight: 700;
+    color: #080a47;
+    font-size: 12px;
+    letter-spacing: 1.20px;
+    line-height: 12px;
+    white-space: nowrap;
+  }
+  
+  .frame .image-2 {
+    margin-top: 3689px;
+    width: 279px;
+    height: 279px;
+  }
+  
+  .frame .element-26 {
+    display: flex;
+    gap: 388px;
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 1px;
+    height: 1px;
+  }
+  
+  .frame .element-27 {
+    width: 1px;
+    display: flex;
+  }
+  
+  .frame .element-28 {
+    position: absolute;
+    top: 4054px;
+    left: 518px;
+    font-family: "BIZ UDPGothic-Regular", Helvetica;
+    font-weight: 400;
+    color: #000000;
+    font-size: 14px;
+    line-height: 14px;
+  }
+  
+  .frame .text-wrapper-37 {
+    top: 4023px;
+    left: 388px;
+    position: absolute;
+    font-family: "Noto Serif JP-Black", Helvetica;
+    font-weight: 900;
+    color: #000000;
+    font-size: 20px;
+    letter-spacing: 1.60px;
+    line-height: 20px;
+    white-space: nowrap;
+  }
+  
+  .frame .text-wrapper-38 {
+    position: absolute;
+    top: 4056px;
+    left: 387px;
+    font-family: "Inter-Regular", Helvetica;
+    font-weight: 400;
+    color: #e2ad42;
+    font-size: 18px;
+    letter-spacing: 1.44px;
+    line-height: 18px;
+    white-space: nowrap;
+  }
+  
+  .frame .text-wrapper-39 {
+    position: absolute;
+    top: 4056px;
+    left: 405px;
+    font-family: "Inter-Regular", Helvetica;
+    font-weight: 400;
+    color: #e2ad42;
+    font-size: 18px;
+    letter-spacing: 1.44px;
+    line-height: 18px;
+    white-space: nowrap;
+  }
+  
+  .frame .element-29 {
+    position: absolute;
+    top: 4056px;
+    left: 423px;
+    font-family: "Inter-Regular", Helvetica;
+    font-weight: 400;
+    color: #e2ad42;
+    font-size: 18px;
+    letter-spacing: 1.44px;
+    line-height: 18px;
+    white-space: nowrap;
+  }
+  
+  .frame .element-30 {
+    position: absolute;
+    top: 4056px;
+    left: 441px;
+    font-family: "Inter-Regular", Helvetica;
+    font-weight: 400;
+    color: #e2ad42;
+    font-size: 18px;
+    letter-spacing: 1.44px;
+    line-height: 18px;
+    white-space: nowrap;
+  }
+  
+  .frame .element-31 {
+    position: absolute;
+    top: 4056px;
+    left: 459px;
+    font-family: "Inter-Regular", Helvetica;
+    font-weight: 400;
+    color: #e2ad42;
+    font-size: 18px;
+    letter-spacing: 1.44px;
+    line-height: 18px;
+    white-space: nowrap;
+  }
+  
+  .frame .button-4 {
+    top: 4101px;
+    left: 415px;
+    width: 210px;
+    position: absolute;
+    height: 40px;
+  }
+  
+  .frame .text-wrapper-40 {
+    position: absolute;
+    top: 4114px;
+    left: 479px;
+    font-family: "BIZ UDPGothic-Bold", Helvetica;
+    font-weight: 700;
+    color: #ffffff;
+    font-size: 16px;
+    letter-spacing: 1.28px;
+    line-height: 16px;
+    white-space: nowrap;
+  }
+  
+  .frame .shopping-cart-3 {
+    position: absolute;
+    top: 4110px;
+    left: 446px;
+    width: 23px;
+    height: 21px;
+  }
+  
+  .frame .element-32 {
+    position: absolute;
+    top: 3983px;
+    left: 389px;
+    width: 62px;
+    height: 24px;
+  }
+  
+  .frame .text-wrapper-41 {
+    position: absolute;
+    top: 3989px;
+    left: 400px;
+    font-family: "BIZ UDPGothic-Regular", Helvetica;
+    font-weight: 400;
+    color: #fff9f9;
+    font-size: 12px;
+    letter-spacing: 1.20px;
+    line-height: 12px;
+    white-space: nowrap;
+  }
+  
+  .frame .element-33 {
+    position: absolute;
+    top: 3982px;
+    left: 457px;
+    width: 71px;
+    height: 25px;
+  }
+  
+  .frame .text-wrapper-42 {
+    position: absolute;
+    top: 3990px;
+    left: 468px;
+    font-family: "BIZ UDPGothic-Bold", Helvetica;
+    font-weight: 700;
+    color: #080a47;
+    font-size: 12px;
+    letter-spacing: 1.20px;
+    line-height: 12px;
+    white-space: nowrap;
+  }
+  
+  .frame .element-34 {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 1px;
+    height: 1px;
+    display: flex;
+    gap: 79px;
+  }
+  
+  .frame .element-35 {
+    position: absolute;
+    top: 4054px;
+    left: 209px;
+    font-family: "BIZ UDPGothic-Regular", Helvetica;
+    font-weight: 400;
+    color: #000000;
+    font-size: 14px;
+    line-height: 14px;
+  }
+  
+  .frame .text-wrapper-43 {
+    top: 4023px;
+    left: 79px;
+    position: absolute;
+    font-family: "Noto Serif JP-Black", Helvetica;
+    font-weight: 900;
+    color: #000000;
+    font-size: 20px;
+    letter-spacing: 1.60px;
+    line-height: 20px;
+    white-space: nowrap;
+  }
+  
+  .frame .text-wrapper-44 {
+    position: absolute;
+    top: 4056px;
+    left: 78px;
+    font-family: "Inter-Regular", Helvetica;
+    font-weight: 400;
+    color: #e2ad42;
+    font-size: 18px;
+    letter-spacing: 1.44px;
+    line-height: 18px;
+    white-space: nowrap;
+  }
+  
+  .frame .text-wrapper-45 {
+    position: absolute;
+    top: 4056px;
+    left: 96px;
+    font-family: "Inter-Regular", Helvetica;
+    font-weight: 400;
+    color: #e2ad42;
+    font-size: 18px;
+    letter-spacing: 1.44px;
+    line-height: 18px;
+    white-space: nowrap;
+  }
+  
+  .frame .element-36 {
+    position: absolute;
+    top: 4056px;
+    left: 114px;
+    font-family: "Inter-Regular", Helvetica;
+    font-weight: 400;
+    color: #e2ad42;
+    font-size: 18px;
+    letter-spacing: 1.44px;
+    line-height: 18px;
+    white-space: nowrap;
+  }
+  
+  .frame .element-37 {
+    position: absolute;
+    top: 4056px;
+    left: 132px;
+    font-family: "Inter-Regular", Helvetica;
+    font-weight: 400;
+    color: #e2ad42;
+    font-size: 18px;
+    letter-spacing: 1.44px;
+    line-height: 18px;
+    white-space: nowrap;
+  }
+  
+  .frame .element-38 {
+    position: absolute;
+    top: 4056px;
+    left: 150px;
+    font-family: "Inter-Regular", Helvetica;
+    font-weight: 400;
+    color: #e2ad42;
+    font-size: 18px;
+    letter-spacing: 1.44px;
+    line-height: 18px;
+    white-space: nowrap;
+  }
+  
+  .frame .button-5 {
+    top: 4101px;
+    left: 106px;
+    width: 210px;
+    position: absolute;
+    height: 40px;
+  }
+  
+  .frame .text-wrapper-46 {
+    position: absolute;
+    top: 4114px;
+    left: 170px;
+    font-family: "BIZ UDPGothic-Bold", Helvetica;
+    font-weight: 700;
+    color: #ffffff;
+    font-size: 16px;
+    letter-spacing: 1.28px;
+    line-height: 16px;
+    white-space: nowrap;
+  }
+  
+  .frame .shopping-cart-4 {
+    position: absolute;
+    top: 4110px;
+    left: 137px;
+    width: 23px;
+    height: 21px;
+  }
+  
+  .frame .element-39 {
+    position: absolute;
+    top: 3983px;
+    left: 80px;
+    width: 62px;
+    height: 24px;
+  }
+  
+  .frame .text-wrapper-47 {
+    position: absolute;
+    top: 3989px;
+    left: 91px;
+    font-family: "BIZ UDPGothic-Regular", Helvetica;
+    font-weight: 400;
+    color: #fff9f9;
+    font-size: 12px;
+    letter-spacing: 1.20px;
+    line-height: 12px;
+    white-space: nowrap;
+  }
+  
+  .frame .element-40 {
+    position: absolute;
+    top: 3982px;
+    left: 148px;
+    width: 71px;
+    height: 25px;
+  }
+  
+  .frame .text-wrapper-48 {
+    position: absolute;
+    top: 3990px;
+    left: 159px;
+    font-family: "BIZ UDPGothic-Bold", Helvetica;
+    font-weight: 700;
+    color: #080a47;
+    font-size: 12px;
+    letter-spacing: 1.20px;
+    line-height: 12px;
+    white-space: nowrap;
+  }
+  
+  .frame .view {
+    display: flex;
+    flex-direction: column;
+    gap: 10.8px;
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 1px;
+    height: 1px;
+  }
+  
+  .frame .text-wrapper-49 {
+    margin-left: 586.0px;
+    width: 201px;
+    height: 17px;
+    margin-top: 3566.7px;
+    font-family: "BIZ UDPGothic-Bold", Helvetica;
+    font-weight: 700;
+    color: #000000;
+    font-size: 17px;
+    letter-spacing: 1.70px;
+    line-height: 17px;
+    white-space: nowrap;
+  }
+  
+  .frame .text-wrapper-50 {
+    margin-left: 533.6px;
+    width: 305px;
+    height: 40px;
+    font-family: "Noto Serif JP-Bold", Helvetica;
+    font-weight: 700;
+    color: #b40d00;
+    font-size: 40px;
+    letter-spacing: 4.00px;
+    line-height: 40px;
+    white-space: nowrap;
+  }
+  
+  .frame .image-3 {
+    top: 2995px;
+    position: absolute;
+    left: 1007px;
+    width: 279px;
+    height: 279px;
+  }
+  
+  .frame .element-41 {
+    position: absolute;
+    top: 2998px;
+    left: 1005px;
+    width: 94px;
+    height: 94px;
+  }
+  
+  .frame .element-OFF {
+    left: 1028px;
+    position: absolute;
+    top: 3017px;
+    font-family: "Noto Serif JP-Bold", Helvetica;
+    font-weight: 700;
+    color: #ffffff;
+    font-size: 30px;
+    line-height: 30px;
+    white-space: nowrap;
+  }
+  
+  .frame .text-wrapper-51 {
+    letter-spacing: 0.90px;
+  }
+  
+  .frame .text-wrapper-52 {
+    font-size: 17px;
+    letter-spacing: 0.29px;
+    line-height: 17px;
+  }
+  
+  .frame .element-42 {
+    position: absolute;
+    top: 3360px;
+    left: 1135px;
+    font-family: "BIZ UDPGothic-Regular", Helvetica;
+    font-weight: 400;
+    color: #000000;
+    font-size: 14px;
+    line-height: 14px;
+  }
+  
+  .frame .text-wrapper-53 {
+    top: 3329px;
+    left: 1005px;
+    position: absolute;
+    font-family: "Noto Serif JP-Black", Helvetica;
+    font-weight: 900;
+    color: #000000;
+    font-size: 20px;
+    letter-spacing: 1.60px;
+    line-height: 20px;
+    white-space: nowrap;
+  }
+  
+  .frame .text-wrapper-54 {
+    position: absolute;
+    top: 3362px;
+    left: 1004px;
+    font-family: "Inter-Regular", Helvetica;
+    font-weight: 400;
+    color: #e2ad42;
+    font-size: 18px;
+    letter-spacing: 1.44px;
+    line-height: 18px;
+    white-space: nowrap;
+  }
+  
+  .frame .text-wrapper-55 {
+    position: absolute;
+    top: 3362px;
+    left: 1022px;
+    font-family: "Inter-Regular", Helvetica;
+    font-weight: 400;
+    color: #e2ad42;
+    font-size: 18px;
+    letter-spacing: 1.44px;
+    line-height: 18px;
+    white-space: nowrap;
+  }
+  
+  .frame .element-43 {
+    position: absolute;
+    top: 3362px;
+    left: 1040px;
+    font-family: "Inter-Regular", Helvetica;
+    font-weight: 400;
+    color: #e2ad42;
+    font-size: 18px;
+    letter-spacing: 1.44px;
+    line-height: 18px;
+    white-space: nowrap;
+  }
+  
+  .frame .element-44 {
+    position: absolute;
+    top: 3362px;
+    left: 1058px;
+    font-family: "Inter-Regular", Helvetica;
+    font-weight: 400;
+    color: #e2ad42;
+    font-size: 18px;
+    letter-spacing: 1.44px;
+    line-height: 18px;
+    white-space: nowrap;
+  }
+  
+  .frame .element-45 {
+    position: absolute;
+    top: 3362px;
+    left: 1076px;
+    font-family: "Inter-Regular", Helvetica;
+    font-weight: 400;
+    color: #e2ad42;
+    font-size: 18px;
+    letter-spacing: 1.44px;
+    line-height: 18px;
+    white-space: nowrap;
+  }
+  
+  .frame .button-6 {
+    top: 3407px;
+    left: 1032px;
+    width: 210px;
+    position: absolute;
+    height: 40px;
+  }
+  
+  .frame .text-wrapper-56 {
+    position: absolute;
+    top: 3420px;
+    left: 1096px;
+    font-family: "BIZ UDPGothic-Bold", Helvetica;
+    font-weight: 700;
+    color: #ffffff;
+    font-size: 16px;
+    letter-spacing: 1.28px;
+    line-height: 16px;
+    white-space: nowrap;
+  }
+  
+  .frame .shopping-cart-5 {
+    position: absolute;
+    top: 3416px;
+    left: 1063px;
+    width: 23px;
+    height: 21px;
+  }
+  
+  .frame .element-46 {
+    position: absolute;
+    top: 3289px;
+    left: 1006px;
+    width: 62px;
+    height: 24px;
+  }
+  
+  .frame .text-wrapper-57 {
+    position: absolute;
+    top: 3295px;
+    left: 1017px;
+    font-family: "BIZ UDPGothic-Regular", Helvetica;
+    font-weight: 400;
+    color: #fff9f9;
+    font-size: 12px;
+    letter-spacing: 1.20px;
+    line-height: 12px;
+    white-space: nowrap;
+  }
+  
+  .frame .element-47 {
+    position: absolute;
+    top: 3288px;
+    left: 1074px;
+    width: 71px;
+    height: 25px;
+  }
+  
+  .frame .text-wrapper-58 {
+    position: absolute;
+    top: 3296px;
+    left: 1085px;
+    font-family: "BIZ UDPGothic-Bold", Helvetica;
+    font-weight: 700;
+    color: #080a47;
+    font-size: 12px;
+    letter-spacing: 1.20px;
+    line-height: 12px;
+    white-space: nowrap;
+  }
+  
+  .frame .image-4 {
+    top: 2995px;
+    position: absolute;
+    left: 698px;
+    width: 279px;
+    height: 279px;
+  }
+  
+  .frame .element-48 {
+    position: absolute;
+    top: 2997px;
+    left: 697px;
+    width: 94px;
+    height: 94px;
+  }
+  
+  .frame .element-OFF-2 {
+    left: 718px;
+    position: absolute;
+    top: 3017px;
+    font-family: "Noto Serif JP-Bold", Helvetica;
+    font-weight: 700;
+    color: #ffffff;
+    font-size: 30px;
+    line-height: 30px;
+    white-space: nowrap;
+  }
+  
+  .frame .element-49 {
+    position: absolute;
+    top: 3360px;
+    left: 827px;
+    font-family: "BIZ UDPGothic-Regular", Helvetica;
+    font-weight: 400;
+    color: #000000;
+    font-size: 14px;
+    line-height: 14px;
+  }
+  
+  .frame .text-wrapper-59 {
+    top: 3329px;
+    left: 697px;
+    position: absolute;
+    font-family: "Noto Serif JP-Black", Helvetica;
+    font-weight: 900;
+    color: #000000;
+    font-size: 20px;
+    letter-spacing: 1.60px;
+    line-height: 20px;
+    white-space: nowrap;
+  }
+  
+  .frame .text-wrapper-60 {
+    position: absolute;
+    top: 3362px;
+    left: 696px;
+    font-family: "Inter-Regular", Helvetica;
+    font-weight: 400;
+    color: #e2ad42;
+    font-size: 18px;
+    letter-spacing: 1.44px;
+    line-height: 18px;
+    white-space: nowrap;
+  }
+  
+  .frame .text-wrapper-61 {
+    position: absolute;
+    top: 3362px;
+    left: 714px;
+    font-family: "Inter-Regular", Helvetica;
+    font-weight: 400;
+    color: #e2ad42;
+    font-size: 18px;
+    letter-spacing: 1.44px;
+    line-height: 18px;
+    white-space: nowrap;
+  }
+  
+  .frame .element-50 {
+    position: absolute;
+    top: 3362px;
+    left: 732px;
+    font-family: "Inter-Regular", Helvetica;
+    font-weight: 400;
+    color: #e2ad42;
+    font-size: 18px;
+    letter-spacing: 1.44px;
+    line-height: 18px;
+    white-space: nowrap;
+  }
+  
+  .frame .element-51 {
+    position: absolute;
+    top: 3362px;
+    left: 750px;
+    font-family: "Inter-Regular", Helvetica;
+    font-weight: 400;
+    color: #e2ad42;
+    font-size: 18px;
+    letter-spacing: 1.44px;
+    line-height: 18px;
+    white-space: nowrap;
+  }
+  
+  .frame .element-52 {
+    position: absolute;
+    top: 3362px;
+    left: 768px;
+    font-family: "Inter-Regular", Helvetica;
+    font-weight: 400;
+    color: #e2ad42;
+    font-size: 18px;
+    letter-spacing: 1.44px;
+    line-height: 18px;
+    white-space: nowrap;
+  }
+  
+  .frame .button-7 {
+    top: 3407px;
+    left: 724px;
+    width: 210px;
+    position: absolute;
+    height: 40px;
+  }
+  
+  .frame .text-wrapper-62 {
+    position: absolute;
+    top: 3420px;
+    left: 788px;
+    font-family: "BIZ UDPGothic-Bold", Helvetica;
+    font-weight: 700;
+    color: #ffffff;
+    font-size: 16px;
+    letter-spacing: 1.28px;
+    line-height: 16px;
+    white-space: nowrap;
+  }
+  
+  .frame .shopping-cart-6 {
+    position: absolute;
+    top: 3416px;
+    left: 755px;
+    width: 23px;
+    height: 21px;
+  }
+  
+  .frame .element-53 {
+    position: absolute;
+    top: 3289px;
+    left: 698px;
+    width: 62px;
+    height: 24px;
+  }
+  
+  .frame .text-wrapper-63 {
+    position: absolute;
+    top: 3295px;
+    left: 709px;
+    font-family: "BIZ UDPGothic-Regular", Helvetica;
+    font-weight: 400;
+    color: #fff9f9;
+    font-size: 12px;
+    letter-spacing: 1.20px;
+    line-height: 12px;
+    white-space: nowrap;
+  }
+  
+  .frame .element-54 {
+    position: absolute;
+    top: 3288px;
+    left: 766px;
+    width: 71px;
+    height: 25px;
+  }
+  
+  .frame .text-wrapper-64 {
+    position: absolute;
+    top: 3296px;
+    left: 777px;
+    font-family: "BIZ UDPGothic-Bold", Helvetica;
+    font-weight: 700;
+    color: #080a47;
+    font-size: 12px;
+    letter-spacing: 1.20px;
+    line-height: 12px;
+    white-space: nowrap;
+  }
+  
+  .frame .element-55 {
+    position: absolute;
+    top: 2997px;
+    left: 387px;
+    width: 94px;
+    height: 94px;
+  }
+  
+  .frame .element-56 {
+    position: absolute;
+    top: 3360px;
+    left: 518px;
+    font-family: "BIZ UDPGothic-Regular", Helvetica;
+    font-weight: 400;
+    color: #000000;
+    font-size: 14px;
+    line-height: 14px;
+  }
+  
+  .frame .text-wrapper-65 {
+    top: 3329px;
+    left: 388px;
+    position: absolute;
+    font-family: "Noto Serif JP-Black", Helvetica;
+    font-weight: 900;
+    color: #000000;
+    font-size: 20px;
+    letter-spacing: 1.60px;
+    line-height: 20px;
+    white-space: nowrap;
+  }
+  
+  .frame .text-wrapper-66 {
+    position: absolute;
+    top: 3362px;
+    left: 387px;
+    font-family: "Inter-Regular", Helvetica;
+    font-weight: 400;
+    color: #e2ad42;
+    font-size: 18px;
+    letter-spacing: 1.44px;
+    line-height: 18px;
+    white-space: nowrap;
+  }
+  
+  .frame .text-wrapper-67 {
+    position: absolute;
+    top: 3362px;
+    left: 405px;
+    font-family: "Inter-Regular", Helvetica;
+    font-weight: 400;
+    color: #e2ad42;
+    font-size: 18px;
+    letter-spacing: 1.44px;
+    line-height: 18px;
+    white-space: nowrap;
+  }
+  
+  .frame .element-57 {
+    position: absolute;
+    top: 3362px;
+    left: 423px;
+    font-family: "Inter-Regular", Helvetica;
+    font-weight: 400;
+    color: #e2ad42;
+    font-size: 18px;
+    letter-spacing: 1.44px;
+    line-height: 18px;
+    white-space: nowrap;
+  }
+  
+  .frame .element-58 {
+    position: absolute;
+    top: 3362px;
+    left: 441px;
+    font-family: "Inter-Regular", Helvetica;
+    font-weight: 400;
+    color: #e2ad42;
+    font-size: 18px;
+    letter-spacing: 1.44px;
+    line-height: 18px;
+    white-space: nowrap;
+  }
+  
+  .frame .element-59 {
+    position: absolute;
+    top: 3362px;
+    left: 459px;
+    font-family: "Inter-Regular", Helvetica;
+    font-weight: 400;
+    color: #e2ad42;
+    font-size: 18px;
+    letter-spacing: 1.44px;
+    line-height: 18px;
+    white-space: nowrap;
+  }
+  
+  .frame .button-8 {
+    top: 3407px;
+    left: 415px;
+    width: 210px;
+    position: absolute;
+    height: 40px;
+  }
+  
+  .frame .text-wrapper-68 {
+    position: absolute;
+    top: 3420px;
+    left: 479px;
+    font-family: "BIZ UDPGothic-Bold", Helvetica;
+    font-weight: 700;
+    color: #ffffff;
+    font-size: 16px;
+    letter-spacing: 1.28px;
+    line-height: 16px;
+    white-space: nowrap;
+  }
+  
+  .frame .shopping-cart-7 {
+    position: absolute;
+    top: 3416px;
+    left: 446px;
+    width: 23px;
+    height: 21px;
+  }
+  
+  .frame .element-60 {
+    position: absolute;
+    top: 3289px;
+    left: 389px;
+    width: 62px;
+    height: 24px;
+  }
+  
+  .frame .text-wrapper-69 {
+    position: absolute;
+    top: 3295px;
+    left: 400px;
+    font-family: "BIZ UDPGothic-Regular", Helvetica;
+    font-weight: 400;
+    color: #fff9f9;
+    font-size: 12px;
+    letter-spacing: 1.20px;
+    line-height: 12px;
+    white-space: nowrap;
+  }
+  
+  .frame .element-61 {
+    position: absolute;
+    top: 3288px;
+    left: 457px;
+    width: 71px;
+    height: 25px;
+  }
+  
+  .frame .text-wrapper-70 {
+    position: absolute;
+    top: 3296px;
+    left: 468px;
+    font-family: "BIZ UDPGothic-Bold", Helvetica;
+    font-weight: 700;
+    color: #080a47;
+    font-size: 12px;
+    letter-spacing: 1.20px;
+    line-height: 12px;
+    white-space: nowrap;
+  }
+  
+  .frame .element-OFF-3 {
+    position: absolute;
+    top: 3017px;
+    left: 408px;
+    font-family: "Noto Serif JP-Bold", Helvetica;
+    font-weight: 700;
+    color: #ffffff;
+    font-size: 30px;
+    line-height: 30px;
+    white-space: nowrap;
+  }
+  
+  .frame .image-5 {
+    margin-top: 2995px;
+    width: 279px;
+    height: 279px;
+  }
+  
+  .frame .element-62 {
+    position: absolute;
+    top: 2997px;
+    left: 76px;
+    width: 94px;
+    height: 94px;
+  }
+  
+  .frame .element-OFF-4 {
+    left: 98px;
+    position: absolute;
+    top: 3017px;
+    font-family: "Noto Serif JP-Bold", Helvetica;
+    font-weight: 700;
+    color: #ffffff;
+    font-size: 30px;
+    line-height: 30px;
+    white-space: nowrap;
+  }
+  
+  .frame .element-63 {
+    position: absolute;
+    top: 3360px;
+    left: 209px;
+    font-family: "BIZ UDPGothic-Regular", Helvetica;
+    font-weight: 400;
+    color: #000000;
+    font-size: 14px;
+    line-height: 14px;
+  }
+  
+  .frame .text-wrapper-71 {
+    top: 3329px;
+    left: 79px;
+    position: absolute;
+    font-family: "Noto Serif JP-Black", Helvetica;
+    font-weight: 900;
+    color: #000000;
+    font-size: 20px;
+    letter-spacing: 1.60px;
+    line-height: 20px;
+    white-space: nowrap;
+  }
+  
+  .frame .text-wrapper-72 {
+    position: absolute;
+    top: 3362px;
+    left: 78px;
+    font-family: "Inter-Regular", Helvetica;
+    font-weight: 400;
+    color: #e2ad42;
+    font-size: 18px;
+    letter-spacing: 1.44px;
+    line-height: 18px;
+    white-space: nowrap;
+  }
+  
+  .frame .text-wrapper-73 {
+    position: absolute;
+    top: 3362px;
+    left: 96px;
+    font-family: "Inter-Regular", Helvetica;
+    font-weight: 400;
+    color: #e2ad42;
+    font-size: 18px;
+    letter-spacing: 1.44px;
+    line-height: 18px;
+    white-space: nowrap;
+  }
+  
+  .frame .element-64 {
+    position: absolute;
+    top: 3362px;
+    left: 114px;
+    font-family: "Inter-Regular", Helvetica;
+    font-weight: 400;
+    color: #e2ad42;
+    font-size: 18px;
+    letter-spacing: 1.44px;
+    line-height: 18px;
+    white-space: nowrap;
+  }
+  
+  .frame .element-65 {
+    position: absolute;
+    top: 3362px;
+    left: 132px;
+    font-family: "Inter-Regular", Helvetica;
+    font-weight: 400;
+    color: #e2ad42;
+    font-size: 18px;
+    letter-spacing: 1.44px;
+    line-height: 18px;
+    white-space: nowrap;
+  }
+  
+  .frame .element-66 {
+    position: absolute;
+    top: 3362px;
+    left: 150px;
+    font-family: "Inter-Regular", Helvetica;
+    font-weight: 400;
+    color: #e2ad42;
+    font-size: 18px;
+    letter-spacing: 1.44px;
+    line-height: 18px;
+    white-space: nowrap;
+  }
+  
+  .frame .button-9 {
+    top: 3407px;
+    left: 106px;
+    width: 210px;
+    position: absolute;
+    height: 40px;
+  }
+  
+  .frame .text-wrapper-74 {
+    position: absolute;
+    top: 3420px;
+    left: 170px;
+    font-family: "BIZ UDPGothic-Bold", Helvetica;
+    font-weight: 700;
+    color: #ffffff;
+    font-size: 16px;
+    letter-spacing: 1.28px;
+    line-height: 16px;
+    white-space: nowrap;
+  }
+  
+  .frame .shopping-cart-8 {
+    position: absolute;
+    top: 3416px;
+    left: 137px;
+    width: 23px;
+    height: 21px;
+  }
+  
+  .frame .element-67 {
+    position: absolute;
+    top: 3289px;
+    left: 80px;
+    width: 62px;
+    height: 24px;
+  }
+  
+  .frame .text-wrapper-75 {
+    position: absolute;
+    top: 3295px;
+    left: 91px;
+    font-family: "BIZ UDPGothic-Regular", Helvetica;
+    font-weight: 400;
+    color: #fff9f9;
+    font-size: 12px;
+    letter-spacing: 1.20px;
+    line-height: 12px;
+    white-space: nowrap;
+  }
+  
+  .frame .element-68 {
+    position: absolute;
+    top: 3288px;
+    left: 148px;
+    width: 71px;
+    height: 25px;
+  }
+  
+  .frame .text-wrapper-76 {
+    position: absolute;
+    top: 3296px;
+    left: 159px;
+    font-family: "BIZ UDPGothic-Bold", Helvetica;
+    font-weight: 700;
+    color: #080a47;
+    font-size: 12px;
+    letter-spacing: 1.20px;
+    line-height: 12px;
+    white-space: nowrap;
+  }
+  
+  .frame .text-wrapper-77 {
+    margin-left: 594.0px;
+    width: 185px;
+    height: 17px;
+    margin-top: 2872.7px;
+    font-family: "BIZ UDPGothic-Bold", Helvetica;
+    font-weight: 700;
+    color: #000000;
+    font-size: 17px;
+    letter-spacing: 1.70px;
+    line-height: 17px;
+    white-space: nowrap;
+  }
+  
+  .frame .text-wrapper-78 {
+    margin-left: 577.6px;
+    width: 216px;
+    height: 40px;
+    font-family: "Noto Serif JP-Bold", Helvetica;
+    font-weight: 700;
+    color: #b40d00;
+    font-size: 40px;
+    letter-spacing: 4.00px;
+    line-height: 40px;
+    white-space: nowrap;
+  }
+  
+  .frame .waves {
+    top: 2819px;
+    position: absolute;
+    left: 625px;
+    width: 115px;
+    height: 27px;
+  }
+  
+  .frame .back-ground {
+    position: absolute;
+    top: 2149px;
+    left: 0;
+    width: 1366px;
+    height: 590px;
+  }
+  
+  .frame .element-69 {
+    position: absolute;
+    top: 2149px;
+    left: 0;
+    width: 849px;
+    height: 589px;
+  }
+  
+  .frame .element-70 {
+    position: absolute;
+    top: 2149px;
+    left: 850px;
+    width: 516px;
+    height: 589px;
+  }
+  
+  .frame .clab {
+    position: absolute;
+    top: 2356px;
+    left: 1004px;
+    width: 282px;
+    height: 281px;
+  }
+  
+  .frame .clipping-2 {
+    width: 980px;
+    height: 2637px;
+    position: absolute;
+    top: 0;
+    left: 0;
+  }
+  
+  .frame .element-71 {
+    left: 699px;
+    position: absolute;
+    top: 2356px;
+    width: 281px;
+    height: 281px;
+  }
+  
+  .frame .element-72 {
+    left: 1004px;
+    position: absolute;
+    top: 2356px;
+    width: 281px;
+    height: 281px;
+  }
+  
+  .frame .text-wrapper-79 {
+    position: absolute;
+    top: 2600px;
+    left: 759px;
+    font-family: "BIZ UDPGothic-Bold", Helvetica;
+    font-weight: 700;
+    color: #ffffff;
+    font-size: 16px;
+    letter-spacing: 0.40px;
+    line-height: 16px;
+    white-space: nowrap;
+  }
+  
+  .frame .text-wrapper-80 {
+    position: absolute;
+    top: 2600px;
+    left: 1121px;
+    text-shadow: 0px 2px 7px #0000006b;
+    font-family: "BIZ UDPGothic-Bold", Helvetica;
+    font-weight: 700;
+    color: #ffffff;
+    font-size: 16px;
+    letter-spacing: 0.80px;
+    line-height: 16px;
+    white-space: nowrap;
+  }
+  
+  .frame .text-wrapper-81 {
+    position: absolute;
+    top: 2257px;
+    left: 574px;
+    font-family: "Noto Serif JP-Bold", Helvetica;
+    font-weight: 700;
+    color: #b40d00;
+    font-size: 40px;
+    letter-spacing: 4.00px;
+    line-height: 40px;
+    white-space: nowrap;
+  }
+  
+  .frame .text-wrapper-82 {
+    position: absolute;
+    top: 2229px;
+    left: 586px;
+    font-family: "BIZ UDPGothic-Bold", Helvetica;
+    font-weight: 700;
+    color: #000000;
+    font-size: 17px;
+    letter-spacing: 0.43px;
+    line-height: 17px;
+    white-space: nowrap;
+  }
+  
+  .frame .element-73 {
+    position: absolute;
+    top: 2568px;
+    left: 192px;
+    width: 120px;
+    height: 40px;
+  }
+  
+  .frame .text-wrapper-83 {
+    position: absolute;
+    top: 2581px;
+    left: 205px;
+    font-family: "BIZ UDPGothic-Bold", Helvetica;
+    font-weight: 700;
+    color: #000000;
+    font-size: 16px;
+    letter-spacing: 0.80px;
+    line-height: 16px;
+    white-space: nowrap;
+  }
+  
+  .frame .element-74 {
+    position: absolute;
+    top: 2568px;
+    left: 323px;
+    width: 130px;
+    height: 40px;
+  }
+  
+  .frame .text-wrapper-84 {
+    position: absolute;
+    top: 2581px;
+    left: 335px;
+    font-family: "BIZ UDPGothic-Bold", Helvetica;
+    font-weight: 700;
+    color: #000000;
+    font-size: 16px;
+    letter-spacing: 0.80px;
+    line-height: 16px;
+    white-space: nowrap;
+  }
+  
+  .frame .element-75 {
+    position: absolute;
+    top: 2619px;
+    left: 81px;
+    width: 130px;
+    height: 40px;
+  }
+  
+  .frame .text-wrapper-85 {
+    position: absolute;
+    top: 2632px;
+    left: 94px;
+    font-family: "BIZ UDPGothic-Bold", Helvetica;
+    font-weight: 700;
+    color: #000000;
+    font-size: 16px;
+    letter-spacing: 0.40px;
+    line-height: 16px;
+    white-space: nowrap;
+  }
+  
+  .frame .element-76 {
+    position: absolute;
+    top: 2619px;
+    left: 222px;
+    width: 130px;
+    height: 40px;
+  }
+  
+  .frame .text-wrapper-86 {
+    position: absolute;
+    top: 2632px;
+    left: 234px;
+    font-family: "BIZ UDPGothic-Bold", Helvetica;
+    font-weight: 700;
+    color: #000000;
+    font-size: 16px;
+    letter-spacing: 0.40px;
+    line-height: 16px;
+    white-space: nowrap;
+  }
+  
+  .frame .element-77 {
+    position: absolute;
+    top: 2568px;
+    left: 82px;
+    width: 100px;
+    height: 40px;
+  }
+  
+  .frame .text-wrapper-87 {
+    position: absolute;
+    top: 2581px;
+    left: 101px;
+    font-family: "BIZ UDPGothic-Bold", Helvetica;
+    font-weight: 700;
+    color: #000000;
+    font-size: 16px;
+    letter-spacing: 0.80px;
+    line-height: 16px;
+    white-space: nowrap;
+  }
+  
+  .frame .text-wrapper-88 {
+    position: absolute;
+    top: 2534px;
+    left: 79px;
+    font-family: "BIZ UDPGothic-Bold", Helvetica;
+    font-weight: 700;
+    color: #000000;
+    font-size: 18px;
+    letter-spacing: 0.45px;
+    line-height: 18px;
+    white-space: nowrap;
+  }
+  
+  .frame .element-78 {
+    position: absolute;
+    top: 2391px;
+    left: 81px;
+    width: 170px;
+    height: 40px;
+  }
+  
+  .frame .text-wrapper-89 {
+    position: absolute;
+    top: 2404px;
+    left: 103px;
+    font-family: "BIZ UDPGothic-Bold", Helvetica;
+    font-weight: 700;
+    color: #000000;
+    font-size: 16px;
+    letter-spacing: 0.80px;
+    line-height: 16px;
+    white-space: nowrap;
+  }
+  
+  .frame .element-79 {
+    position: absolute;
+    top: 2391px;
+    left: 262px;
+    width: 90px;
+    height: 40px;
+  }
+  
+  .frame .text-wrapper-90 {
+    position: absolute;
+    top: 2404px;
+    left: 282px;
+    font-family: "BIZ UDPGothic-Bold", Helvetica;
+    font-weight: 700;
+    color: #000000;
+    font-size: 16px;
+    letter-spacing: 0.80px;
+    line-height: 16px;
+    white-space: nowrap;
+  }
+  
+  .frame .element-80 {
+    position: absolute;
+    top: 2391px;
+    left: 363px;
+    width: 175px;
+    height: 40px;
+  }
+  
+  .frame .text-wrapper-91 {
+    position: absolute;
+    top: 2404px;
+    left: 396px;
+    font-family: "BIZ UDPGothic-Bold", Helvetica;
+    font-weight: 700;
+    color: #000000;
+    font-size: 16px;
+    letter-spacing: 0.80px;
+    line-height: 16px;
+    white-space: nowrap;
+  }
+  
+  .frame .element-81 {
+    position: absolute;
+    top: 2444px;
+    left: 82px;
+    width: 175px;
+    height: 40px;
+  }
+  
+  .frame .text-wrapper-92 {
+    position: absolute;
+    top: 2457px;
+    left: 106px;
+    font-family: "BIZ UDPGothic-Bold", Helvetica;
+    font-weight: 700;
+    color: #000000;
+    font-size: 16px;
+    letter-spacing: 0.80px;
+    line-height: 16px;
+    white-space: nowrap;
+  }
+  
+  .frame .text-wrapper-93 {
+    position: absolute;
+    top: 2357px;
+    left: 80px;
+    font-family: "BIZ UDPGothic-Bold", Helvetica;
+    font-weight: 700;
+    color: #000000;
+    font-size: 18px;
+    letter-spacing: 0.90px;
+    line-height: 18px;
+    white-space: nowrap;
+  }
+  
+  .frame .element-82 {
+    top: 1495px;
+    width: 1366px;
+    height: 338px;
+    position: absolute;
+    left: 0;
+  }
+  
+  .frame .element-83 {
+    position: absolute;
+    top: 1495px;
+    left: 0;
+    width: 849px;
+    height: 539px;
+  }
+  
+  .frame .element-84 {
+    position: absolute;
+    top: 1495px;
+    left: 850px;
+    width: 516px;
+    height: 539px;
+  }
+  
+  .frame .seafood {
+    position: absolute;
+    top: 1652px;
+    left: 526px;
+    width: 313px;
+    height: 313px;
+  }
+  
+  .frame .crab {
+    position: absolute;
+    top: 1656px;
+    left: 183px;
+    width: 313px;
+    height: 308px;
+  }
+  
+  .frame .image-6 {
+    position: absolute;
+    top: 1652px;
+    left: 869px;
+    width: 309px;
+    height: 309px;
+  }
+  
+  .frame .text-wrapper-94 {
+    position: absolute;
+    top: 2030px;
+    left: 203px;
+    font-family: "BIZ UDPGothic-Bold", Helvetica;
+    font-weight: 700;
+    color: #000000;
+    font-size: 16px;
+    letter-spacing: 1.60px;
+    line-height: 16px;
+    white-space: nowrap;
+  }
+  
+  .frame .text-wrapper-95 {
+    position: absolute;
+    top: 2030px;
+    left: 554px;
+    font-family: "BIZ UDPGothic-Bold", Helvetica;
+    font-weight: 700;
+    color: #000000;
+    font-size: 16px;
+    letter-spacing: 1.60px;
+    line-height: 16px;
+    white-space: nowrap;
+  }
+  
+  .frame .text-wrapper-96 {
+    position: absolute;
+    top: 2029px;
+    left: 895px;
+    font-family: "BIZ UDPGothic-Bold", Helvetica;
+    font-weight: 700;
+    color: #000000;
+    font-size: 16px;
+    letter-spacing: 1.60px;
+    line-height: 16px;
+    white-space: nowrap;
+  }
+  
+  .frame .text-wrapper-97 {
+    position: absolute;
+    top: 1985px;
+    left: 302px;
+    font-family: "Noto Serif JP-Bold", Helvetica;
+    font-weight: 700;
+    color: #000000;
+    font-size: 28px;
+    letter-spacing: 0.70px;
+    line-height: 28px;
+    white-space: nowrap;
+  }
+  
+  .frame .text-wrapper-98 {
+    position: absolute;
+    top: 1983px;
+    left: 640px;
+    font-family: "Noto Serif JP-Bold", Helvetica;
+    font-weight: 700;
+    color: #000000;
+    font-size: 28px;
+    letter-spacing: 2.10px;
+    line-height: 28px;
+    white-space: nowrap;
+  }
+  
+  .frame .text-wrapper-99 {
+    position: absolute;
+    top: 1983px;
+    left: 953px;
+    font-family: "Noto Serif JP-Bold", Helvetica;
+    font-weight: 700;
+    color: #000000;
+    font-size: 28px;
+    letter-spacing: 0.70px;
+    line-height: 28px;
+    white-space: nowrap;
+  }
+  
+  .frame .text-wrapper-100 {
+    position: absolute;
+    top: 1573px;
+    left: 502px;
+    font-family: "Noto Serif JP-Bold", Helvetica;
+    font-weight: 700;
+    color: #ffffff;
+    font-size: 40px;
+    letter-spacing: 1.00px;
+    line-height: 40px;
+    white-space: nowrap;
+  }
+  
+  .frame .element-85 {
+    position: absolute;
+    top: 1574px;
+    left: 986px;
+    width: 194px;
+    height: 45px;
+  }
+  
+  .frame .element-86 {
+    position: absolute;
+    top: 1582px;
+    left: 1138px;
+    width: 25px;
+    height: 25px;
+  }
+  
+  .frame .down-arrow-3 {
+    top: 1589px;
+    left: 1148px;
+    position: absolute;
+    width: 6px;
+    height: 10px;
+  }
+  
+  .frame .text-wrapper-101 {
+    position: absolute;
+    top: 1588px;
+    left: 1015px;
+    font-family: "BIZ UDPGothic-Bold", Helvetica;
+    font-weight: 700;
+    color: #b40d00;
+    font-size: 15px;
+    letter-spacing: 1.50px;
+    line-height: 15px;
+    white-space: nowrap;
+  }
+  
+  .frame .image-7 {
+    top: 963px;
+    position: absolute;
+    left: 1007px;
+    width: 279px;
+    height: 279px;
+  }
+  
+  .frame .element-87 {
+    position: absolute;
+    top: 966px;
+    left: 1005px;
+    width: 94px;
+    height: 94px;
+  }
+  
+  .frame .element-88 {
+    position: absolute;
+    top: 989px;
+    left: 1033px;
+    font-family: "Noto Serif JP-Bold", Helvetica;
+    font-weight: 700;
+    color: #ffffff;
+    font-size: 35px;
+    line-height: 35px;
+    white-space: nowrap;
+  }
+  
+  .frame .text-wrapper-102 {
+    letter-spacing: 1.23px;
+  }
+  
+  .frame .element-89 {
+    position: absolute;
+    top: 1328px;
+    left: 1135px;
+    font-family: "BIZ UDPGothic-Regular", Helvetica;
+    font-weight: 400;
+    color: #000000;
+    font-size: 14px;
+    line-height: 14px;
+  }
+  
+  .frame .text-wrapper-103 {
+    top: 1297px;
+    left: 1005px;
+    position: absolute;
+    font-family: "Noto Serif JP-Black", Helvetica;
+    font-weight: 900;
+    color: #000000;
+    font-size: 20px;
+    letter-spacing: 1.60px;
+    line-height: 20px;
+    white-space: nowrap;
+  }
+  
+  .frame .text-wrapper-104 {
+    position: absolute;
+    top: 1330px;
+    left: 1004px;
+    font-family: "Inter-Regular", Helvetica;
+    font-weight: 400;
+    color: #e2ad42;
+    font-size: 18px;
+    letter-spacing: 1.44px;
+    line-height: 18px;
+    white-space: nowrap;
+  }
+  
+  .frame .text-wrapper-105 {
+    position: absolute;
+    top: 1330px;
+    left: 1022px;
+    font-family: "Inter-Regular", Helvetica;
+    font-weight: 400;
+    color: #e2ad42;
+    font-size: 18px;
+    letter-spacing: 1.44px;
+    line-height: 18px;
+    white-space: nowrap;
+  }
+  
+  .frame .element-90 {
+    position: absolute;
+    top: 1330px;
+    left: 1040px;
+    font-family: "Inter-Regular", Helvetica;
+    font-weight: 400;
+    color: #e2ad42;
+    font-size: 18px;
+    letter-spacing: 1.44px;
+    line-height: 18px;
+    white-space: nowrap;
+  }
+  
+  .frame .element-91 {
+    position: absolute;
+    top: 1330px;
+    left: 1058px;
+    font-family: "Inter-Regular", Helvetica;
+    font-weight: 400;
+    color: #e2ad42;
+    font-size: 18px;
+    letter-spacing: 1.44px;
+    line-height: 18px;
+    white-space: nowrap;
+  }
+  
+  .frame .element-92 {
+    position: absolute;
+    top: 1330px;
+    left: 1076px;
+    font-family: "Inter-Regular", Helvetica;
+    font-weight: 400;
+    color: #e2ad42;
+    font-size: 18px;
+    letter-spacing: 1.44px;
+    line-height: 18px;
+    white-space: nowrap;
+  }
+  
+  .frame .button-10 {
+    top: 1375px;
+    left: 1032px;
+    width: 210px;
+    position: absolute;
+    height: 40px;
+  }
+  
+  .frame .text-wrapper-106 {
+    position: absolute;
+    top: 1388px;
+    left: 1096px;
+    font-family: "BIZ UDPGothic-Bold", Helvetica;
+    font-weight: 700;
+    color: #ffffff;
+    font-size: 16px;
+    letter-spacing: 1.28px;
+    line-height: 16px;
+    white-space: nowrap;
+  }
+  
+  .frame .shopping-cart-9 {
+    position: absolute;
+    top: 1384px;
+    left: 1063px;
+    width: 23px;
+    height: 21px;
+  }
+  
+  .frame .element-93 {
+    position: absolute;
+    top: 1257px;
+    left: 1006px;
+    width: 62px;
+    height: 24px;
+  }
+  
+  .frame .text-wrapper-107 {
+    position: absolute;
+    top: 1263px;
+    left: 1017px;
+    font-family: "BIZ UDPGothic-Regular", Helvetica;
+    font-weight: 400;
+    color: #fff9f9;
+    font-size: 12px;
+    letter-spacing: 1.20px;
+    line-height: 12px;
+    white-space: nowrap;
+  }
+  
+  .frame .element-94 {
+    position: absolute;
+    top: 1256px;
+    left: 1074px;
+    width: 71px;
+    height: 25px;
+  }
+  
+  .frame .text-wrapper-108 {
+    position: absolute;
+    top: 1264px;
+    left: 1085px;
+    font-family: "BIZ UDPGothic-Bold", Helvetica;
+    font-weight: 700;
+    color: #080a47;
+    font-size: 12px;
+    letter-spacing: 1.20px;
+    line-height: 12px;
+    white-space: nowrap;
+  }
+  
+  .frame .image-8 {
+    top: 963px;
+    position: absolute;
+    left: 698px;
+    width: 279px;
+    height: 279px;
+  }
+  
+  .frame .element-95 {
+    position: absolute;
+    top: 965px;
+    left: 697px;
+    width: 94px;
+    height: 94px;
+  }
+  
+  .frame .element-96 {
+    position: absolute;
+    top: 988px;
+    left: 725px;
+    font-family: "Noto Serif JP-Bold", Helvetica;
+    font-weight: 700;
+    color: #ffffff;
+    font-size: 35px;
+    line-height: 35px;
+    white-space: nowrap;
+  }
+  
+  .frame .element-97 {
+    position: absolute;
+    top: 1328px;
+    left: 827px;
+    font-family: "BIZ UDPGothic-Regular", Helvetica;
+    font-weight: 400;
+    color: #000000;
+    font-size: 14px;
+    line-height: 14px;
+  }
+  
+  .frame .text-wrapper-109 {
+    top: 1297px;
+    left: 697px;
+    position: absolute;
+    font-family: "Noto Serif JP-Black", Helvetica;
+    font-weight: 900;
+    color: #000000;
+    font-size: 20px;
+    letter-spacing: 1.60px;
+    line-height: 20px;
+    white-space: nowrap;
+  }
+  
+  .frame .text-wrapper-110 {
+    position: absolute;
+    top: 1330px;
+    left: 696px;
+    font-family: "Inter-Regular", Helvetica;
+    font-weight: 400;
+    color: #e2ad42;
+    font-size: 18px;
+    letter-spacing: 1.44px;
+    line-height: 18px;
+    white-space: nowrap;
+  }
+  
+  .frame .text-wrapper-111 {
+    position: absolute;
+    top: 1330px;
+    left: 714px;
+    font-family: "Inter-Regular", Helvetica;
+    font-weight: 400;
+    color: #e2ad42;
+    font-size: 18px;
+    letter-spacing: 1.44px;
+    line-height: 18px;
+    white-space: nowrap;
+  }
+  
+  .frame .element-98 {
+    position: absolute;
+    top: 1330px;
+    left: 732px;
+    font-family: "Inter-Regular", Helvetica;
+    font-weight: 400;
+    color: #e2ad42;
+    font-size: 18px;
+    letter-spacing: 1.44px;
+    line-height: 18px;
+    white-space: nowrap;
+  }
+  
+  .frame .element-99 {
+    position: absolute;
+    top: 1330px;
+    left: 750px;
+    font-family: "Inter-Regular", Helvetica;
+    font-weight: 400;
+    color: #e2ad42;
+    font-size: 18px;
+    letter-spacing: 1.44px;
+    line-height: 18px;
+    white-space: nowrap;
+  }
+  
+  .frame .element-100 {
+    position: absolute;
+    top: 1330px;
+    left: 768px;
+    font-family: "Inter-Regular", Helvetica;
+    font-weight: 400;
+    color: #e2ad42;
+    font-size: 18px;
+    letter-spacing: 1.44px;
+    line-height: 18px;
+    white-space: nowrap;
+  }
+  
+  .frame .button-11 {
+    top: 1375px;
+    left: 724px;
+    width: 210px;
+    position: absolute;
+    height: 40px;
+  }
+  
+  .frame .text-wrapper-112 {
+    position: absolute;
+    top: 1388px;
+    left: 788px;
+    font-family: "BIZ UDPGothic-Bold", Helvetica;
+    font-weight: 700;
+    color: #ffffff;
+    font-size: 16px;
+    letter-spacing: 1.28px;
+    line-height: 16px;
+    white-space: nowrap;
+  }
+  
+  .frame .shopping-cart-10 {
+    position: absolute;
+    top: 1384px;
+    left: 755px;
+    width: 23px;
+    height: 21px;
+  }
+  
+  .frame .element-101 {
+    position: absolute;
+    top: 1257px;
+    left: 698px;
+    width: 62px;
+    height: 24px;
+  }
+  
+  .frame .text-wrapper-113 {
+    position: absolute;
+    top: 1263px;
+    left: 709px;
+    font-family: "BIZ UDPGothic-Regular", Helvetica;
+    font-weight: 400;
+    color: #fff9f9;
+    font-size: 12px;
+    letter-spacing: 1.20px;
+    line-height: 12px;
+    white-space: nowrap;
+  }
+  
+  .frame .element-102 {
+    position: absolute;
+    top: 1256px;
+    left: 766px;
+    width: 71px;
+    height: 25px;
+  }
+  
+  .frame .text-wrapper-114 {
+    position: absolute;
+    top: 1264px;
+    left: 777px;
+    font-family: "BIZ UDPGothic-Bold", Helvetica;
+    font-weight: 700;
+    color: #080a47;
+    font-size: 12px;
+    letter-spacing: 1.20px;
+    line-height: 12px;
+    white-space: nowrap;
+  }
+  
+  .frame .element-103 {
+    position: absolute;
+    top: 965px;
+    left: 387px;
+    width: 94px;
+    height: 94px;
+  }
+  
+  .frame .element-104 {
+    position: absolute;
+    top: 988px;
+    left: 415px;
+    font-family: "Noto Serif JP-Bold", Helvetica;
+    font-weight: 700;
+    color: #ffffff;
+    font-size: 35px;
+    line-height: 35px;
+    white-space: nowrap;
+  }
+  
+  .frame .element-105 {
+    position: absolute;
+    top: 1328px;
+    left: 518px;
+    font-family: "BIZ UDPGothic-Regular", Helvetica;
+    font-weight: 400;
+    color: #000000;
+    font-size: 14px;
+    line-height: 14px;
+  }
+  
+  .frame .text-wrapper-115 {
+    top: 1297px;
+    left: 388px;
+    position: absolute;
+    font-family: "Noto Serif JP-Black", Helvetica;
+    font-weight: 900;
+    color: #000000;
+    font-size: 20px;
+    letter-spacing: 1.60px;
+    line-height: 20px;
+    white-space: nowrap;
+  }
+  
+  .frame .text-wrapper-116 {
+    position: absolute;
+    top: 1330px;
+    left: 387px;
+    font-family: "Inter-Regular", Helvetica;
+    font-weight: 400;
+    color: #e2ad42;
+    font-size: 18px;
+    letter-spacing: 1.44px;
+    line-height: 18px;
+    white-space: nowrap;
+  }
+  
+  .frame .text-wrapper-117 {
+    position: absolute;
+    top: 1330px;
+    left: 405px;
+    font-family: "Inter-Regular", Helvetica;
+    font-weight: 400;
+    color: #e2ad42;
+    font-size: 18px;
+    letter-spacing: 1.44px;
+    line-height: 18px;
+    white-space: nowrap;
+  }
+  
+  .frame .element-106 {
+    position: absolute;
+    top: 1330px;
+    left: 423px;
+    font-family: "Inter-Regular", Helvetica;
+    font-weight: 400;
+    color: #e2ad42;
+    font-size: 18px;
+    letter-spacing: 1.44px;
+    line-height: 18px;
+    white-space: nowrap;
+  }
+  
+  .frame .element-107 {
+    position: absolute;
+    top: 1330px;
+    left: 441px;
+    font-family: "Inter-Regular", Helvetica;
+    font-weight: 400;
+    color: #e2ad42;
+    font-size: 18px;
+    letter-spacing: 1.44px;
+    line-height: 18px;
+    white-space: nowrap;
+  }
+  
+  .frame .element-108 {
+    position: absolute;
+    top: 1330px;
+    left: 459px;
+    font-family: "Inter-Regular", Helvetica;
+    font-weight: 400;
+    color: #e2ad42;
+    font-size: 18px;
+    letter-spacing: 1.44px;
+    line-height: 18px;
+    white-space: nowrap;
+  }
+  
+  .frame .button-12 {
+    top: 1375px;
+    left: 415px;
+    width: 210px;
+    position: absolute;
+    height: 40px;
+  }
+  
+  .frame .text-wrapper-118 {
+    position: absolute;
+    top: 1388px;
+    left: 479px;
+    font-family: "BIZ UDPGothic-Bold", Helvetica;
+    font-weight: 700;
+    color: #ffffff;
+    font-size: 16px;
+    letter-spacing: 1.28px;
+    line-height: 16px;
+    white-space: nowrap;
+  }
+  
+  .frame .shopping-cart-11 {
+    position: absolute;
+    top: 1384px;
+    left: 446px;
+    width: 23px;
+    height: 21px;
+  }
+  
+  .frame .element-109 {
+    position: absolute;
+    top: 1257px;
+    left: 389px;
+    width: 62px;
+    height: 24px;
+  }
+  
+  .frame .text-wrapper-119 {
+    position: absolute;
+    top: 1263px;
+    left: 400px;
+    font-family: "BIZ UDPGothic-Regular", Helvetica;
+    font-weight: 400;
+    color: #fff9f9;
+    font-size: 12px;
+    letter-spacing: 1.20px;
+    line-height: 12px;
+    white-space: nowrap;
+  }
+  
+  .frame .element-110 {
+    position: absolute;
+    top: 1256px;
+    left: 457px;
+    width: 71px;
+    height: 25px;
+  }
+  
+  .frame .text-wrapper-120 {
+    position: absolute;
+    top: 1264px;
+    left: 468px;
+    font-family: "BIZ UDPGothic-Bold", Helvetica;
+    font-weight: 700;
+    color: #080a47;
+    font-size: 12px;
+    letter-spacing: 1.20px;
+    line-height: 12px;
+    white-space: nowrap;
+  }
+  
+  .frame .image-9 {
+    margin-top: 963px;
+    width: 279px;
+    height: 279px;
+  }
+  
+  .frame .element-111 {
+    position: absolute;
+    top: 965px;
+    left: 76px;
+    width: 94px;
+    height: 94px;
+  }
+  
+  .frame .element-112 {
+    position: absolute;
+    top: 988px;
+    left: 104px;
+    font-family: "Noto Serif JP-Bold", Helvetica;
+    font-weight: 700;
+    color: #ffffff;
+    font-size: 35px;
+    line-height: 35px;
+    white-space: nowrap;
+  }
+  
+  .frame .element-113 {
+    position: absolute;
+    top: 1328px;
+    left: 209px;
+    font-family: "BIZ UDPGothic-Regular", Helvetica;
+    font-weight: 400;
+    color: #000000;
+    font-size: 14px;
+    line-height: 14px;
+  }
+  
+  .frame .text-wrapper-121 {
+    top: 1297px;
+    left: 79px;
+    position: absolute;
+    font-family: "Noto Serif JP-Black", Helvetica;
+    font-weight: 900;
+    color: #000000;
+    font-size: 20px;
+    letter-spacing: 1.60px;
+    line-height: 20px;
+    white-space: nowrap;
+  }
+  
+  .frame .text-wrapper-122 {
+    position: absolute;
+    top: 1330px;
+    left: 78px;
+    font-family: "Inter-Regular", Helvetica;
+    font-weight: 400;
+    color: #e2ad42;
+    font-size: 18px;
+    letter-spacing: 1.44px;
+    line-height: 18px;
+    white-space: nowrap;
+  }
+  
+  .frame .text-wrapper-123 {
+    position: absolute;
+    top: 1330px;
+    left: 96px;
+    font-family: "Inter-Regular", Helvetica;
+    font-weight: 400;
+    color: #e2ad42;
+    font-size: 18px;
+    letter-spacing: 1.44px;
+    line-height: 18px;
+    white-space: nowrap;
+  }
+  
+  .frame .element-114 {
+    position: absolute;
+    top: 1330px;
+    left: 114px;
+    font-family: "Inter-Regular", Helvetica;
+    font-weight: 400;
+    color: #e2ad42;
+    font-size: 18px;
+    letter-spacing: 1.44px;
+    line-height: 18px;
+    white-space: nowrap;
+  }
+  
+  .frame .element-115 {
+    position: absolute;
+    top: 1330px;
+    left: 132px;
+    font-family: "Inter-Regular", Helvetica;
+    font-weight: 400;
+    color: #e2ad42;
+    font-size: 18px;
+    letter-spacing: 1.44px;
+    line-height: 18px;
+    white-space: nowrap;
+  }
+  
+  .frame .element-116 {
+    position: absolute;
+    top: 1330px;
+    left: 150px;
+    font-family: "Inter-Regular", Helvetica;
+    font-weight: 400;
+    color: #e2ad42;
+    font-size: 18px;
+    letter-spacing: 1.44px;
+    line-height: 18px;
+    white-space: nowrap;
+  }
+  
+  .frame .button-13 {
+    top: 1375px;
+    left: 106px;
+    width: 210px;
+    position: absolute;
+    height: 40px;
+  }
+  
+  .frame .text-wrapper-124 {
+    position: absolute;
+    top: 1388px;
+    left: 170px;
+    font-family: "BIZ UDPGothic-Bold", Helvetica;
+    font-weight: 700;
+    color: #ffffff;
+    font-size: 16px;
+    letter-spacing: 1.28px;
+    line-height: 16px;
+    white-space: nowrap;
+  }
+  
+  .frame .shopping-cart-12 {
+    position: absolute;
+    top: 1384px;
+    left: 137px;
+    width: 23px;
+    height: 21px;
+  }
+  
+  .frame .element-117 {
+    position: absolute;
+    top: 1257px;
+    left: 80px;
+    width: 62px;
+    height: 24px;
+  }
+  
+  .frame .text-wrapper-125 {
+    position: absolute;
+    top: 1263px;
+    left: 91px;
+    font-family: "BIZ UDPGothic-Regular", Helvetica;
+    font-weight: 400;
+    color: #fff9f9;
+    font-size: 12px;
+    letter-spacing: 1.20px;
+    line-height: 12px;
+    white-space: nowrap;
+  }
+  
+  .frame .element-118 {
+    position: absolute;
+    top: 1256px;
+    left: 148px;
+    width: 71px;
+    height: 25px;
+  }
+  
+  .frame .text-wrapper-126 {
+    position: absolute;
+    top: 1264px;
+    left: 159px;
+    font-family: "BIZ UDPGothic-Bold", Helvetica;
+    font-weight: 700;
+    color: #080a47;
+    font-size: 12px;
+    letter-spacing: 1.20px;
+    line-height: 12px;
+    white-space: nowrap;
+  }
+  
+  .frame .text-wrapper-127 {
+    margin-left: 566.0px;
+    width: 241px;
+    height: 17px;
+    margin-top: 840.7px;
+    font-family: "BIZ UDPGothic-Bold", Helvetica;
+    font-weight: 700;
+    color: #000000;
+    font-size: 17px;
+    letter-spacing: 1.70px;
+    line-height: 17px;
+    white-space: nowrap;
+  }
+  
+  .frame .text-wrapper-128 {
+    margin-left: 533.6px;
+    width: 303px;
+    height: 40px;
+    font-family: "Noto Serif JP-Bold", Helvetica;
+    font-weight: 700;
+    color: #b40d00;
+    font-size: 40px;
+    letter-spacing: 4.00px;
+    line-height: 40px;
+    white-space: nowrap;
+  }
+  
+  .frame .waves-2 {
+    top: 787px;
+    position: absolute;
+    left: 625px;
+    width: 115px;
+    height: 27px;
+  }
+  
+  .frame .view-2 {
+    display: flex;
+    flex-direction: column;
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 1px;
+    height: 1px;
+  }
+  
+  .frame .text-wrapper-129 {
+    margin-left: 162.3px;
+    width: 69px;
+    height: 16px;
+    margin-top: 6002.8px;
+    font-family: "BIZ UDPGothic-Bold", Helvetica;
+    font-weight: 700;
+    color: #080a47;
+    font-size: 16px;
+    letter-spacing: 1.60px;
+    line-height: 16px;
+    white-space: nowrap;
+  }
+  
+  .frame .text-wrapper-130 {
+    margin-left: 163.2px;
+    width: 29px;
+    height: 14px;
+    margin-top: 20.8px;
+    font-family: "BIZ UDPGothic-Regular", Helvetica;
+    font-weight: 400;
+    color: #080a47;
+    font-size: 14px;
+    letter-spacing: 1.40px;
+    line-height: 14px;
+    white-space: nowrap;
+  }
+  
+  .frame .text-wrapper-131 {
+    margin-left: 163.2px;
+    width: 45px;
+    height: 14px;
+    margin-top: 15px;
+    font-family: "BIZ UDPGothic-Regular", Helvetica;
+    font-weight: 400;
+    color: #080a47;
+    font-size: 14px;
+    letter-spacing: 1.40px;
+    line-height: 14px;
+    white-space: nowrap;
+  }
+  
+  .frame .text-wrapper-132 {
+    margin-left: 163.8px;
+    width: 76px;
+    height: 14px;
+    margin-top: 15px;
+    font-family: "BIZ UDPGothic-Regular", Helvetica;
+    font-weight: 400;
+    color: #080a47;
+    font-size: 14px;
+    letter-spacing: 1.40px;
+    line-height: 14px;
+    white-space: nowrap;
+  }
+  
+  .frame .text-wrapper-133 {
+    margin-left: 318.9px;
+    width: 92px;
+    height: 15px;
+    margin-top: 6003.6px;
+    font-family: "BIZ UDPGothic-Bold", Helvetica;
+    font-weight: 700;
+    color: #080a47;
+    font-size: 15px;
+    letter-spacing: 1.50px;
+    line-height: 15px;
+    white-space: nowrap;
+  }
+  
+  .frame .text-wrapper-134 {
+    margin-left: 318.9px;
+    width: 61px;
+    height: 14px;
+    margin-top: 20.9px;
+    font-family: "BIZ UDPGothic-Regular", Helvetica;
+    font-weight: 400;
+    color: #080a47;
+    font-size: 14px;
+    letter-spacing: 1.40px;
+    line-height: 14px;
+    white-space: nowrap;
+  }
+  
+  .frame .text-wrapper-135 {
+    margin-left: 317.3px;
+    width: 91px;
+    height: 14px;
+    margin-top: 15px;
+    font-family: "BIZ UDPGothic-Regular", Helvetica;
+    font-weight: 400;
+    color: #080a47;
+    font-size: 14px;
+    letter-spacing: 1.40px;
+    line-height: 14px;
+    white-space: nowrap;
+  }
+  
+  .frame .text-wrapper-136 {
+    margin-left: 318.9px;
+    width: 90px;
+    height: 14px;
+    margin-top: 15px;
+    font-family: "BIZ UDPGothic-Regular", Helvetica;
+    font-weight: 400;
+    color: #080a47;
+    font-size: 14px;
+    letter-spacing: 1.40px;
+    line-height: 14px;
+    white-space: nowrap;
+  }
+  
+  .frame .text-wrapper-137 {
+    margin-left: 318.9px;
+    width: 106px;
+    height: 14px;
+    margin-top: 15px;
+    font-family: "BIZ UDPGothic-Regular", Helvetica;
+    font-weight: 400;
+    color: #080a47;
+    font-size: 14px;
+    letter-spacing: 1.40px;
+    line-height: 14px;
+    white-space: nowrap;
+  }
+  
+  .frame .text-wrapper-138 {
+    margin-left: 497.0px;
+    width: 144px;
+    height: 16px;
+    margin-top: 6003.8px;
+    font-family: "BIZ UDPGothic-Bold", Helvetica;
+    font-weight: 700;
+    color: #080a47;
+    font-size: 16px;
+    letter-spacing: 1.60px;
+    line-height: 16px;
+    white-space: nowrap;
+  }
+  
+  .frame .text-wrapper-139 {
+    margin-left: 497.9px;
+    width: 91px;
+    height: 14px;
+    margin-top: 19.8px;
+    font-family: "BIZ UDPGothic-Regular", Helvetica;
+    font-weight: 400;
+    color: #080a47;
+    font-size: 14px;
+    letter-spacing: 1.40px;
+    line-height: 14px;
+    white-space: nowrap;
+  }
+  
+  .frame .text-wrapper-140 {
+    margin-left: 496.9px;
+    width: 55px;
+    height: 14px;
+    margin-top: 15px;
+    font-family: "BIZ UDPGothic-Regular", Helvetica;
+    font-weight: 400;
+    color: #080a47;
+    font-size: 14px;
+    letter-spacing: 1.40px;
+    line-height: 14px;
+    white-space: nowrap;
+  }
+  
+  .frame .text-wrapper-141 {
+    margin-left: 497.9px;
+    width: 61px;
+    height: 14px;
+    margin-top: 15px;
+    font-family: "BIZ UDPGothic-Regular", Helvetica;
+    font-weight: 400;
+    color: #080a47;
+    font-size: 14px;
+    letter-spacing: 1.40px;
+    line-height: 14px;
+    white-space: nowrap;
+  }
+  
+  .frame .text-wrapper-142 {
+    position: absolute;
+    top: 6005px;
+    left: 727px;
+    font-family: "BIZ UDPGothic-Bold", Helvetica;
+    font-weight: 700;
+    color: #080a47;
+    font-size: 15px;
+    letter-spacing: 1.50px;
+    line-height: 15px;
+    white-space: nowrap;
+  }
+  
+  .frame .text-wrapper-143 {
+    position: absolute;
+    top: 6004px;
+    left: 1093px;
+    font-family: "BIZ UDPGothic-Bold", Helvetica;
+    font-weight: 700;
+    color: #080a47;
+    font-size: 15px;
+    letter-spacing: 1.50px;
+    line-height: 15px;
+    white-space: nowrap;
+  }
+  
+  .frame .text-wrapper-144 {
+    position: absolute;
+    top: 6004px;
+    left: 944px;
+    font-family: "BIZ UDPGothic-Bold", Helvetica;
+    font-weight: 700;
+    color: #080a47;
+    font-size: 15px;
+    letter-spacing: 1.50px;
+    line-height: 15px;
+    white-space: nowrap;
+  }
+  
+  .frame .text-wrapper-145 {
+    position: absolute;
+    top: 5930px;
+    left: 160px;
+    font-family: "BIZ UDPGothic-Bold", Helvetica;
+    font-weight: 700;
+    color: #080a47;
+    font-size: 35px;
+    letter-spacing: 0.88px;
+    line-height: 35px;
+    white-space: nowrap;
+  }
+  
+  .frame .scallops {
+    position: absolute;
+    top: 6190px;
+    left: 87px;
+    width: 177px;
+    height: 102px;
+  }
+  
+  .frame .fish {
+    position: absolute;
+    top: 6197px;
+    left: 1076px;
+    width: 285px;
+    height: 104px;
+  }
+  
+  .frame .crab-2 {
+    position: absolute;
+    top: 5950px;
+    left: 0;
+    width: 216px;
+    height: 401px;
+  }
+  
+  .frame .crab-3 {
+    position: absolute;
+    top: 6056px;
+    left: 1189px;
+    width: 177px;
+    height: 258px;
+  }
+  
+  .frame .element-119 {
+    top: 6323px;
+    height: 28px;
+    position: absolute;
+    left: 0;
+    width: 1366px;
+  }
+  
+  .frame .text-wrapper-146 {
+    position: absolute;
+    top: 6331px;
+    left: 550px;
+    font-family: "BIZ UDPGothic-Regular", Helvetica;
+    font-weight: 400;
+    color: #080a47;
+    font-size: 11px;
+    letter-spacing: 0;
+    line-height: 11px;
+    white-space: nowrap;
+  }
+  
+  .frame .element-120 {
+    top: 6285px;
+    height: 38px;
+    position: absolute;
+    left: 0;
+    width: 1366px;
+  }
+  
+  .frame .text-wrapper-147 {
+    position: absolute;
+    top: 6298px;
+    left: 522px;
+    font-family: "BIZ UDPGothic-Regular", Helvetica;
+    font-weight: 400;
+    color: #ffffff;
+    font-size: 12px;
+    letter-spacing: 0;
+    line-height: 12px;
+    white-space: nowrap;
+  }
+  
+  .frame .creditcard {
+    position: absolute;
+    top: 6232px;
+    left: 522px;
+    width: 294px;
+    height: 41px;
+  }
+  
+  .frame .element-121 {
+    position: absolute;
+    top: 5678px;
+    left: 0;
+    width: 1366px;
+    height: 195px;
+  }
+  
+  .frame .element-122 {
+    position: absolute;
+    top: 5685px;
+    left: 1px;
+    width: 874px;
+    height: 535px;
+  }
+  
+  .frame .element-123 {
+    position: absolute;
+    top: 5679px;
+    left: 875px;
+    width: 491px;
+    height: 535px;
+  }
+  
+  .frame .pentagon {
+    position: absolute;
+    top: 5644px;
+    left: 173px;
+    width: 71px;
+    height: 71px;
+  }
+  
+  .frame .shop {
+    position: absolute;
+    top: 5668px;
+    left: 190px;
+    width: 35px;
+    height: 31px;
+  }
+  
+  .frame .text-wrapper-148 {
+    position: absolute;
+    top: 5779px;
+    left: 132px;
+    font-family: "BIZ UDPGothic-Bold", Helvetica;
+    font-weight: 700;
+    color: #ffffff;
+    font-size: 14px;
+    letter-spacing: 0.70px;
+    line-height: 14px;
+    white-space: nowrap;
+  }
+  
+  .frame .text-wrapper-149 {
+    position: absolute;
+    top: 5747px;
+    left: 150px;
+    font-family: "BIZ UDPGothic-Bold", Helvetica;
+    font-weight: 700;
+    color: #ffffff;
+    font-size: 17px;
+    letter-spacing: 0.85px;
+    line-height: 17px;
+    white-space: nowrap;
+  }
+  
+  .frame .pentagon-2 {
+    left: 489px;
+    position: absolute;
+    top: 5644px;
+    width: 71px;
+    height: 71px;
+  }
+  
+  .frame .user {
+    position: absolute;
+    top: 5668px;
+    left: 512px;
+    width: 24px;
+    height: 29px;
+  }
+  
+  .frame .text-wrapper-150 {
+    position: absolute;
+    top: 5779px;
+    left: 448px;
+    font-family: "BIZ UDPGothic-Bold", Helvetica;
+    font-weight: 700;
+    color: #ffffff;
+    font-size: 14px;
+    letter-spacing: 0.70px;
+    line-height: 14px;
+    white-space: nowrap;
+  }
+  
+  .frame .text-wrapper-151 {
+    position: absolute;
+    top: 5747px;
+    left: 489px;
+    font-family: "BIZ UDPGothic-Bold", Helvetica;
+    font-weight: 700;
+    color: #ffffff;
+    font-size: 17px;
+    letter-spacing: 0.85px;
+    line-height: 17px;
+    white-space: nowrap;
+  }
+  
+  .frame .pentagon-3 {
+    left: 806px;
+    position: absolute;
+    top: 5644px;
+    width: 71px;
+    height: 71px;
+  }
+  
+  .frame .business-and-trade {
+    position: absolute;
+    top: 5666px;
+    left: 827px;
+    width: 31px;
+    height: 31px;
+  }
+  
+  .frame .text-wrapper-152 {
+    position: absolute;
+    top: 5779px;
+    left: 765px;
+    font-family: "BIZ UDPGothic-Bold", Helvetica;
+    font-weight: 700;
+    color: #ffffff;
+    font-size: 14px;
+    letter-spacing: 0.70px;
+    line-height: 14px;
+    white-space: nowrap;
+  }
+  
+  .frame .link {
+    position: absolute;
+    top: 5749px;
+    left: 881px;
+    width: 11px;
+    height: 11px;
+  }
+  
+  .frame .text-wrapper-153 {
+    position: absolute;
+    top: 5747px;
+    left: 805px;
+    font-family: "BIZ UDPGothic-Bold", Helvetica;
+    font-weight: 700;
+    color: #ffffff;
+    font-size: 17px;
+    letter-spacing: 0.85px;
+    line-height: 17px;
+    white-space: nowrap;
+  }
+  
+  .frame .pentagon-4 {
+    left: 1120px;
+    position: absolute;
+    top: 5644px;
+    width: 71px;
+    height: 71px;
+  }
+  
+  .frame .text-wrapper-154 {
+    position: absolute;
+    top: 5779px;
+    left: 1075px;
+    font-family: "BIZ UDPGothic-Bold", Helvetica;
+    font-weight: 700;
+    color: #ffffff;
+    font-size: 14px;
+    letter-spacing: 0.70px;
+    line-height: 14px;
+    white-space: nowrap;
+  }
+  
+  .frame .text-wrapper-155 {
+    position: absolute;
+    top: 5747px;
+    left: 1105px;
+    font-family: "BIZ UDPGothic-Bold", Helvetica;
+    font-weight: 700;
+    color: #ffffff;
+    font-size: 17px;
+    letter-spacing: 0.85px;
+    line-height: 17px;
+    white-space: nowrap;
+  }
+  
+  .frame .envelope {
+    position: absolute;
+    top: 5672px;
+    left: 1140px;
+    width: 31px;
+    height: 23px;
+  }
+  
+  .frame .header {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 1px;
+    height: 1px;
+    background-color: transparent;
+  }
+  
+  .frame .white-background {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 1366px;
+    height: 68px;
+  }
+  
+  .frame .navy-background {
+    position: absolute;
+    top: 0;
+    left: 1208px;
+    width: 158px;
+    height: 66px;
+  }
+  
+  .frame .header-white {
+    top: 67px;
+    height: 44px;
+    position: absolute;
+    left: 0;
+    width: 1366px;
+  }
+  
+  .frame .header-white-2 {
+    top: 110px;
+    height: 36px;
+    position: absolute;
+    left: 0;
+    width: 1366px;
+  }
+  
+  .frame .text-wrapper-156 {
+    position: absolute;
+    top: 18px;
+    left: 77px;
+    font-family: "BIZ UDPGothic-Bold", Helvetica;
+    font-weight: 700;
+    color: #080a47;
+    font-size: 35px;
+    letter-spacing: 0.88px;
+    line-height: 35px;
+    white-space: nowrap;
+  }
+  
+  .frame .text-wrapper-157 {
+    margin-top: 80.0px;
+    width: 96px;
+    height: 17px;
+    margin-left: 324.0px;
+    font-family: "BIZ UDPGothic-Bold", Helvetica;
+    font-weight: 700;
+    color: #ffffff;
+    font-size: 17px;
+    letter-spacing: 0.43px;
+    line-height: 17px;
+    white-space: nowrap;
+  }
+  
+  .frame .line {
+    margin-top: 79.0px;
+    width: 1px;
+    height: 18px;
+    margin-left: 27.0px;
+  }
+  
+  .frame .text-wrapper-158 {
+    margin-top: 80.0px;
+    width: 70px;
+    height: 17px;
+    margin-left: 28.0px;
+    font-family: "BIZ UDPGothic-Bold", Helvetica;
+    font-weight: 700;
+    color: #ffffff;
+    font-size: 17px;
+    letter-spacing: 0.43px;
+    line-height: 17px;
+    white-space: nowrap;
+  }
+  
+  .frame .line-2 {
+    margin-top: 80.0px;
+    width: 1px;
+    height: 18px;
+    margin-left: 27.0px;
+  }
+  
+  .frame .text-wrapper-159 {
+    margin-top: 80.0px;
+    width: 35px;
+    height: 17px;
+    margin-left: 28.5px;
+    font-family: "BIZ UDPGothic-Bold", Helvetica;
+    font-weight: 700;
+    color: #ffffff;
+    font-size: 17px;
+    letter-spacing: 0.43px;
+    line-height: 17px;
+    white-space: nowrap;
+  }
+  
+  .frame .line-3 {
+    margin-top: 80.0px;
+    width: 1px;
+    height: 18px;
+    margin-left: 25.5px;
+  }
+  
+  .frame .text-wrapper-160 {
+    margin-top: 81.0px;
+    width: 52px;
+    height: 17px;
+    margin-left: 27.7px;
+    font-family: "BIZ UDPGothic-Bold", Helvetica;
+    font-weight: 700;
+    color: #ffffff;
+    font-size: 17px;
+    letter-spacing: 0.43px;
+    line-height: 17px;
+    white-space: nowrap;
+  }
+  
+  .frame .line-4 {
+    margin-top: 80.0px;
+    width: 1px;
+    height: 18px;
+    margin-left: 27.3px;
+  }
+  
+  .frame .text-wrapper-161 {
+    margin-top: 81.0px;
+    width: 87px;
+    height: 17px;
+    margin-left: 28.3px;
+    font-family: "BIZ UDPGothic-Bold", Helvetica;
+    font-weight: 700;
+    color: #ffffff;
+    font-size: 17px;
+    letter-spacing: 0.43px;
+    line-height: 17px;
+    white-space: nowrap;
+  }
+  
+  .frame .line-5 {
+    margin-top: 80.0px;
+    width: 1px;
+    height: 18px;
+    margin-left: 26.7px;
+  }
+  
+  .frame .text-wrapper-162 {
+    margin-top: 81.0px;
+    width: 98px;
+    height: 17px;
+    margin-left: 27.9px;
+    font-family: "BIZ UDPGothic-Bold", Helvetica;
+    font-weight: 700;
+    color: #ffffff;
+    font-size: 17px;
+    letter-spacing: 0.43px;
+    line-height: 17px;
+    white-space: nowrap;
+  }
+  
+  .frame .text-wrapper-163 {
+    position: absolute;
+    top: 122px;
+    left: 324px;
+    font-family: "BIZ UDPGothic-Bold", Helvetica;
+    font-weight: 700;
+    color: #000000;
+    font-size: 14px;
+    letter-spacing: 0.35px;
+    line-height: 14px;
+    white-space: nowrap;
+  }
+  
+  .frame .view-3 {
+    display: flex;
+    flex-direction: column;
+    gap: 7.4px;
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 1px;
+    height: 1px;
+  }
+  
+  .frame .key {
+    margin-left: 1079px;
+    width: 25px;
+    height: 25px;
+    margin-top: 13px;
+  }
+  
+  .frame .text-wrapper-164 {
+    margin-left: 1067.1px;
+    width: 45px;
+    height: 12px;
+    font-family: "BIZ UDPGothic-Bold", Helvetica;
+    font-weight: 700;
+    color: #080a47;
+    font-size: 12px;
+    letter-spacing: 0.30px;
+    line-height: 12px;
+    white-space: nowrap;
+  }
+  
+  .frame .loupe {
+    margin-left: 1144px;
+    width: 24px;
+    height: 24px;
+    margin-top: 14px;
+  }
+  
+  .frame .text-wrapper-165 {
+    margin-left: 1131.1px;
+    width: 61px;
+    height: 12px;
+    font-family: "BIZ UDPGothic-Bold", Helvetica;
+    font-weight: 700;
+    color: #080a47;
+    font-size: 12px;
+    letter-spacing: 0.30px;
+    line-height: 12px;
+    white-space: nowrap;
+  }
+  
+  .frame .element-124 {
+    height: 1px;
+    position: relative;
+  }
+  
+  .frame .element-125 {
+    position: absolute;
+    top: 23px;
+    left: 1263px;
+    width: 18px;
+    height: 18px;
+  }
+  
+  .frame .text-wrapper-166 {
+    position: absolute;
+    top: 27px;
+    left: 1268px;
+    font-family: "BIZ UDPGothic-Bold", Helvetica;
+    font-weight: 700;
+    color: #ffffff;
+    font-size: 10px;
+    letter-spacing: 0.25px;
+    line-height: 10px;
+    white-space: nowrap;
+  }
+  
+  .frame .shopping-cart-13 {
+    margin-left: 1240px;
+    width: 29px;
+    height: 25px;
+    margin-top: 11px;
+  }
+  
+  .frame .text-wrapper-167 {
+    margin-left: 1227.1px;
+    width: 61px;
+    height: 12px;
+    margin-top: 8.4px;
+    font-family: "BIZ UDPGothic-Bold", Helvetica;
+    font-weight: 700;
+    color: #ffffff;
+    font-size: 12px;
+    letter-spacing: 0.30px;
+    line-height: 12px;
+    white-space: nowrap;
+  }
+  
+  .frame .text-wrapper-168 {
+    position: absolute;
+    top: 45px;
+    left: 1308px;
+    font-family: "BIZ UDPGothic-Bold", Helvetica;
+    font-weight: 700;
+    color: #ffffff;
+    font-size: 12px;
+    letter-spacing: 0.30px;
+    line-height: 12px;
+    white-space: nowrap;
+  }
+  
+  .frame .menu-2 {
+    position: absolute;
+    top: 16px;
+    left: 1314px;
+    width: 26px;
+    height: 18px;
+  }
+  
+  .frame .FV-left {
+    position: absolute;
+    top: 146px;
+    left: 0;
+    width: 147px;
+    height: 580px;
+  }
+  
+  .frame .FV-right {
+    position: absolute;
+    top: 146px;
+    left: 1219px;
+    width: 147px;
+    height: 580px;
+  }
+  
+  .frame .element-126 {
+    position: absolute;
+    top: 146px;
+    left: 166px;
+    width: 1032px;
+    height: 580px;
+  }
+  
+  .frame .element-127 {
+    position: absolute;
+    top: 146px;
+    left: 167px;
+    width: 1031px;
+    height: 580px;
+  }
+  

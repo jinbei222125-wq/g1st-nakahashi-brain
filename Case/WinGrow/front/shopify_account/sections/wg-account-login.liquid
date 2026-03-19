@@ -1,0 +1,150 @@
+{% comment %}
+  WinGrow ログインページ
+  - ログインフォーム
+  - 新規登録リンク
+  - パスワードを忘れた場合
+{% endcomment %}
+
+<div class="wg-site">
+  <section class="wg-account-auth">
+    <div class="wg-container">
+
+      {%- comment %} パンくずリスト {%- endcomment %}
+      <nav class="wg-breadcrumb" aria-label="パンくずリスト">
+        <ol class="wg-breadcrumb__list">
+          <li class="wg-breadcrumb__item">
+            <a href="{{ routes.root_url }}" class="wg-breadcrumb__link">トップページ</a>
+          </li>
+          <li class="wg-breadcrumb__item wg-breadcrumb__item--current">ログイン</li>
+        </ol>
+      </nav>
+
+      <div class="wg-account-auth__inner">
+
+        {%- comment %} ログインフォーム {%- endcomment %}
+        <div class="wg-account-auth__box">
+          <h1 class="wg-account-auth__title">ログイン</h1>
+          <p class="wg-account-auth__subtitle">アカウントをお持ちの方はこちらからログインしてください。</p>
+
+          {%- form 'customer_login' -%}
+            {%- if form.errors -%}
+              <div class="wg-form-error" role="alert">
+                <ul>
+                  {%- for error in form.errors -%}
+                    <li>{{ error | capitalize }}: {{ form.errors.messages[error] }}</li>
+                  {%- endfor -%}
+                </ul>
+              </div>
+            {%- endif -%}
+
+            <div class="wg-form-group">
+              <label class="wg-form-label" for="CustomerEmail">メールアドレス</label>
+              <input
+                type="email"
+                name="customer[email]"
+                id="CustomerEmail"
+                class="wg-form-input"
+                autocomplete="email"
+                autocorrect="off"
+                autocapitalize="off"
+                placeholder="example@email.com"
+                required>
+            </div>
+
+            <div class="wg-form-group">
+              <label class="wg-form-label" for="CustomerPassword">パスワード</label>
+              <input
+                type="password"
+                name="customer[password]"
+                id="CustomerPassword"
+                class="wg-form-input"
+                autocomplete="current-password"
+                placeholder="パスワードを入力"
+                required>
+            </div>
+
+            <div class="wg-form-group wg-form-group--forgot">
+              <a href="#recover" class="wg-form-link" id="wg-recover-link">
+                パスワードを忘れた方はこちら
+              </a>
+            </div>
+
+            <button type="submit" class="wg-btn-cart wg-btn-auth">
+              ログイン
+            </button>
+          {%- endform -%}
+
+          {%- comment %} パスワードリセット {%- endcomment %}
+          <div id="wg-recover-form" class="wg-account-auth__recover" style="display:none;">
+            <h2 class="wg-account-auth__recover-title">パスワードのリセット</h2>
+            <p>ご登録のメールアドレスにリセット用のリンクをお送りします。</p>
+            {%- form 'recover_customer_password' -%}
+              <div class="wg-form-group">
+                <label class="wg-form-label" for="RecoverEmail">メールアドレス</label>
+                <input
+                  type="email"
+                  name="email"
+                  id="RecoverEmail"
+                  class="wg-form-input"
+                  placeholder="example@email.com"
+                  required>
+              </div>
+              <button type="submit" class="wg-btn-navy wg-btn-auth">
+                リセットメールを送信
+                <span class="wg-btn-arrow">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <line x1="5" y1="12" x2="19" y2="12"/>
+                    <polyline points="12 5 19 12 12 19"/>
+                  </svg>
+                </span>
+              </button>
+            {%- endform -%}
+            <button class="wg-form-link" id="wg-cancel-recover" type="button">← ログインに戻る</button>
+          </div>
+        </div>
+
+        {%- comment %} 新規登録 {%- endcomment %}
+        <div class="wg-account-auth__register">
+          <h2 class="wg-account-auth__register-title">はじめてのご利用の方</h2>
+          <p class="wg-account-auth__register-text">
+            アカウントを作成すると、注文履歴の確認や次回からのお手続きが簡単になります。
+          </p>
+          <a href="{{ routes.account_register_url }}" class="wg-btn-outline-navy wg-btn-auth">
+            新規アカウントを作成
+            <span class="wg-btn-arrow">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <line x1="5" y1="12" x2="19" y2="12"/>
+                <polyline points="12 5 19 12 12 19"/>
+              </svg>
+            </span>
+          </a>
+        </div>
+
+      </div>
+    </div>
+  </section>
+</div>
+
+<script>
+  document.getElementById('wg-recover-link').addEventListener('click', function(e) {
+    e.preventDefault();
+    document.getElementById('wg-recover-form').style.display = 'block';
+    this.style.display = 'none';
+  });
+  document.getElementById('wg-cancel-recover').addEventListener('click', function() {
+    document.getElementById('wg-recover-form').style.display = 'none';
+    document.getElementById('wg-recover-link').style.display = 'inline';
+  });
+</script>
+
+{% schema %}
+{
+  "name": "WinGrow ログイン",
+  "settings": [],
+  "presets": [
+    {
+      "name": "WinGrow ログイン"
+    }
+  ]
+}
+{% endschema %}

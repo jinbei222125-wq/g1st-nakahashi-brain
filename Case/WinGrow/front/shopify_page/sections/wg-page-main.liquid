@@ -1,0 +1,56 @@
+{% comment %}
+  WinGrow 汎用静的ページ
+  - 特定商取引法・プライバシーポリシー・利用規約・お問い合わせ等に使用
+  - Shopifyのリッチテキストエディタで本文を管理
+{% endcomment %}
+
+<div class="wg-site">
+  <section class="wg-page">
+    <div class="wg-container">
+
+      <nav class="wg-breadcrumb" aria-label="パンくずリスト">
+        <ol class="wg-breadcrumb__list">
+          <li class="wg-breadcrumb__item">
+            <a href="{{ routes.root_url }}" class="wg-breadcrumb__link">トップページ</a>
+          </li>
+          <li class="wg-breadcrumb__item wg-breadcrumb__item--current">{{ page.title }}</li>
+        </ol>
+      </nav>
+
+      <div class="wg-page__inner">
+        <header class="wg-page__header">
+          <h1 class="wg-page__title">{{ page.title }}</h1>
+        </header>
+
+        <div class="wg-page__body rte">
+          {{ page.content }}
+        </div>
+
+        <div class="wg-page__footer">
+          <a href="{{ routes.root_url }}" class="wg-btn-navy">
+            トップページへ戻る
+            <span class="wg-btn-arrow">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <line x1="5" y1="12" x2="19" y2="12"/>
+                <polyline points="12 5 19 12 12 19"/>
+              </svg>
+            </span>
+          </a>
+        </div>
+      </div>
+
+    </div>
+  </section>
+</div>
+
+{% schema %}
+{
+  "name": "WinGrow 静的ページ（汎用）",
+  "settings": [],
+  "presets": [
+    {
+      "name": "WinGrow 静的ページ（汎用）"
+    }
+  ]
+}
+{% endschema %}

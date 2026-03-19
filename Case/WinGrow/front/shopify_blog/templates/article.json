@@ -1,0 +1,9 @@
+{
+  "sections": {
+    "wg-article-main": {
+      "type": "wg-article-main",
+      "settings": {}
+    }
+  },
+  "order": ["wg-article-main"]
+}

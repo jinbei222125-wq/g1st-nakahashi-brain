@@ -1,0 +1,151 @@
+{
+  "sections": {
+    "top-main": {
+      "type": "index-top",
+      "blocks": {
+        "ranking-1": {
+          "type": "ranking_product",
+          "settings": {
+            "label": "冷凍"
+          }
+        },
+        "ranking-2": {
+          "type": "ranking_product",
+          "settings": {
+            "label": "冷凍"
+          }
+        },
+        "ranking-3": {
+          "type": "ranking_product",
+          "settings": {
+            "label": "冷凍"
+          }
+        },
+        "ranking-4": {
+          "type": "ranking_product",
+          "settings": {
+            "label": "冷凍"
+          }
+        },
+        "category-1": {
+          "type": "category_item",
+          "settings": {
+            "title": "かに",
+            "description": "タラバガニ・ズワイガニを北海道からお届け。ビートロ・姿・ポーションなど食べ方に合わせてお選びいただけます。"
+          }
+        },
+        "category-2": {
+          "type": "category_item",
+          "settings": {
+            "title": "魚介類",
+            "description": "ホタテ・紅鮭・縞ホッケ・きんき・いかなど旬の魚介類を産地直送でお届けします。"
+          }
+        },
+        "category-3": {
+          "type": "category_item",
+          "settings": {
+            "title": "海鮮加工品",
+            "description": "数の子松前漬けなど、北海道の郷土料理・加工品を豊富にご用意。ギフトにも最適です。"
+          }
+        },
+        "sale-1": {
+          "type": "sale_product",
+          "settings": {
+            "sale_label": "25% OFF",
+            "label": "冷凍"
+          }
+        },
+        "sale-2": {
+          "type": "sale_product",
+          "settings": {
+            "sale_label": "20% OFF",
+            "label": "冷凍"
+          }
+        },
+        "sale-3": {
+          "type": "sale_product",
+          "settings": {
+            "sale_label": "SALE",
+            "label": "冷凍"
+          }
+        },
+        "sale-4": {
+          "type": "sale_product",
+          "settings": {
+            "sale_label": "SALE",
+            "label": "冷凍"
+          }
+        },
+        "seasonal-1": {
+          "type": "seasonal_product",
+          "settings": {
+            "label": "冷凍"
+          }
+        },
+        "seasonal-2": {
+          "type": "seasonal_product",
+          "settings": {
+            "label": "冷凍"
+          }
+        },
+        "seasonal-3": {
+          "type": "seasonal_product",
+          "settings": {
+            "label": "冷凍"
+          }
+        },
+        "seasonal-4": {
+          "type": "seasonal_product",
+          "settings": {
+            "label": "冷凍"
+          }
+        }
+      },
+      "block_order": [
+        "ranking-1",
+        "ranking-2",
+        "ranking-3",
+        "ranking-4",
+        "category-1",
+        "category-2",
+        "category-3",
+        "sale-1",
+        "sale-2",
+        "sale-3",
+        "sale-4",
+        "seasonal-1",
+        "seasonal-2",
+        "seasonal-3",
+        "seasonal-4"
+      ],
+      "settings": {
+        "hero_badge_text": "厚！むきホタテ",
+        "hero_badge_weight": "玉冷 250g",
+        "hero_origin": "北海道直送",
+        "hero_title": "極上の味を\nご自宅で",
+        "hero_free_amount": "10,000円以上",
+        "hero_free_label": "送料無料",
+        "ranking_sub": "海産専門店厳選食品をご紹介！",
+        "ranking_title": "人気ランキング",
+        "category_title": "カテゴリーから選ぶ",
+        "purpose_sub": "記念日や贈り物にぴったり！",
+        "purpose_title": "目的で選ぶ",
+        "scene_tags": "誕生日プレゼント,内祝い,お中元・お歳暮,記念日・特別な日",
+        "purpose_label_1": "贈り物におすすめ",
+        "purpose_label_2": "新商品",
+        "sale_sub": "買い逃し厳禁のお得品！",
+        "sale_title": "お買い得品",
+        "seasonal_sub": "旬なうちにお買い求め！",
+        "seasonal_title": "季節のおすすめ",
+        "featured_title": "当店イチオシ",
+        "featured_subtitle": "タラバガニ ビートロ 800g",
+        "featured_text": "殻がカットされていて食べやすい、太脚で肉厚なタラバガニ。カニパーティーに最適で贅沢感たっぷり。北海道加工・急速冷凍で鮮度保持、無添加処理。初めての方にも食べやすく、贈答用にもおすすめです。自然解凍後に蒸し焼き、鍋やバター焼き、ステーキ風にも◎",
+        "company_name": "株式会社WinGrow",
+        "company_address": "〒060-0002\n北海道札幌市中央区北2条西2丁目34\nフージャース札幌ビル10F",
+        "company_hours": "毎日 12:00〜21:00",
+        "company_email": "info@kamuy-shop.jp"
+      }
+    }
+  },
+  "order": ["top-main"]
+}

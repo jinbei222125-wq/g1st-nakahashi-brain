@@ -1,0 +1,141 @@
+{% comment %}
+  WinGrow 記事詳細ページ
+  - アイキャッチ画像
+  - 記事本文
+  - 前後の記事ナビ
+{% endcomment %}
+
+<div class="wg-site">
+  <section class="wg-article">
+    <div class="wg-container">
+
+      <nav class="wg-breadcrumb" aria-label="パンくずリスト">
+        <ol class="wg-breadcrumb__list">
+          <li class="wg-breadcrumb__item">
+            <a href="{{ routes.root_url }}" class="wg-breadcrumb__link">トップページ</a>
+          </li>
+          <li class="wg-breadcrumb__item">
+            <a href="{{ blog.url }}" class="wg-breadcrumb__link">{{ blog.title }}</a>
+          </li>
+          <li class="wg-breadcrumb__item wg-breadcrumb__item--current">{{ article.title }}</li>
+        </ol>
+      </nav>
+
+      <article class="wg-article__content">
+
+        {%- comment %} 記事ヘッダー {%- endcomment %}
+        <header class="wg-article__header">
+          <div class="wg-article__meta">
+            <time class="wg-article__date" datetime="{{ article.published_at | date: '%Y-%m-%d' }}">
+              {{ article.published_at | date: '%Y年%m月%d日' }}
+            </time>
+            {%- if article.tags.size > 0 -%}
+              <div class="wg-article__tags">
+                {%- for tag in article.tags -%}
+                  <span class="wg-blog-card__tag">{{ tag }}</span>
+                {%- endfor -%}
+              </div>
+            {%- endif -%}
+          </div>
+          <h1 class="wg-article__title">{{ article.title }}</h1>
+        </header>
+
+        {%- comment %} アイキャッチ画像 {%- endcomment %}
+        {%- if article.image -%}
+          <div class="wg-article__eyecatch">
+            <img
+              src="{{ article.image | image_url: width: 1000 }}"
+              alt="{{ article.image.alt | escape | default: article.title }}"
+              width="1000"
+              height="500"
+              loading="eager">
+          </div>
+        {%- endif -%}
+
+        {%- comment %} 記事本文 {%- endcomment %}
+        <div class="wg-article__body rte">
+          {{ article.content }}
+        </div>
+
+        {%- comment %} SNSシェア {%- endcomment %}
+        <div class="wg-article__share">
+          <span class="wg-article__share-label">この記事をシェア</span>
+          <div class="wg-article__share-btns">
+            <a href="https://twitter.com/share?url={{ shop.url }}{{ article.url }}&text={{ article.title | url_encode }}"
+               class="wg-article__share-btn wg-article__share-btn--x"
+               target="_blank" rel="noopener" aria-label="Xでシェア">
+              <svg viewBox="0 0 24 24" fill="currentColor">
+                <path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-4.714-6.231-5.401 6.231H2.744l7.73-8.835L1.254 2.25H8.08l4.253 5.622zm-1.161 17.52h1.833L7.084 4.126H5.117z"/>
+              </svg>
+            </a>
+            <a href="https://www.facebook.com/sharer/sharer.php?u={{ shop.url }}{{ article.url }}"
+               class="wg-article__share-btn wg-article__share-btn--fb"
+               target="_blank" rel="noopener" aria-label="Facebookでシェア">
+              <svg viewBox="0 0 24 24" fill="currentColor">
+                <path d="M24 12.073c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.99 4.388 10.954 10.125 11.854v-8.385H7.078v-3.47h3.047V9.43c0-3.007 1.792-4.669 4.533-4.669 1.312 0 2.686.235 2.686.235v2.953H15.83c-1.491 0-1.956.925-1.956 1.874v2.25h3.328l-.532 3.47h-2.796v8.385C19.612 23.027 24 18.062 24 12.073z"/>
+              </svg>
+            </a>
+          </div>
+        </div>
+
+        {%- comment %} 前後ナビゲーション {%- endcomment %}
+        <nav class="wg-article__nav" aria-label="前後の記事">
+          <div class="wg-article__nav-inner">
+            {%- if blog.previous_article -%}
+              <a href="{{ blog.previous_article }}" class="wg-article__nav-item wg-article__nav-item--prev">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                  <polyline points="15 18 9 12 15 6"/>
+                </svg>
+                <div>
+                  <span class="wg-article__nav-label">前の記事</span>
+                  <span class="wg-article__nav-title">{{ blog.previous_article.title | truncate: 30 }}</span>
+                </div>
+              </a>
+            {%- else -%}
+              <div></div>
+            {%- endif -%}
+
+            <a href="{{ blog.url }}" class="wg-article__nav-list">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <line x1="8" y1="6" x2="21" y2="6"/>
+                <line x1="8" y1="12" x2="21" y2="12"/>
+                <line x1="8" y1="18" x2="21" y2="18"/>
+                <line x1="3" y1="6" x2="3.01" y2="6"/>
+                <line x1="3" y1="12" x2="3.01" y2="12"/>
+                <line x1="3" y1="18" x2="3.01" y2="18"/>
+              </svg>
+              一覧へ
+            </a>
+
+            {%- if blog.next_article -%}
+              <a href="{{ blog.next_article }}" class="wg-article__nav-item wg-article__nav-item--next">
+                <div>
+                  <span class="wg-article__nav-label">次の記事</span>
+                  <span class="wg-article__nav-title">{{ blog.next_article.title | truncate: 30 }}</span>
+                </div>
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                  <polyline points="9 18 15 12 9 6"/>
+                </svg>
+              </a>
+            {%- else -%}
+              <div></div>
+            {%- endif -%}
+          </div>
+        </nav>
+
+      </article>
+    </div>
+  </section>
+</div>
+
+{% schema %}
+{
+  "name": "WinGrow 記事詳細",
+  "settings": [],
+  "presets": [
+    {
+      "name": "WinGrow 記事詳細"
+    }
+  ]
+}
+{% endschema %}

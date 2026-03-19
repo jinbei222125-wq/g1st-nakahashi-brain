@@ -1,0 +1,253 @@
+{% comment %}
+  WinGrow カートページ
+  - カート内商品一覧（画像・商品名・数量変更・削除）
+  - 注文サマリー（小計・送料・合計）
+  - 買い物を続けるボタン
+  - レジに進むボタン
+{% endcomment %}
+
+<div class="wg-site">
+  <section class="wg-cart">
+    <div class="wg-container">
+
+      {%- comment %} パンくずリスト {%- endcomment %}
+      <nav class="wg-breadcrumb" aria-label="パンくずリスト">
+        <ol class="wg-breadcrumb__list">
+          <li class="wg-breadcrumb__item">
+            <a href="{{ routes.root_url }}" class="wg-breadcrumb__link">トップページ</a>
+          </li>
+          <li class="wg-breadcrumb__item wg-breadcrumb__item--current">買い物かご</li>
+        </ol>
+      </nav>
+
+      <h1 class="wg-cart__title">
+        買い物かご
+        <span class="wg-cart__count">（{{ cart.item_count }}点）</span>
+      </h1>
+
+      {%- if cart.item_count > 0 -%}
+        <form action="{{ routes.cart_url }}" method="post" id="wg-cart-form">
+
+          <div class="wg-cart__inner">
+
+            {%- comment %} カート内商品一覧 {%- endcomment %}
+            <div class="wg-cart__items">
+              <div class="wg-cart__items-header">
+                <span class="wg-cart__col-product">商品</span>
+                <span class="wg-cart__col-price">価格</span>
+                <span class="wg-cart__col-qty">数量</span>
+                <span class="wg-cart__col-total">小計</span>
+                <span class="wg-cart__col-remove"></span>
+              </div>
+
+              {%- for item in cart.items -%}
+                <div class="wg-cart__item" id="CartItem-{{ item.index | plus: 1 }}">
+
+                  {%- comment %} 商品画像 {%- endcomment %}
+                  <div class="wg-cart__item-image">
+                    <a href="{{ item.url }}">
+                      {%- if item.image -%}
+                        <img
+                          src="{{ item.image | image_url: width: 200 }}"
+                          alt="{{ item.image.alt | escape | default: item.title }}"
+                          width="200"
+                          height="200"
+                          loading="lazy">
+                      {%- else -%}
+                        {{ 'product-1' | placeholder_svg_tag: 'wg-placeholder-img' }}
+                      {%- endif -%}
+                    </a>
+                  </div>
+
+                  {%- comment %} 商品情報 {%- endcomment %}
+                  <div class="wg-cart__item-info">
+                    <a href="{{ item.url }}" class="wg-cart__item-name">{{ item.product.title }}</a>
+                    {%- unless item.product.has_only_default_variant -%}
+                      <p class="wg-cart__item-variant">{{ item.variant.title }}</p>
+                    {%- endunless -%}
+                    {%- if item.original_line_price != item.final_line_price -%}
+                      <p class="wg-cart__item-discount">
+                        割引適用済み
+                      </p>
+                    {%- endif -%}
+                  </div>
+
+                  {%- comment %} 単価 {%- endcomment %}
+                  <div class="wg-cart__item-price" data-label="価格">
+                    {{ item.price | money_without_currency }}円
+                  </div>
+
+                  {%- comment %} 数量 {%- endcomment %}
+                  <div class="wg-cart__item-qty" data-label="数量">
+                    <div class="wg-qty-wrap">
+                      <button type="button" class="wg-qty-btn"
+                              onclick="wgCartQtyChange({{ item.index | plus: 1 }}, -1)"
+                              aria-label="数量を減らす">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                          <line x1="5" y1="12" x2="19" y2="12"/>
+                        </svg>
+                      </button>
+                      <input type="number"
+                             name="updates[]"
+                             id="updates_{{ item.key }}"
+                             value="{{ item.quantity }}"
+                             min="0"
+                             max="99"
+                             class="wg-qty-input"
+                             aria-label="{{ item.product.title }} の数量">
+                      <button type="button" class="wg-qty-btn"
+                              onclick="wgCartQtyChange({{ item.index | plus: 1 }}, 1)"
+                              aria-label="数量を増やす">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                          <line x1="12" y1="5" x2="12" y2="19"/>
+                          <line x1="5" y1="12" x2="19" y2="12"/>
+                        </svg>
+                      </button>
+                    </div>
+                  </div>
+
+                  {%- comment %} 小計 {%- endcomment %}
+                  <div class="wg-cart__item-total" data-label="小計">
+                    {{ item.final_line_price | money_without_currency }}円
+                  </div>
+
+                  {%- comment %} 削除ボタン {%- endcomment %}
+                  <div class="wg-cart__item-remove">
+                    <a href="{{ item.url_to_remove }}"
+                       class="wg-cart__remove-btn"
+                       aria-label="{{ item.product.title }} を削除">
+                      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+                        <polyline points="3 6 5 6 21 6"/>
+                        <path d="M19 6l-1 14a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2L5 6"/>
+                        <path d="M10 11v6"/>
+                        <path d="M14 11v6"/>
+                        <path d="M9 6V4a1 1 0 0 1 1-1h4a1 1 0 0 1 1 1v2"/>
+                      </svg>
+                    </a>
+                  </div>
+
+                </div>
+              {%- endfor -%}
+
+              {%- comment %} カート更新ボタン {%- endcomment %}
+              <div class="wg-cart__update">
+                <button type="submit" name="update" class="wg-btn-outline-navy">
+                  カートを更新する
+                </button>
+              </div>
+            </div>
+
+            {%- comment %} 注文サマリー {%- endcomment %}
+            <div class="wg-cart__summary">
+              <h2 class="wg-cart__summary-title">注文サマリー</h2>
+
+              <div class="wg-cart__summary-row">
+                <span>小計</span>
+                <span>{{ cart.total_price | money_without_currency }}円</span>
+              </div>
+
+              <div class="wg-cart__summary-row">
+                <span>送料</span>
+                <span class="wg-cart__shipping-note">次のステップで計算</span>
+              </div>
+
+              {%- if cart.cart_level_discount_applications.size > 0 -%}
+                {%- for discount in cart.cart_level_discount_applications -%}
+                  <div class="wg-cart__summary-row wg-cart__summary-row--discount">
+                    <span>{{ discount.title }}</span>
+                    <span>-{{ discount.total_allocated_amount | money_without_currency }}円</span>
+                  </div>
+                {%- endfor -%}
+              {%- endif -%}
+
+              <div class="wg-cart__summary-row wg-cart__summary-row--total">
+                <span>合計（税込）</span>
+                <span class="wg-cart__total-price">
+                  {{ cart.total_price | money_without_currency }}円
+                </span>
+              </div>
+
+              {%- comment %} クーポン入力 {%- endcomment %}
+              <div class="wg-cart__coupon">
+                <label class="wg-cart__coupon-label" for="wg-coupon">クーポンコード</label>
+                <div class="wg-cart__coupon-wrap">
+                  <input type="text" id="wg-coupon" name="discount" placeholder="コードを入力"
+                         class="wg-cart__coupon-input">
+                  <button type="submit" name="discount" class="wg-cart__coupon-btn">適用</button>
+                </div>
+              </div>
+
+              {%- comment %} チェックアウトボタン {%- endcomment %}
+              <button type="submit" name="checkout" class="wg-btn-cart wg-btn-cart--checkout">
+                レジに進む
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                  <line x1="5" y1="12" x2="19" y2="12"/>
+                  <polyline points="12 5 19 12 12 19"/>
+                </svg>
+              </button>
+
+              <a href="{{ routes.all_products_collection_url }}" class="wg-cart__continue">
+                ← 買い物を続ける
+              </a>
+
+              {%- comment %} 支払い方法アイコン {%- endcomment %}
+              <div class="wg-cart__payment-icons">
+                <p class="wg-cart__payment-label">使えるお支払い方法</p>
+                <div class="wg-footer-payment__icons">
+                  {%- for type in shop.enabled_payment_types -%}
+                    {{ type | payment_type_svg_tag: class: 'wg-payment-icon' }}
+                  {%- endfor -%}
+                </div>
+              </div>
+
+            </div>
+          </div>
+        </form>
+
+      {%- else -%}
+        {%- comment %} カートが空 {%- endcomment %}
+        <div class="wg-cart__empty">
+          <div class="wg-cart__empty-icon">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1">
+              <circle cx="9" cy="21" r="1"/><circle cx="20" cy="21" r="1"/>
+              <path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"/>
+            </svg>
+          </div>
+          <p class="wg-cart__empty-text">買い物かごに商品がありません</p>
+          <a href="{{ routes.all_products_collection_url }}" class="wg-btn-navy">
+            商品を探す
+            <span class="wg-btn-arrow">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <line x1="5" y1="12" x2="19" y2="12"/>
+                <polyline points="12 5 19 12 12 19"/>
+              </svg>
+            </span>
+          </a>
+        </div>
+      {%- endif -%}
+
+    </div>
+  </section>
+</div>
+
+<script>
+  function wgCartQtyChange(index, delta) {
+    var inputs = document.querySelectorAll('input[name="updates[]"]');
+    var input = inputs[index - 1];
+    if (!input) return;
+    var val = parseInt(input.value) + delta;
+    if (val >= 0 && val <= 99) input.value = val;
+  }
+</script>
+
+{% schema %}
+{
+  "name": "WinGrow カートページ",
+  "settings": [],
+  "presets": [
+    {
+      "name": "WinGrow カートページ"
+    }
+  ]
+}
+{% endschema %}

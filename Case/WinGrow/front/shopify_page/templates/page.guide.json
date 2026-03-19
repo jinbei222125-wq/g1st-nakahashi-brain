@@ -1,0 +1,9 @@
+{
+  "sections": {
+    "wg-page-guide": {
+      "type": "wg-page-guide",
+      "settings": {}
+    }
+  },
+  "order": ["wg-page-guide"]
+}
