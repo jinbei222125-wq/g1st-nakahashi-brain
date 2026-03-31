@@ -15,6 +15,16 @@
   </style>
 {%- else -%}
 
+{%- comment %} ブロックタイプ別カウント（フォールバック表示判定用） {%- endcomment -%}
+{%- assign nav_item_count = 0 -%}
+{%- assign link_group_count = 0 -%}
+{%- assign legal_link_count = 0 -%}
+{%- for block in section.blocks -%}
+  {%- if block.type == 'nav_item' -%}{%- assign nav_item_count = nav_item_count | plus: 1 -%}{%- endif -%}
+  {%- if block.type == 'link_group' -%}{%- assign link_group_count = link_group_count | plus: 1 -%}{%- endif -%}
+  {%- if block.type == 'legal_link' -%}{%- assign legal_link_count = legal_link_count | plus: 1 -%}{%- endif -%}
+{%- endfor -%}
+
 {%- comment %}
   WinGrowフッターセクション固有IDを使った確実な非表示制御
   {{ section.id }} → Shopify が割り当てる一意のID（例: sections--12345678--wg-footer）
@@ -46,51 +56,102 @@
     <div class="wg-footer-top__wave"></div>
     <div class="wg-container">
       <div class="wg-footer-nav-grid">
-        {%- for block in section.blocks -%}
-          {%- if block.type == 'nav_item' -%}
-            <a href="{{ block.settings.url | default: '#' }}" class="wg-footer-nav-item" {{ block.shopify_attributes }}>
-              <div class="wg-footer-nav-icon">
-                {%- case block.settings.icon -%}
-                  {%- when 'home' -%}
-                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
-                      <path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z" />
-                      <polyline points="9 22 9 12 15 12 15 22" />
+        {%- if nav_item_count > 0 -%}
+          {%- for block in section.blocks -%}
+            {%- if block.type == 'nav_item' -%}
+              <a href="{{ block.settings.url | default: '#' }}" class="wg-footer-nav-item" {{ block.shopify_attributes }}>
+                <div class="wg-footer-nav-icon">
+                  {%- case block.settings.icon -%}
+                    {%- when 'home' -%}
+                      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+                        <path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z" />
+                        <polyline points="9 22 9 12 15 12 15 22" />
+                      </svg>
+                    {%- when 'user' -%}
+                      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+                        <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2" />
+                        <circle cx="12" cy="7" r="4" />
+                      </svg>
+                    {%- when 'building' -%}
+                      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+                        <rect x="2" y="7" width="20" height="14" rx="2" ry="2" />
+                        <path d="M16 21V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16" />
+                      </svg>
+                    {%- when 'mail' -%}
+                      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+                        <path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z" />
+                        <polyline points="22,6 12,13 2,6" />
+                      </svg>
+                    {%- else -%}
+                      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+                        <circle cx="12" cy="12" r="10" />
+                      </svg>
+                  {%- endcase -%}
+                </div>
+                <h3 class="wg-footer-nav-title">
+                  {{ block.settings.title }}
+                  {%- if block.settings.external -%}
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="12" height="12">
+                      <path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6" />
+                      <polyline points="15 3 21 3 21 9" />
+                      <line x1="10" y1="14" x2="21" y2="3" />
                     </svg>
-                  {%- when 'user' -%}
-                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
-                      <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2" />
-                      <circle cx="12" cy="7" r="4" />
-                    </svg>
-                  {%- when 'building' -%}
-                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
-                      <rect x="2" y="7" width="20" height="14" rx="2" ry="2" />
-                      <path d="M16 21V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16" />
-                    </svg>
-                  {%- when 'mail' -%}
-                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
-                      <path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z" />
-                      <polyline points="22,6 12,13 2,6" />
-                    </svg>
-                  {%- else -%}
-                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
-                      <circle cx="12" cy="12" r="10" />
-                    </svg>
-                {%- endcase -%}
-              </div>
-              <h3 class="wg-footer-nav-title">
-                {{ block.settings.title }}
-                {%- if block.settings.external -%}
-                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="12" height="12">
-                    <path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6" />
-                    <polyline points="15 3 21 3 21 9" />
-                    <line x1="10" y1="14" x2="21" y2="3" />
-                  </svg>
-                {%- endif -%}
-              </h3>
-              <p class="wg-footer-nav-desc">{{ block.settings.description }}</p>
-            </a>
-          {%- endif -%}
-        {%- endfor -%}
+                  {%- endif -%}
+                </h3>
+                <p class="wg-footer-nav-desc">{{ block.settings.description }}</p>
+              </a>
+            {%- endif -%}
+          {%- endfor -%}
+        {%- else -%}
+          {%- comment %} フォールバック：ブロック未設定時の固定ナビ {%- endcomment -%}
+          <a href="/pages/guide" class="wg-footer-nav-item">
+            <div class="wg-footer-nav-icon">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+                <path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z" />
+                <polyline points="9 22 9 12 15 12 15 22" />
+              </svg>
+            </div>
+            <h3 class="wg-footer-nav-title">はじめての方へ</h3>
+            <p class="wg-footer-nav-desc">当オンラインショップの<br>ご利用ガイド</p>
+          </a>
+          <a href="/account/register" class="wg-footer-nav-item">
+            <div class="wg-footer-nav-icon">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+                <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2" />
+                <circle cx="12" cy="7" r="4" />
+              </svg>
+            </div>
+            <h3 class="wg-footer-nav-title">会員登録</h3>
+            <p class="wg-footer-nav-desc">当オンラインショップの<br>会員登録はこちら</p>
+          </a>
+          <a href="/pages/company" class="wg-footer-nav-item">
+            <div class="wg-footer-nav-icon">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+                <rect x="2" y="7" width="20" height="14" rx="2" ry="2" />
+                <path d="M16 21V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16" />
+              </svg>
+            </div>
+            <h3 class="wg-footer-nav-title">
+              運営会社
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="12" height="12">
+                <path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6" />
+                <polyline points="15 3 21 3 21 9" />
+                <line x1="10" y1="14" x2="21" y2="3" />
+              </svg>
+            </h3>
+            <p class="wg-footer-nav-desc">当オンラインショップの<br>運営会社</p>
+          </a>
+          <a href="/pages/contact" class="wg-footer-nav-item">
+            <div class="wg-footer-nav-icon">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+                <path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z" />
+                <polyline points="22,6 12,13 2,6" />
+              </svg>
+            </div>
+            <h3 class="wg-footer-nav-title">お問い合わせ</h3>
+            <p class="wg-footer-nav-desc">お問い合わせフォームは<br>こちらから</p>
+          </a>
+        {%- endif -%}
       </div>
     </div>
   </footer>
@@ -149,24 +210,71 @@
       </div>
 
       <div class="wg-footer-links">
-        {%- for block in section.blocks -%}
-          {%- if block.type == 'link_group' -%}
-            <div class="wg-footer-link-group" {{ block.shopify_attributes }}>
-              <h4>{{ block.settings.heading }}</h4>
-              <ul>
-                {%- assign links_text = block.settings.links_text | split: ',' -%}
-                {%- assign links_url = block.settings.links_url | split: ',' -%}
-                {%- for link_text in links_text -%}
-                  <li>
-                    <a href="{{ links_url[forloop.index0] | strip | default: '#' }}">
-                      {{ link_text | strip }}
-                    </a>
-                  </li>
-                {%- endfor -%}
-              </ul>
-            </div>
-          {%- endif -%}
-        {%- endfor -%}
+        {%- if link_group_count > 0 -%}
+          {%- for block in section.blocks -%}
+            {%- if block.type == 'link_group' -%}
+              <div class="wg-footer-link-group" {{ block.shopify_attributes }}>
+                <h4>{{ block.settings.heading }}</h4>
+                <ul>
+                  {%- assign links_text = block.settings.links_text | split: ',' -%}
+                  {%- assign links_url = block.settings.links_url | split: ',' -%}
+                  {%- for link_text in links_text -%}
+                    <li>
+                      <a href="{{ links_url[forloop.index0] | strip | default: '#' }}">
+                        {{ link_text | strip }}
+                      </a>
+                    </li>
+                  {%- endfor -%}
+                </ul>
+              </div>
+            {%- endif -%}
+          {%- endfor -%}
+        {%- else -%}
+          {%- comment %} フォールバック：ブロック未設定時の固定リンクグループ {%- endcomment -%}
+          <div class="wg-footer-link-group">
+            <h4>商品一覧</h4>
+            <ul>
+              <li><a href="/collections/kani">かに</a></li>
+              <li><a href="/collections/gyokairui">魚介類</a></li>
+              <li><a href="/collections/kaisen-kakohin">海鮮加工品</a></li>
+            </ul>
+          </div>
+          <div class="wg-footer-link-group">
+            <h4>ご利用ガイド</h4>
+            <ul>
+              <li><a href="/pages/order-guide">注文方法</a></li>
+              <li><a href="/pages/payment">お支払い方法</a></li>
+              <li><a href="/pages/shipping">送料について</a></li>
+              <li><a href="/pages/defect">不良品について</a></li>
+            </ul>
+          </div>
+          <div class="wg-footer-link-group">
+            <h4>会員登録・ログイン</h4>
+            <ul>
+              <li><a href="/account/register">新規会員登録</a></li>
+              <li><a href="/account/login">ログイン</a></li>
+              <li><a href="/account">購入履歴</a></li>
+            </ul>
+          </div>
+          <div class="wg-footer-link-group">
+            <h4>個人情報保護方針</h4>
+            <ul>
+              <li><a href="/policies/privacy-policy">個人情報保護方針</a></li>
+            </ul>
+          </div>
+          <div class="wg-footer-link-group">
+            <h4>会社概要</h4>
+            <ul>
+              <li><a href="/pages/company">会社概要</a></li>
+            </ul>
+          </div>
+          <div class="wg-footer-link-group">
+            <h4>お問い合わせ</h4>
+            <ul>
+              <li><a href="/pages/contact">お問い合わせ</a></li>
+            </ul>
+          </div>
+        {%- endif -%}
       </div>
 
       {%- comment %} 決済アイコン {%- endcomment %}
@@ -201,13 +309,20 @@
   <div class="wg-footer-bottom">
     <div class="wg-footer-bottom__inner">
       <div class="wg-footer-legal-links">
-        {%- for block in section.blocks -%}
-          {%- if block.type == 'legal_link' -%}
-            <a href="{{ block.settings.url | default: '#' }}" {{ block.shopify_attributes }}>
-              {{ block.settings.text }}
-            </a>
-          {%- endif -%}
-        {%- endfor -%}
+        {%- if legal_link_count > 0 -%}
+          {%- for block in section.blocks -%}
+            {%- if block.type == 'legal_link' -%}
+              <a href="{{ block.settings.url | default: '#' }}" {{ block.shopify_attributes }}>
+                {{ block.settings.text }}
+              </a>
+            {%- endif -%}
+          {%- endfor -%}
+        {%- else -%}
+          {%- comment %} フォールバック：ブロック未設定時の固定法的リンク {%- endcomment -%}
+          <a href="/policies/legal-notice">特定商取引法に基づく表記</a>
+          <a href="/policies/privacy-policy">プライバシーポリシー</a>
+          <a href="/policies/terms-of-service">利用規約</a>
+        {%- endif -%}
       </div>
     </div>
   </div>
