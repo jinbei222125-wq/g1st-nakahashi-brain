@@ -2287,6 +2287,7 @@ header {
   border-radius: 8px;
   gap: 12px;
   margin-bottom: 12px;
+  color: #fff !important;
 }
 
 .wg-btn-cart--checkout svg {
